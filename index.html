@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fade2stage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, precise production-finance software, rebuilt from the user's Figma file.
+   IDEA: the Fade2stage workspace itself: sidebar, workspace, forms that really work.
+   PICTURE: the screens are the picture; the dark virtual card is the hero object.
+   COLOUR and TYPE: the Figma palette (ink sidebar, violet action, mint/amber/rose states); Inter + a serif wordmark.
+   LAYOUT: 224px sidebar + workspace at desktop; top bar + stacked panels under 960px. */
+:root{color-scheme:light;--bg:#f4f5f8;--panel:#fff;--ink:#1b1f2b;--muted:#5d6475;--faint:#8a90a0;--line:#e3e5eb;--side:#141925;--side2:#232a3a;
+--vio:#6650c3;--vio2:#5641ad;--vio-bg:#eeebf9;--vio-ink:#4b3a9a;--ok:#1f7a4a;--ok-bg:#e8f4ed;--warn:#946100;--warn-bg:#fdf3dc;--bad:#b42f2f;--bad-bg:#fbe6e6;--card:#1f2438}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--vio);text-decoration:none}a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--vio);outline-offset:2px}
+.app{display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh}
+aside{background:var(--side);color:#d7dbe6;padding:28px 16px 18px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
+.logo{font:500 27px/1 "Source Serif 4",Georgia,serif;color:#fff;padding:0 8px;margin-bottom:28px;letter-spacing:-.3px}
+.prod{background:var(--side2);border-radius:8px;padding:12px;margin-bottom:26px;cursor:pointer;border:0;text-align:left;width:100%;color:inherit}
+.prod small{display:block;font-size:10px;color:#a8afc0;letter-spacing:.02em}.prod b{display:block;color:#fff;font-size:14px;margin:2px 0}.prod span{font-size:11px;color:#a8afc0}
+nav a{display:flex;align-items:center;gap:12px;padding:12px 12px;border-radius:8px;color:#d7dbe6;font-size:13px;margin-bottom:6px}
+nav a:hover{background:#1d2333;text-decoration:none}nav a.on{background:#2b3245;color:#fff;font-weight:500}
+nav svg,.ico{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.side-foot{margin-top:auto}.take{background:var(--side2);border-radius:6px;padding:14px;font-size:11px;color:#a8afc0;margin-bottom:18px}.take b{display:block;color:#fff;font-weight:500;font-size:12px;margin-bottom:6px}
+.side-btn{display:flex;gap:8px;align-items:center;justify-content:center;background:none;border:0;color:#d7dbe6;font-size:13px;padding:10px;width:100%;cursor:pointer;border-radius:8px}.side-btn:hover{background:#1d2333}
+.tiny{font-size:9px;color:#7d8496;text-align:center;letter-spacing:.04em;margin-top:8px}
+header.top{display:flex;align-items:center;gap:16px;padding:0 32px;height:76px;background:#fff;border-bottom:1px solid var(--line)}
+.crumb{color:var(--muted);font-size:13px;flex:1}.crumb b{color:var(--ink);font-weight:500;margin-left:6px}.crumb i{margin:0 8px;color:#c3c7d1;font-style:normal}
+.search{display:flex;align-items:center;gap:8px;background:#f1f2f5;border:0;border-radius:6px;padding:10px 12px;color:var(--muted);font-size:13px;cursor:pointer;width:176px;white-space:nowrap;flex:none}.search kbd{margin-left:auto;font:10px Inter;color:var(--faint)}
+.iconbtn{background:none;border:0;padding:8px;cursor:pointer;color:var(--muted);border-radius:6px}
+.who{text-align:right;font-size:12px;background:none;border:0;padding:0;cursor:pointer;display:flex;align-items:center;gap:14px}.who small{display:block;color:var(--faint);font-size:10px}
+main{padding:32px 32px 28px;max-width:1288px}
+.mtop{display:none}
+h1{font-size:30px;line-height:1.15;margin:0 0 8px;font-weight:600;letter-spacing:-.4px}
+.sub{color:var(--muted);margin:0 0 24px;font-size:14px}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.back{display:inline-flex;gap:6px;font-size:13px;margin-bottom:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:6px;padding:10px 14px;font-size:13px;font-weight:500;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);min-height:40px}
+.btn:hover{background:#f7f7fa;text-decoration:none}
+.btn.pri{background:var(--vio);border-color:var(--vio);color:#fff}.btn.pri:hover{background:var(--vio2)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.chip{display:inline-block;font-size:11px;padding:4px 8px;border-radius:4px;background:var(--ok-bg);color:var(--ok);white-space:nowrap;font-weight:500}
+.chip.warn{background:var(--warn-bg);color:var(--warn)}.chip.bad{background:var(--bad-bg);color:var(--bad)}.chip.vio{background:var(--vio-bg);color:var(--vio-ink)}.chip.grey{background:#eef0f3;color:var(--muted)}
+.done{display:inline-flex;gap:6px;align-items:center;background:var(--ok-bg);color:var(--ok);padding:10px 14px;border-radius:6px;font-weight:500;font-size:13px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:24px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:22px 22px}
+.kpi small{display:block;color:var(--muted);font-size:13px}.kpi b{display:block;font-size:28px;font-weight:600;margin:6px 0 4px;letter-spacing:-.4px}.kpi span{font-size:11px;color:var(--muted)}
+.kpi.hl{background:var(--vio-bg);border-color:#d8d1f3}.kpi.hl small,.kpi.hl span{color:var(--vio-ink)}.kpi.hl b{color:var(--vio-ink)}
+.banner{display:flex;gap:14px;align-items:flex-start;border-radius:8px;padding:16px 18px;margin-bottom:24px;background:var(--ok-bg);color:var(--ok)}
+.banner b{display:block;font-size:14px}.banner p{margin:2px 0 0;font-size:13px;opacity:.9}
+.banner.warn{background:var(--warn-bg);color:var(--warn)}.banner.vio{background:var(--vio-bg);color:var(--vio-ink)}.banner.vio b{font-size:17px}
+.note{background:var(--vio-bg);color:var(--vio-ink);border-radius:8px;padding:18px 20px}.note b{display:block;font-size:15px;margin-bottom:6px}.note p{margin:0 0 6px;font-size:13px}
+.note.ok{background:var(--ok-bg);color:var(--ok)}.note.warn{background:var(--warn-bg);color:var(--warn)}
+.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:10px;color:var(--muted);margin-top:22px;letter-spacing:.02em}
+.foot button{background:none;border:0;color:var(--vio);font-size:10px;cursor:pointer;padding:0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) 426px;gap:24px;align-items:start}.two>div{display:grid;gap:20px}
+.two.wide{grid-template-columns:minmax(0,1fr) 374px}
+h2{font-size:18px;font-weight:600;margin:0 0 4px}h3{font-size:16px;font-weight:600;margin:22px 0 12px}
+.ph{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:16px}.ph p{margin:0;color:var(--muted);font-size:12px}
+.lbl{font-size:11px;color:var(--muted);letter-spacing:.02em}
+table{width:100%;border-collapse:collapse}
+th{font-size:10px;font-weight:500;color:var(--muted);text-align:left;background:#f4f5f8;padding:12px 12px;letter-spacing:.03em}
+td{padding:12px 12px;border:0;vertical-align:middle}td small{display:block;font-size:11px;color:var(--faint)}
+tr.click{cursor:pointer}tr.click:hover td{background:#f8f7fd}tr.sel td{background:#f5f3fc}
+.num{text-align:right;white-space:nowrap}
+.bar{height:6px;background:#e8e9ee;border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:#9b8ad6;border-radius:3px}.bar.dk i{background:var(--vio)}
+.buckets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-bottom:24px}
+.bk{min-height:236px;display:flex;flex-direction:column}.bk .t{display:flex;justify-content:space-between;align-items:center;font-size:16px;font-weight:600}
+.bk .big{font-size:28px;font-weight:600;margin:14px 0 0;letter-spacing:-.4px}.bk .of{font-size:11px;color:var(--muted);margin-bottom:16px}
+.row{display:flex;justify-content:space-between;gap:10px;font-size:12px;margin-top:8px}.row .m{color:var(--muted)}
+.bk.new{border-color:#b9acec}
+.bk.cta{background:var(--vio-bg);border-color:#d8d1f3;justify-content:center;color:var(--vio-ink)}.bk.cta b{font-size:17px;margin-bottom:8px;display:block}.bk.cta p{margin:0 0 18px;font-size:13px}
+.sect{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.sect h2{display:flex;gap:10px;align-items:center}
+.cnt{font-size:10px;background:var(--vio-bg);color:var(--vio-ink);padding:2px 6px;border-radius:4px;font-weight:600}
+.f{margin-bottom:16px}.f label{display:block;font-size:13px;font-weight:500;margin-bottom:8px}
+.f input,.f select,.f textarea{width:100%;border:1px solid #d6d9e0;border-radius:6px;padding:12px 12px;font-size:16px;background:#fff}
+.f textarea{min-height:80px;resize:vertical}
+/* Dropdowns: 12px from the left border to the text, and 12px from the chevron to the right border.
+   Right padding = 12px edge + 12px chevron + 8px gap, so long text ends in "…" 8px before the chevron and never wraps. */
+.f select{-webkit-appearance:none;appearance:none;padding-left:12px;padding-right:32px;white-space:nowrap;overflow:hidden;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%235b6170' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 12px center/12px 12px;text-overflow:ellipsis;cursor:pointer}
+.f select::-ms-expand{display:none}
+.f .h{font-size:11px;color:var(--muted);margin-top:6px}.f .err{color:var(--bad);font-size:12px;margin-top:6px}
+.money{position:relative}.money input{padding-left:26px}.money:before{content:"$";position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:15px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.ex{background:var(--vio-bg);color:var(--vio);font-size:10px;padding:14px 12px;border-radius:2px;margin-bottom:24px;letter-spacing:.02em}
+.box{background:#f5f6f9;border-radius:4px;padding:14px 16px;font-size:12px;color:var(--muted)}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:8px 0;font-size:13px}.kv span{color:var(--muted)}.kv b{font-weight:500;text-align:right}
+.actions{display:flex;justify-content:space-between;gap:12px;margin-top:22px;flex-wrap:wrap}
+.vcard{background:var(--card);color:#fff;border-radius:14px;padding:26px 24px 22px;min-height:194px;display:flex;flex-direction:column}
+.vcard .w{font:500 27px/1 "Source Serif 4",Georgia,serif}.vcard .k{font-size:10px;margin-top:16px;color:#cfd3e0;letter-spacing:.03em;text-transform:uppercase}
+.vcard .n{font-size:20px;letter-spacing:3px;margin:auto 0 18px;display:flex;gap:22px;align-items:baseline}.vcard .n em{font-style:normal;font-size:22px;letter-spacing:1px}
+.vcard .b{display:flex;justify-content:space-between;font-size:11px;text-transform:uppercase;letter-spacing:.03em}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.legend{display:flex;gap:10px;align-items:center;font-size:10px;color:var(--muted);margin:16px 0}
+.rule{border-radius:6px;padding:12px 14px;margin-bottom:12px;background:var(--ok-bg);color:var(--ok);font-size:12px}.rule b{display:block;font-size:12px;margin-bottom:4px}.rule.warn{background:var(--warn-bg);color:var(--warn)}
+.filters{display:flex;gap:8px;margin:0 0 14px}.filters button{border:1px solid var(--line);background:#fff;border-radius:4px;padding:6px 10px;font-size:12px;cursor:pointer;min-height:32px}.filters button.on{background:var(--vio-bg);border-color:#d8d1f3;color:var(--vio-ink)}
+.presets{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:22px}.presets button{border:1px solid #d6d9e0;background:#fff;border-radius:4px;padding:10px 12px;cursor:pointer;min-height:40px}.presets button.on{border-color:var(--vio);background:var(--vio-bg);color:var(--vio-ink)}
+.amt{background:var(--vio-bg);border-radius:6px;padding:22px 18px;margin-bottom:22px}.amt small{font-size:10px;color:var(--vio);font-weight:600}.amt b{display:block;font-size:32px;color:var(--vio);font-weight:600}
+.step{display:flex;gap:16px;align-items:flex-start;margin:16px 0}.step b{display:block;font-weight:500;font-size:13px}.step p{margin:2px 0 0;font-size:11px;color:var(--muted)}
+.check li{list-style:none;margin:6px 0;font-size:13px}.check{padding:0;margin:0 0 12px}.check li:before{content:"✓";margin-right:8px}
+.tax{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}.tax>div{padding:22px 12px}.tax .hl{background:var(--vio-bg);border-radius:6px;padding:22px 16px;color:var(--vio)}
+.tax small{font-size:12px;color:var(--muted)}.tax .hl small,.tax .hl span{color:var(--vio)}.tax b{display:block;font-size:30px;font-weight:600;margin:6px 0 10px}.tax span{font-size:11px;color:var(--muted)}
+.stackbar{display:flex;gap:4px;height:8px;margin:18px 0}.stackbar i{border-radius:3px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:12px 16px;border-radius:8px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:9;max-width:calc(100vw - 32px)}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.view{animation:in .22s ease}@keyframes in{from{opacity:0;transform:translateY(4px)}}
+@media (prefers-reduced-motion:reduce){.view{animation:none}.toast{transition:none}}
+.scroll{overflow-x:auto}
+.stbox{border:1px solid var(--line,#e6e3ef);border-radius:8px;padding:12px 16px;margin-bottom:14px}.stbox summary{cursor:pointer;font-weight:600;font-size:13px;color:var(--vio);min-height:28px;display:list-item}
+.stsrc{background:#faf9fe;border:1px solid #e3ddf7;border-radius:8px;padding:14px 16px;margin-bottom:18px}.stsrc table{width:100%;border-collapse:collapse;font-size:13px}.stsrc td{padding:6px 0;vertical-align:top;border:0}
+input[type=checkbox],input[type=radio]{margin:0}
+.tick{display:flex;gap:10px;align-items:center;font-size:13px;cursor:pointer;min-height:40px;margin:-4px 0 12px}.tick input{width:18px;height:18px;flex:none}
+.drop{display:flex;flex-direction:column;align-items:center;gap:4px;border:1.5px dashed #c4bce9;border-radius:8px;padding:22px 16px;text-align:center;cursor:pointer;background:#faf9fe;color:var(--vio);min-height:44px}
+.drop:hover,.drop.over{background:var(--vio-bg);border-color:var(--vio)}.drop span{font-size:12px;color:var(--muted)}.drop:focus-within{outline:2px solid var(--vio);outline-offset:2px}
+.rc{display:flex;gap:14px;align-items:flex-start}.rcimg{width:104px;flex:none;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}.rcimg img{display:block;width:100%;height:auto}
+.pdf{height:130px;display:grid;place-items:center;color:var(--muted);font-weight:600}.rc small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+@media(max-width:1180px){.two,.two.wide{grid-template-columns:minmax(0,1fr)}.buckets{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:960px){.app{grid-template-columns:minmax(0,1fr)}aside,header.top{display:none}
+.mtop{display:block;background:var(--side);color:#fff;position:sticky;top:0;z-index:5}.mtop .logo{margin:0;padding:14px 16px 6px;font-size:22px}
+.mtop nav{display:flex;overflow-x:auto;gap:4px;padding:6px 10px 10px}.mtop nav a{flex:none;margin:0;padding:8px 10px}
+main{padding:22px 16px}}
+@media(max-width:600px){.kpis,.buckets,.three,.g2,.tax{grid-template-columns:minmax(0,1fr)}h1{font-size:26px}.kpi b{font-size:24px}.panel{padding:18px 16px}
+.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:4px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-size:11px;color:var(--muted)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="app">
+<aside>
+  <div class="logo">fade2stage</div>
+  <button class="prod" data-toast="One production in this prototype"><small>CURRENT PRODUCTION</small><b>Desert Bloom ⌄</b><span>Feature film · Nevada</span></button>
+  <nav id="nav"></nav>
+  <div class="side-foot">
+    <div class="take"><b>Made for your next take.</b>One production.<br>One compliance trail.</div>
+    <button class="side-btn" data-toast="Help isn't part of this prototype"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.5M12 16.5v.5"/></svg>Help &amp; support</button>
+    <button class="side-btn" data-toast="Settings aren't part of this prototype"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>Settings</button>
+    <div class="tiny">FADE2STAGE · PRODUCTION SPEND</div>
+  </div>
+</aside>
+<div>
+  <div class="mtop"><div class="logo">fade2stage</div><nav id="mnav"></nav></div>
+  <header class="top">
+    <div class="crumb">Workspace<i>/</i><b>Desert Bloom</b></div>
+    <button class="search" data-toast="Search isn't connected in this prototype"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg>Search anything…<kbd>⌘ K</kbd></button>
+    <button class="iconbtn" aria-label="Notifications" data-toast="No new notifications"><svg class="ico" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 21h4"/></svg></button>
+    <button class="who" data-toast="One workspace in this prototype"><span>Production workspace<small>Line producer</small></span><svg class="ico" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg></button>
+  </header>
+  <main id="main"></main>
+</div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>/* Nevada Schedule of Qualified Expenditures, Rev. 2021: [account, description, qualifies 1/0, tag, condition] */
+const SECT={"1000":"STORY & RIGHTS","1100":"WRITING","1200":"PRODUCERS","1300":"DIRECTION","1400":"TALENT","1500":"TRAVEL & LIVING (ATL)","1999":"FRINGE BENEFITS (ATL)","2000":"EXTRA TALENT","2100":"PRODUCTION STAFF","2200":"ART DIRECTION/SET DESIGN","2300":"SET CONSTRUCTION","2400":"SPECIAL EFFECTS","2500":"SET DRESSING","2600":"PROPERTY","2700":"CAMERA","2800":"LIGHTING","2900":"SET OPERATIONS","3000":"PRODUCTION SOUND","3100":"WARDROBE","3200":"MAKEUP & HAIRDRESSING","3300":"LOCATIONS","3400":"PICTURE VEHICLES/ANIMALS","3500":"TRANSPORTATION","3600":"VISUAL EFFECTS (PRODUCTION)","3700":"PRODUCTION FILM & LAB","3800":"VIDEO TAPE","3900":"TRAVEL & LIVING (BTL)","4000":"FACILITY EXPENSES","4100":"SECOND UNIT","4200":"TESTS","4999":"FRINGES (BTL)","5000":"EDITORIAL","5100":"MUSIC","5200":"POST PRODUCTION SOUND","5300":"POST PRODUCTION FILM AND LAB","5400":"TITLES, OPTICALS, INSERTS","5500":"VISUAL EFFECTS (POST PRODUCTION)","5600":"TRAVEL & LIVING (POST)","5999":"FRINGES-POST PRODUCTION","6000":"INSURANCE","6100":"PUBLICITY","6200":"LEGAL & ACCOUNTING","6300":"GENERAL EXPENSES","6400":"COMPLETION BOND","6500":"CONTINGENCY"};
+const RULES=[["1000-02","Story Rights",0,"NQ",""],
+["1100-02","Writers",1,"ATL",""],
+["1100-06","Research/Clearances",1,"BTL","Qualified only if work performed in Nevada"],
+["1100-08","Assistants",1,"BTL",""],
+["1100-10","Script Printing",1,"QE",""],
+["1100-12","Materials & Supplies",1,"QE",""],
+["1100-16","Script Publication Fee/WGA",0,"NQ",""],
+["1200-02","Executive Producer",1,"ATL",""],
+["1200-04","Producer",1,"ATL","Subject to Producers\u0027 Cap"],
+["1200-06","Line Producers",1,"ATL",""],
+["1200-08","Associate Producer",1,"ATL",""],
+["1200-10","Story Producer",1,"ATL",""],
+["1200-12","Assistants",1,"BTL",""],
+["1300-02","Director",1,"ATL",""],
+["1300-04","Second Unit Director",1,"ATL",""],
+["1300-10","Assistants",1,"BTL",""],
+["1300-18","Choreographers",1,"ATL",""],
+["1400-02","Principal Cast",1,"ATL",""],
+["1400-04","Supporting Cast",1,"ATL",""],
+["1400-06","Daily/Weekly Players",1,"ATL",""],
+["1400-08","Fittings",1,"ATL",""],
+["1400-12","Stunt Coordinator",1,"ATL",""],
+["1400-14","Stunt Players",1,"ATL",""],
+["1400-16","Stunt Purchases and Rentals",1,"QE",""],
+["1400-18","Casting Director",1,"ATL",""],
+["1400-20","Casting Assistants",1,"BTL",""],
+["1400-22","Casting Office Expenses",1,"QE",""],
+["1500-02","Flights",1,"QE","Only if purchased through a NV travel agency"],
+["1500-04","Hotel/Housing",1,"QE",""],
+["1500-06","Car Rental",1,"QE",""],
+["1500-08","Ground Transportation/Car Service/Taxis",1,"QE",""],
+["1500-10","Working Meals",1,"QE",""],
+["1500-12","Entertainment",1,"QE",""],
+["1500-14","Office Rental",1,"QE",""],
+["1500-16","Purchases/Rentals",1,"QE",""],
+["1500-18","Per Diem",1,"QE","Qualified for all labor performed in NV"],
+["1999-02","SUI",1,"ATL",""],
+["1999-04","FUI",1,"ATL",""],
+["1999-06","FICA",1,"ATL",""],
+["1999-08","NV MBT",1,"ATL","Qualified for all associated qualifying labor"],
+["1999-10","Worker\u0027s Comp",1,"ATL",""],
+["1999-12","Pension, Health & Welfare",1,"ATL",""],
+["1999-14","Handling Fee",1,"ATL","Only if the payroll provider is a NV business"],
+["2000-02","Standins",1,"BTL",""],
+["2000-04","Extras - Union",1,"BTL",""],
+["2000-06","Extras - Non Union",1,"BTL",""],
+["2000-08","Special Ability Extras",1,"BTL",""],
+["2000-16","Fittings/MU/Interviews",1,"BTL",""],
+["2000-18","Atmosphere Cars",1,"QE",""],
+["2000-20","Extras Casting",1,"QE",""],
+["2000-26","Misc Expenses",1,"QE",""],
+["2100-02","Production Manager/UPM",1,"BTL",""],
+["2100-04","Production Supervisor",1,"BTL",""],
+["2100-06","First Assistant Director",1,"BTL",""],
+["2100-08","2nd Ads, 2nd 2nd ADs and Trainees",1,"BTL",""],
+["2100-10","Script Supervisor",1,"BTL",""],
+["2100-12","Location Manager",1,"BTL",""],
+["2100-14","Asst Location Managers & Scouts",1,"BTL",""],
+["2100-16","Tech Advisors",1,"BTL",""],
+["2100-18","Production Coordinators/Staff",1,"BTL",""],
+["2100-20","Production Accountants/Staff",1,"BTL",""],
+["2100-22","Production Assistants",1,"BTL",""],
+["2100-24","Teacher/Welfare Worker",1,"BTL",""],
+["2100-78","Purchases/Rentals",1,"QE",""],
+["2100-82","Box/Kit Rentals",1,"QE","Qualified for Nevada residents only"],
+["2200-02","Production Designer",1,"BTL",""],
+["2200-04","Art Director and Assistants",1,"BTL",""],
+["2200-06","Set Designers",1,"BTL",""],
+["2200-08","Storyboard Artists",1,"BTL",""],
+["2200-10","Art Dept. Coordinator/PA",1,"BTL",""],
+["2200-26","Misc Expenses",1,"QE",""],
+["2200-78","Purchases/Rentals",1,"QE",""],
+["2200-80","Truck Rentals",1,"QE",""],
+["2200-82","Box/Kit Rentals",1,"QE","Qualified for Nevada residents only"],
+["2200-88","Loss and Damage",1,"QE",""],
+["2300-02","Construction Coordinators",1,"BTL",""],
+["2300-04","Construction Foremen",1,"BTL",""],
+["2300-06","Set Construction Labor",1,"BTL",""],
+["2300-10","Set Construction Materials Purchase/Rental",1,"QE",""],
+["2300-14","Set Striking Labor",1,"BTL",""],
+["2300-16","Set Striking Materials Purchase/Rental",1,"QE",""],
+["2300-22","Set Restoration/Storage",1,"QE",""],
+["2300-24","Greens Purchase",1,"QE",""],
+["2300-26","Trash Removal",1,"QE",""],
+["2300-80","Truck Rentals",1,"QE",""],
+["2300-82","Box/Kit Rentals",1,"QE","Qualified for Nevada residents only"],
+["2300-88","Loss and Damage",1,"QE",""],
+["2400-02","SFX Coordinator",1,"BTL",""],
+["2400-04","SFX Assistants",1,"BTL",""],
+["2400-06","Rig and Strike",1,"BTL",""],
+["2400-10","Manufacturing/Materials",1,"QE",""],
+["2400-12","Equipment Purchases/Rentals",1,"QE",""],
+["2400-82","Box/Kit Rentals",1,"QE","Qualified for Nevada residents only"],
+["2400-88","Loss and Damage",1,"QE",""],
+["2500-02","Set Decorator",1,"BTL",""],
+["2500-04","Set Dressers",1,"BTL",""],
+["2500-06","Set Dress Purchase/Materials",1,"QE",""],
+["2500-12","Manufacturing/Materials",1,"QE",""],
+["2500-14","Set Dress Rentals",1,"QE",""],
+["2500-16","Research",1,"QE",""],
+["2500-80","Truck Rentals",1,"QE",""],
+["2500-82","Box/Kit Rentals",1,"QE","Qualified for Nevada residents only"],
+["2500-88","Loss and Damage",1,"QE",""],
+["2600-02","Propmaster",1,"BTL",""],
+["2600-04","Assistant Propmaster & Labor",1,"BTL",""],
+["2600-08","Manufacturing Labor/Materials",1,"QE",""],
+["2600-78","Purchases/Rentals",1,"QE",""],
+["2600-80","Truck Rentals",1,"QE",""],
+["2600-82","Box/Kit Rentals",1,"QE","Qualified for Nevada residents only"],
+["2600-88","Loss and Damage",1,"QE",""],
+["2700-02","Director of Photography",1,"BTL",""],
+["2700-04","Operator",1,"BTL",""],
+["2700-06","Assistants and Loaders",1,"BTL",""],
+["2700-08","Focus Puller",1,"BTL",""],
+["2700-10","Digital Imaging Technician",1,"BTL",""],
+["2700-12","Technical Supervisors",1,"BTL",""],
+["2700-14","Still Photographer",1,"BTL",""],
+["2700-16","Camera Purchases",1,"QE",""],
+["2700-18","Camera Rentals",1,"QE",""],
+["2700-80","Truck Rentals",1,"QE",""],
+["2700-82","Box/Kit Rentals",1,"QE","Qualified for Nevada residents only"],
+["2700-88","Loss and Damage",1,"QE",""],
+["2800-02","Chief Lighting Technician",1,"BTL",""],
+["2800-04","Lighting Assistant and Technicians",1,"BTL",""],
+["2800-06","Rig and Strike",1,"BTL",""],
+["2800-08","Generator Operator",1,"BTL",""],
+["2800-12","Special Equipment Operator",1,"BTL",""],
+["2800-18","Electric Package",1,"QE",""],
+["2800-22","Rigging Package",1,"QE",""],
+["2800-24","Additional Equipment",1,"QE",""],
+["2800-26","Specialty Lighting",1,"QE",""],
+["2800-28","Generator Rentals",1,"QE",""],
+["2800-80","Truck Rentals",1,"QE",""],
+["2800-82","Box/Kit Rentals",1,"QE","Qualified for Nevada residents only"],
+["2800-88","Loss and Damage",1,"QE",""],
+["2900-02","Key Grip",1,"BTL",""],
+["2900-04","Grips -- all",1,"BTL",""],
+["2900-06","Craft Service Persons",1,"BTL",""],
+["2900-08","Greens Personnel",1,"BTL",""],
+["2900-10","Stand By Carpenters/Painters",1,"BTL",""],
+["2900-12","First Aid Services",1,"BTL",""],
+["2900-14","First Aid Materials",1,"QE",""],
+["2900-16","Grip Package",1,"QE",""],
+["2900-18","Grip Expendables",1,"QE",""],
+["2900-20","Additional Equipment",1,"QE",""],
+["2900-22","Craft Service Purchases",1,"QE",""],
+["2900-80","Truck Rentals",1,"QE",""],
+["2900-82","Box/Kit Rentals",1,"QE","Qualified for Nevada residents only"],
+["2900-88","Loss and Damage",1,"QE",""],
+["3000-02","Mixer",1,"BTL",""],
+["3000-04","Boom Operator",1,"BTL",""],
+["3000-06","Additional Sound Labor",1,"BTL",""],
+["3000-12","Sound Package",1,"QE",""],
+["3000-14","Additional Equipment",1,"QE",""],
+["3000-16","Walkie Talkies",1,"QE",""],
+["3000-82","Box/Kit Rentals",1,"QE","Qualified for Nevada residents only"],
+["3000-88","Loss and Damage",1,"QE",""],
+["3100-02","Costume Designer",1,"BTL",""],
+["3100-04","Designer Staff",1,"BTL",""],
+["3100-06","Key Wardrobe/Additional Staff",1,"BTL",""],
+["3100-08","Wardrobe Assistants/Staff",1,"BTL",""],
+["3100-10","Cleaning",1,"QE",""],
+["3100-14","Alterations & Repairs",1,"QE",""],
+["3100-18","Research",1,"QE",""],
+["3100-20","Expendables",1,"QE",""],
+["3100-78","Purchases/Rentals",1,"QE",""],
+["3100-80","Truck Rentals",1,"QE",""],
+["3100-82","Box/Kit Rentals",1,"QE","Qualified for Nevada residents only"],
+["3100-88","Loss and Damage",1,"QE",""],
+["3200-02","Key Makeup",1,"BTL",""],
+["3200-04","Key Hairstylist",1,"BTL",""],
+["3200-06","Additional Makeup",1,"BTL",""],
+["3200-08","Additional Hairstylists",1,"BTL",""],
+["3200-10","Makeup Purchases/Supplies",1,"QE",""],
+["3200-12","Hair Purchases/Supplies",1,"QE",""],
+["3200-16","Special FX Makeup/Prosthetics",1,"QE",""],
+["3200-82","Box/Kit Rentals",1,"QE","Qualified for Nevada residents only"],
+["3200-88","Loss and Damage",1,"QE",""],
+["3300-02","Scouting Labor",1,"BTL",""],
+["3300-04","Scouting Expenses",1,"QE",""],
+["3300-06","Site Fees and Rentals",1,"QE",""],
+["3300-08","Police/Firemen",1,"QE",""],
+["3300-10","Set Security",1,"QE","If on payroll, BR or BNR"],
+["3300-12","Location Purchases",1,"QE",""],
+["3300-14","Catering Labor",1,"BTL",""],
+["3300-16","Catered Meals",1,"QE",""],
+["3300-18","Production Meals",1,"QE",""],
+["3300-22","Office Supplies",1,"QE",""],
+["3300-24","Office Rentals/Expenses/Utilities",1,"QE",""],
+["3300-26","Equipment Rentals",1,"QE",""],
+["3300-28","Telephones:Regular and Cell",1,"QE",""],
+["3300-30","Shipping/Fed Ex/Mailing Expenses",1,"QE",""],
+["3300-78","Purchases/Rentals",1,"QE",""],
+["3300-82","Box/Kit Rentals",1,"QE","Qualified for Nevada residents only"],
+["3300-86","Working Meals",1,"QE",""],
+["3300-88","Loss and Damage",1,"QE",""],
+["3400-02","Picture Car Coordinator",1,"BTL",""],
+["3400-04","Picture Car Drivers",1,"BTL",""],
+["3400-06","Picture Car Purchases",1,"QE",""],
+["3400-08","Picture Car Rentals/Modifications",1,"QE",""],
+["3400-10","Marine Purchases/Rentals",1,"QE",""],
+["3400-12","Aircraft/Helicopter Rentals",1,"QE",""],
+["3400-14","Animals",1,"QE",""],
+["3400-16","Trainer Expenses",1,"QE",""],
+["3400-18","Animal Purchases/Rentals",1,"QE",""],
+["3400-88","Loss and Damage",1,"QE",""],
+["3500-02","Transportation Captain",1,"BTL",""],
+["3500-04","Transportation Coordinator",1,"BTL",""],
+["3500-06","Drivers",1,"BTL",""],
+["3500-08","Production Trucks & Vehicles",1,"QE",""],
+["3500-10","Repairs/Maintenance/Car Wash",1,"QE",""],
+["3500-12","Gas and Oil",1,"QE",""],
+["3500-14","Honeywagon/Trailer Supplies",1,"QE",""],
+["3500-16","Camera Cars/Insert Cars/Cranes",1,"QE",""],
+["3500-18","Self-Drives/Mileage",1,"QE","Only the portion driven in Nevada"],
+["3500-20","Parking",1,"QE",""],
+["3500-22","Parking Tickets",0,"NQ",""],
+["3500-28","Tolls/Road Permits",1,"QE",""],
+["3500-78","Purchases/Rentals",1,"QE",""],
+["3500-80","Car Rentals",1,"QE",""],
+["3500-82","Box/Kit Rentals",1,"QE",""],
+["3500-84","Ground Transportation/Car Service/Taxis",1,"QE",""],
+["3500-88","Loss and Damage",1,"QE",""],
+["3600-02","Visual FX Supervisor",1,"BTL",""],
+["3600-04","VFX Producer",1,"BTL",""],
+["3600-06","VFX Coordinator",1,"BTL",""],
+["3600-08","VFX Data Wrangler",1,"BTL",""],
+["3600-10","VFX Stereographer",1,"BTL",""],
+["3600-12","VFX Editor",1,"BTL",""],
+["3600-14","Concept Design & Look Dev",1,"QE",""],
+["3600-16","Previsualization",1,"QE",""],
+["3600-18","Stereoscopic Unit",1,"QE",""],
+["3600-20","Set Survey Unit/3D Scanning",1,"QE",""],
+["3600-22","VFX Physical Production Unit",1,"QE",""],
+["3600-24","Software R&D and Tech Support",1,"QE",""],
+["3600-26","Miniatures/Models Photography",1,"QE",""],
+["3600-28","Motion Capture Photography",1,"QE",""],
+["3600-30","Stop Motion & Animatronics Unit",1,"QE",""],
+["3600-32","Digital Matte Painting",1,"QE",""],
+["3600-34","Tracking & Match Move",1,"QE",""],
+["3600-36","Rotoscoping & Paint",1,"QE",""],
+["3600-38","Wire/Rig Removal/Fix It Work",1,"QE",""],
+["3600-40","CG Modeling",1,"QE",""],
+["3600-42","Texturing/Lighting/Shading/Rendering",1,"QE",""],
+["3600-44","CG Animation/Rigging",1,"QE",""],
+["3600-46","FX Animation",1,"QE",""],
+["3600-48","Film Scanning/Data Capture/Transcoding",1,"QE",""],
+["3600-50","Compositing",1,"QE",""],
+["3600-78","Purchases/Rentals",1,"QE",""],
+["3700-02","Rawstock",1,"QE",""],
+["3700-04","Develop",1,"QE",""],
+["3700-06","Printing",1,"QE",""],
+["3700-08","Telecine",1,"QE",""],
+["3700-10","Sound Transfers",1,"QE",""],
+["3700-12","Print One Lite Dailies",1,"QE",""],
+["3700-14","Projection",1,"QE",""],
+["3700-16","Still Photo Stock/Developing",1,"QE",""],
+["3800-02","Supervision",1,"BTL",""],
+["3800-04","Technical Director",1,"BTL",""],
+["3800-06","Video Operator",1,"BTL",""],
+["3800-08","Video Recordist",1,"BTL",""],
+["3800-10","Additional labor",1,"BTL",""],
+["3800-14","Supplies",1,"QE",""],
+["3800-16","Rentals",1,"QE",""],
+["3800-18","Video Assist Package",1,"QE",""],
+["3800-22","Video Transfers",1,"QE",""],
+["3800-24","Video Editing",1,"QE",""],
+["3800-26","Video Contact",1,"QE",""],
+["3800-78","Purchases/Rentals",1,"QE",""],
+["3900-02","Flights",1,"QE","Only if purchased through a NV travel agency"],
+["3900-04","Hotel/Housing",1,"QE",""],
+["3900-06","Car Rental",1,"QE",""],
+["3900-08","Ground Transportation/Car Service/Taxis",1,"QE",""],
+["3900-10","Working Meals",1,"QE",""],
+["3900-12","Entertainment",1,"QE",""],
+["3900-14","Office Rental",1,"QE",""],
+["3900-16","Purchases/Rentals",1,"QE",""],
+["3900-18","Per Diem",1,"QE","Qualified for all labor performed in NV"],
+["4000-02","Stage Rental",1,"QE",""],
+["4000-04","Stage Utilities",1,"QE",""],
+["4000-06","Stage Security",1,"QE","If on payroll, BR or BNR"],
+["4000-08","Stage Restoration",1,"QE",""],
+["4000-10","Other Studio Facilities/Charges",1,"QE",""],
+["4000-12","Phone",1,"QE",""],
+["4000-14","Shipping/Messengers",1,"QE",""],
+["4000-16","Parking",1,"QE",""],
+["4000-78","Purchases/Rentals",1,"QE",""],
+["4000-88","Loss and Damage",1,"QE",""],
+["4100-02","Talent",1,"ATL",""],
+["4100-04","Extras",1,"BTL",""],
+["4100-06","Production Staff",1,"BTL",""],
+["4100-08","Camera",1,"MIX",""],
+["4100-10","Art Department",1,"MIX",""],
+["4100-12","Construction",1,"MIX",""],
+["4100-14","Special Effects",1,"MIX",""],
+["4100-16","Set Operations",1,"MIX",""],
+["4100-18","Electrical",1,"MIX",""],
+["4100-20","Set Dressing",1,"MIX",""],
+["4100-22","Props",1,"MIX",""],
+["4100-24","Picture Vehicles and Animals",1,"MIX",""],
+["4100-26","Wardrobe",1,"MIX",""],
+["4100-28","Makeup and Hair",1,"MIX",""],
+["4100-30","Sound",1,"MIX",""],
+["4100-32","Locations",1,"QE",""],
+["4100-34","Video Tape",1,"QE",""],
+["4100-36","Rawstock/Lab",1,"QE",""],
+["4100-78","Purchases/Rentals",1,"QE",""],
+["4100-80","Car Rentals",1,"QE",""],
+["4100-82","Box/Kit Rentals",1,"QE","Qualified for Nevada residents only"],
+["4100-84","Ground Transportation/Car Service/Taxis",1,"QE",""],
+["4100-88","Loss and Damage",1,"QE",""],
+["4200-02","Labor",1,"BTL",""],
+["4200-04","Transportation",1,"QE",""],
+["4200-78","Purchases/Rentals",1,"QE",""],
+["4999-02","SUI",1,"BTL",""],
+["4999-04","FUI",1,"BTL",""],
+["4999-06","FICA",1,"BTL",""],
+["4999-08","NV MBT",1,"BTL","Qualified for all associated qualifying labor"],
+["4999-10","Worker\u0027s Comp",1,"BTL",""],
+["4999-12","Pension, Health & Welfare",1,"BTL",""],
+["4999-14","Handling Fee",1,"BTL","Only if the payroll provider is a NV business"],
+["5000-02","Film Editor",1,"BTL",""],
+["5000-04","Assistant Film Editors",1,"BTL",""],
+["5000-06","Post Prod Supervisor",1,"BTL",""],
+["5000-08","Post Production Accountant",1,"BTL",""],
+["5000-10","Post Coordinator/PA",1,"BTL",""],
+["5000-12","Continuity Script",1,"BTL",""],
+["5000-14","Screenings",1,"QE",""],
+["5000-16","Editorial Room Rentals",1,"QE",""],
+["5000-18","Non Linear Editing Systems",1,"QE",""],
+["5000-20","Post Production Office Rental",1,"QE",""],
+["5000-22","Post Ship/Messenger",1,"QE",""],
+["5000-78","Purchases/Rentals",1,"QE",""],
+["5000-88","Loss and Damage",1,"QE",""],
+["5100-02","Clearances/Licensing",0,"NQ",""],
+["5100-04","Songwriters",1,"BTL","Qualified only if work performed in Nevada"],
+["5100-06","Composers",1,"BTL",""],
+["5100-08","Music Supervisor",1,"BTL",""],
+["5100-10","Scoring Musicians",1,"BTL",""],
+["5100-12","Scoring Stage",1,"QE",""],
+["5100-14","Rental and Cartage",1,"QE",""],
+["5100-16","Vocal Talent",1,"ATL",""],
+["5100-18","Music Editors",1,"BTL",""],
+["5100-20","Music Edit Rooms/ Equipment",1,"QE",""],
+["5100-78","Purchases/Rentals",1,"QE",""],
+["5200-02","Supervising Sound Editor",1,"BTL",""],
+["5200-04","Sound Editors",1,"BTL",""],
+["5200-06","Sound Equipment & Room Rental",1,"QE",""],
+["5200-08","ADR Mixer and Stage",1,"QE",""],
+["5200-10","ADR Expenses (excluding talent)",1,"QE",""],
+["5200-12","Foley Stage and Expenses",1,"QE",""],
+["5200-16","Premix",1,"QE",""],
+["5200-18","Final Dub",1,"QE",""],
+["5200-20","All Transfer Costs",1,"QE",""],
+["5200-22","Print Master",1,"QE",""],
+["5200-24","Dolby License Fee",0,"NQ",""],
+["5200-26","SDDS License Fee/Other License Fees",0,"NQ",""],
+["5200-28","Addl Deliverables(excluding foreign,airline,dvd)",1,"QE",""],
+["5300-02","Stock Footage License Fees",0,"NQ",""],
+["5300-04","On Line Editing",1,"QE",""],
+["5300-06","Misc. Lab Expense",1,"QE",""],
+["5300-08","Optical Sound Track",1,"QE",""],
+["5300-10","Answer Prints",1,"QE",""],
+["5300-12","Interpositive",1,"QE",""],
+["5300-14","Internegative",1,"QE",""],
+["5300-16","Check Print",1,"QE",""],
+["5300-18","Negative Cutting",1,"QE",""],
+["5300-20","Opticals",1,"QE",""],
+["5300-22","Digital Intermediate/Scanning/Color Correction",1,"QE",""],
+["5300-24","YCM",1,"QE",""],
+["5300-26","Video Masters",1,"QE",""],
+["5300-28","Additional Deliverables",1,"QE",""],
+["5400-02","Main & End Titles",1,"QE",""],
+["5400-04","Title Designer",1,"BTL",""],
+["5400-06","Textless",1,"QE",""],
+["5400-08","Misc Expenses",1,"QE",""],
+["5500-02","VFX Supervisor",1,"BTL",""],
+["5500-04","VFX Producer",1,"BTL",""],
+["5500-06","VFX Coordinator",1,"BTL",""],
+["5500-08","VFX Editor",1,"BTL",""],
+["5500-10","Compositing",1,"QE",""],
+["5500-12","Tracking & Match Move",1,"QE",""],
+["5500-14","Rotoscoping & Paint",1,"QE",""],
+["5500-16","Wire/Rig Removal/Fix It Work",1,"QE",""],
+["5500-18","Graphic Art/Animation",1,"QE",""],
+["5500-20","Data I/O, Archiving & Deliverables",1,"QE",""],
+["5500-78","Purchases/Rentals",1,"QE",""],
+["5500-88","Loss and Damage",1,"QE",""],
+["5600-02","Flights",1,"QE","Only if purchased through a NV travel agency"],
+["5600-04","Hotel/Housing",1,"QE",""],
+["5600-06","Car Rental",1,"QE",""],
+["5600-08","Ground Transportation/Car Service/Taxis",1,"QE",""],
+["5600-10","Working Meals",1,"QE",""],
+["5600-12","Entertainment",1,"QE",""],
+["5600-14","Office Rental",1,"QE",""],
+["5600-16","Purchases/Rentals",1,"QE",""],
+["5600-18","Per Diem",1,"QE","Qualified for all labor performed in NV"],
+["5999-02","SUI",1,"BTL",""],
+["5999-04","FUI",1,"BTL",""],
+["5999-06","FICA",1,"BTL",""],
+["5999-08","NV MBT",1,"BTL","Qualified for all associated qualifying labor"],
+["5999-10","Worker\u0027s Comp",1,"BTL",""],
+["5999-12","Pension, Health & Welfare",1,"BTL",""],
+["5999-14","Handling Fee",1,"BTL","Only if the payroll provider is a NV business"],
+["6000-02","Insurance Policies",1,"QE","If purchased through NV insurance agency"],
+["6000-04","Cast Exams",1,"QE",""],
+["6000-06","Other Insurance Charges",1,"QE",""],
+["6100-02","Unit Publicist",0,"NQ",""],
+["6100-04","Purchases/Expenses",0,"NQ",""],
+["6100-06","EPK/On Set",0,"NQ",""],
+["6200-02","MPAA Seal",0,"NQ",""],
+["6200-04","Legal Fees",0,"NQ",""],
+["6200-06","Bank Fees",0,"NQ",""],
+["6200-08","Professional Accounting Fees",0,"NQ",""],
+["6200-10","Audit Fee",0,"NQ",""],
+["6300-02","Office Rental",1,"QE",""],
+["6300-04","Office Equipment Rental",1,"QE",""],
+["6300-06","Office Purchases",1,"QE",""],
+["6300-08","Computers Rentals",1,"QE",""],
+["6300-10","Telephones",1,"QE",""],
+["6300-12","Research Screenings",0,"NQ",""],
+["6300-14","Cast and Crew Screening",0,"NQ",""],
+["6300-16","Wrap Party/Entertainment/Gifts",1,"QE",""],
+["6300-18","Misc Expenses",1,"QE",""],
+["6400","Completion Bond",0,"NQ",""],
+["6500","Contingency",1,"QE",""]];
+</script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const usd=(n,d=0)=>'$'+Number(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const pct=(a,b)=>b?Math.round(a/b*1000)/10:0;
+const ico={
+grid:'<rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/>',
+wallet:'<rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M3.5 9.5h17"/>',
+swap:'<path d="M4 8h15l-3-3M20 16H5l3 3"/>',
+card:'<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h3"/>',
+people:'<circle cx="9" cy="8" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M16 5a3 3 0 0 1 0 6M17.5 14a5 5 0 0 1 3 5"/>',
+shield:'<path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/>',
+doc:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>'};
+const NAV=[['overview','Overview','grid'],['buckets','Department buckets','wallet'],['transactions','Transactions','swap'],['cards','Department cards','card'],['vendors','Vendors','people'],['tax','Tax compliance','shield'],['reports','Reports & exports','doc']];
+const SECTION={overview:'overview',buckets:'buckets','new-bucket':'buckets',cards:'cards','new-card':'cards','camera-card':'cards','add-funds':'cards',transactions:'transactions',exception:'transactions','exception-queued':'transactions',vendors:'vendors',tax:'tax',reports:'reports'};
+
+let S;
+const fresh=()=>({
+  buckets:[{id:'camera',name:'Camera',alloc:600000,spent:386000,cards:6},{id:'grip',name:'Grip & lighting',alloc:400000,spent:258500,cards:5},{id:'art',name:'Art department',alloc:500000,spent:275000,cards:5},{id:'loc',name:'Locations',alloc:300000,spent:165000,cards:4},{id:'pay',name:'Travel & other',alloc:600000,spent:200000,cards:4}],
+  issued:[],lastNew:null,cam:{limit:15000,spent:4850,frozen:false},addAmt:5000,exc:{nv:false,loc:false,fte:false,reg:false,pt:'',dealer:false,note:'',queued:false},flash:null,txf:'all',rq:'',rf:'card',err:{},
+  rc:{vfg:{name:'vegas-film-gear-receipt.jpg',sample:true,at:'today'},ssc:{name:'silver-state-catering-receipt.jpg',sample:true,at:'yesterday'},mss:{name:'mojave-set-supply-receipt.jpg',sample:true,at:'yesterday'},air:{name:'airline-booking-receipt.jpg',sample:true,at:'Monday'}}
+});
+S=fresh();
+const B=id=>S.buckets.find(b=>b.id===id);
+const pend=id=>S.issued.filter(c=>c.bucket===id).length;
+const BASE=[['Alex Morgan','4821','camera',15000],['Sam Rivera','7290','grip',10000],['Casey Brooks','5018','art',7500],['Taylor Chen','3156','loc',5000],['Jamie Patel','6032','pay',5000]];
+// ---- Nevada Schedule of Qualified Expenditures (Revised 2021), loaded from rules.js ----
+const ACC={};for(const r of RULES)ACC[r[0]]={code:r[0],d:r[1],q:r[2],t:r[3],c:r[4],sec:SECT[r[0].slice(0,4)]||''};
+const TAGS=[['AR','Above-the-line Nevada resident','Labor','15%','Must complete residency form'],['ANR','Above-the-line non-Nevada resident','Labor','12%',''],['BR','Below-the-line Nevada resident','Labor','15%','Must complete residency form'],['BNR','Below-the-line non-Nevada resident','Labor','0%',''],['QE','Nevada qualified expense','Expense','15%','Must meet the definition of a Nevada business'],['NQ','Non-qualified expense','Expense','0%','']];
+const isExp=a=>a&&(a.t==='QE'||a.t==='NQ'||a.t==='MIX');
+const tagTxt=a=>!a.q?'NQ · never qualifies':a.t==='ATL'?'AR or ANR · labor':a.t==='BTL'?'BR or BNR · labor':a.t==='MIX'?'BR/BNR/QE/NQ':'QE or NQ';
+const lineHint=a=>!a?'':!a.q?'This line never qualifies (NQ) on the Nevada schedule. Purchases still work but earn no credit.':`QE at 15% when the vendor is a Nevada business, otherwise NQ.${a.c?' '+a.c+'.':''}`;
+// Checks one card purchase against the schedule. Returns the tag, rate, estimated credit and every check that ran.
+const check=x=>{const a=ACC[x.acct],v=x.v||{},ch=[],P=(t,d)=>ch.push({s:'pass',t,d}),W=(t,d)=>ch.push({s:'warn',t,d}),F=(t,d)=>ch.push({s:'fail',t,d});
+  P('Production match','Card is assigned to Desert Bloom.');
+  if(!a)W('Budget line missing','The card has no account from the Nevada schedule.');
+  else{P('Budget line mapped',`${x.dept} → ${a.code} ${a.d} (${tagTxt(a)}).`);
+  if(!a.q)F('Account never qualifies',`${a.code} ${a.d} is marked NO on the schedule, so it is tagged NQ at 0%.`);
+  else if(a.t==='ATL'||a.t==='BTL')W('Labor account','This is a labor line (AR/ANR/BR/BNR). Fade2stage covers card purchases only, so labor isn’t checked yet.');
+  else{
+    if(/travel agency/i.test(a.c))(v.agency?P:F)('Nevada travel agency',v.agency?'Booked through a Nevada travel agency.':'Travel qualifies only if purchased through a Nevada travel agency. This was booked directly.');
+    if(/insurance agency/i.test(a.c))(v.agency?P:F)('Nevada insurance agency',v.agency?'Bought through a Nevada insurance agency.':'Insurance qualifies only if purchased through a Nevada insurance agency.');
+    const kit=/residents only/i.test(a.c);
+    if(kit)(v.resident===true?P:v.resident===false?F:W)('Nevada residents only',v.resident===true?'Box/kit rental paid to a Nevada resident crew member.':v.resident===false?'Box/kit rentals qualify only when paid to a Nevada resident. This crew member isn’t one.':'Box/kit rentals qualify only when paid to a Nevada resident crew member. Residency not confirmed.');
+    if(/portion driven/i.test(a.c))(v.nvMiles?P:W)('Nevada miles only',v.nvMiles?'Only the miles driven in Nevada are claimed.':'Only the portion driven in Nevada qualifies. Split out the Nevada miles.');
+    if(!ch.some(c=>c.s==='fail')&&!(kit&&v.resident===true)){
+      if(v.nv===true)P('Nevada business','Confirmed at review from the receipt and vendor details: Nevada physical location, at least one full-time equivalent employee in Nevada, and registered to transact business in Nevada (NRS 360.7583).');
+      else if(v.nv===false)F('Not a Nevada business',`Vendor (${v.place||'out of state'}) doesn’t meet NRS 360.7583: a Nevada location, a full-time equivalent employee in Nevada and Nevada registration. QE requires all three, so this purchase is NQ.`);
+      else W('Nevada business not verified',`Vendor location: ${v.place||'Nevada'}. Nothing confirms it meets NRS 360.7583 (Nevada location, a full-time equivalent employee in Nevada, registration). A reviewer assesses it from the receipt.`);
+      if(v.pt==='yes')(v.dealer?P:W)('Pass-through property',v.dealer?'Vendor sourced it out of state and regularly deals in this kind of property. Counts toward the 50% pass-through limit.':'Vendor sourced it out of state. It qualifies only if the vendor regularly deals in this kind of property.');
+    }}}
+  const tag=ch.some(c=>c.s==='fail')?'NQ':ch.some(c=>c.s==='warn')?'REVIEW':'QE',rate=tag==='QE'?15:0;
+  return{tag,rate,credit:x.amt*rate/100,ch,a}};
+const tagChip=r=>r.tag==='QE'?'<span class="chip">QE · 15%</span>':r.tag==='NQ'?'<span class="chip grey">NQ · 0%</span>':'<span class="chip warn">Needs review</span>';
+const TX=[{id:'dlr',m:'Desert Light Rentals',when:'Today, 9:18 AM',last:'7290',dept:'Grip & lighting',who:'Sam Rivera',amt:2340,acct:'2800-18',v:{nv:null,place:'Las Vegas, NV'},exc:true},
+{id:'vfg',m:'Vegas Film Gear',when:'Today, 10:42 AM',last:'4821',dept:'Camera',who:'Alex Morgan',amt:4850,acct:'2700-18',v:{nv:true,place:'Las Vegas, NV'}},
+{id:'ssc',m:'Silver State Catering',when:'Yesterday',last:'3156',dept:'Locations',who:'Taylor Chen',amt:1275,acct:'3300-16',v:{nv:true,place:'Henderson, NV'}},
+{id:'mss',m:'Mojave Set Supply',when:'Yesterday',last:'5018',dept:'Art department',who:'Casey Brooks',amt:865.5,acct:'2500-06',v:{nv:true,place:'Las Vegas, NV'}},
+{id:'pcg',m:'Pacific Coast Grip Supply',when:'Yesterday',last:'7290',dept:'Grip & lighting',who:'Sam Rivera',amt:612.4,acct:'2900-18',v:{nv:false,place:'Burbank, CA'}},
+{id:'air',m:'Airline booking · direct',when:'Monday',last:'6032',dept:'Travel & other',who:'Jamie Patel',amt:418,acct:'3900-02',v:{nv:false,agency:false,place:'online'}},
+{id:'pkt',m:'Parking citation',when:'Monday',last:'3156',dept:'Locations',who:'Taylor Chen',amt:85,acct:'3500-22',v:{nv:true,place:'Las Vegas, NV'}}];
+const txHref=x=>x.exc?(S.exc.queued?'exception-queued':'exception'):'tx-'+x.id;
+const totals=()=>{const spent=S.buckets.reduce((a,b)=>a+b.spent,0);return{spent,avail:2400000-spent}};
+const cardCounts=()=>{const total=24+S.issued.length,frozen=S.cam.frozen?1:0;return{total,active:24-frozen,pending:S.issued.length,frozen}};
+
+const go=v=>{location.hash=v};
+let toastT;const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('show'),2400)};
+const flash=v=>{const f=S.flash;if(!f||f.view!==v)return'';return`<div class="banner ${f.cls||''}"><svg class="ico" viewBox="0 0 24 24" style="width:22px;height:22px;margin-top:4px"><path d="m5 12 5 5 9-10"/></svg><div><b>${f.title}</b><p>${f.text}</p></div></div>`};
+const done=v=>S.flash&&S.flash.view===v&&S.flash.chip?`<span class="done">✓ ${S.flash.chip}</span>`:'';
+const foot=(l,r='All amounts in USD')=>`<div class="foot"><span>${l} · <button data-act="reset">Reset demo</button></span><span>${r}</span></div>`;
+const kpi=(l,v,s,hl)=>`<div class="panel kpi${hl?' hl':''}"><small>${l}</small><b>${v}</b><span>${s}</span></div>`;
+const vcard=(kind,name,num,right)=>`<div class="vcard"><div class="w">fade2stage</div><div class="k">${kind}</div><div class="n">•••• &nbsp;•••• &nbsp;•••• ${num?`<em>${num}</em>`:'&nbsp;••••'}</div><div class="b"><span>${esc(name)}</span><span>${right}</span></div></div>`;
+
+const V={};
+V.overview=()=>{const t=totals(),c=cardCounts(),exc=S.exc.queued;
+return`<div class="head"><div><h1>Production overview</h1><p class="sub"><b style="color:var(--ink);font-weight:500">Desert Bloom</b> &nbsp;· Las Vegas, NV · Shoot day 18 of 30 &nbsp;<span class="chip">In production</span></p></div>
+<div style="display:flex;gap:10px"><button class="btn" data-toast="Exports aren't connected in this prototype">⤓ Export report</button><a class="btn pri" href="#new-card">+ Issue card</a></div></div>
+<div class="kpis">${kpi('Production budget','$2,400,000','Approved production budget')}${kpi('Total spent',usd(t.spent),pct(t.spent,2400000)+'% of production budget')}${kpi('Available budget',usd(t.avail),pct(t.avail,2400000)+'% remaining to spend')}${kpi('Potential eligible spend','$1,168,895','91% of spend · subject to review',1)}</div>
+<div class="panel" style="margin-bottom:24px"><div class="ph"><div><h2>Your tax-credit outlook</h2><p style="font-size:13px">Approved amount and estimated credit based on spending to date.</p></div><a class="chip vio" href="#tax">NV SCHEDULE · REV. 2021</a></div>
+<div class="tax"><div><small>Approved tax-credit amount</small><b>$360,000</b><span>Sample approved cap—not a payment.</span></div><div class="hl"><small>Estimated credit from spend</small><b>$175,334.25</b><span>Based on $1,168,895 in potentially eligible spend.</span></div><div><small>Remaining approval capacity</small><b>$184,665.75</b><span>Amount below the cap—not guaranteed credit.</span></div></div>
+<div class="row"><span style="color:var(--vio)">48.7% of the sample approval cap</span><span class="m">Estimate is capped at $360,000</span></div><div class="bar dk" style="margin:8px 0 18px;height:6px"><i style="width:48.7%;background:#8b78d8"></i></div>
+<div class="box">Calculation: $1,168,895 potentially eligible spend × 15% Nevada rate for qualified expenses (QE) = $175,334.25 estimated credit.<br><span style="font-size:11px">Rate from the Nevada Schedule of Qualified Expenditures (Rev. 2021). Card purchases only: labor rules aren’t covered yet. The +5% rural county bonus isn’t met so far. The $360,000 approval is sample data. Flagged and NQ spend are excluded; final credit is subject to review. <a href="#tax">See the rules →</a></span></div></div>
+<div class="two wide" style="margin-bottom:24px"><div class="panel"><div class="ph"><div><h2>Department budgets</h2><p>Keep every department within its bucket.</p></div><a href="#buckets" style="font-size:12px">Department buckets →</a></div>
+<div class="scroll"><table class="stack"><thead><tr><th>DEPARTMENT</th><th>SPENT / ALLOCATED</th><th>BUDGET USED</th><th>CARDS</th></tr></thead><tbody>${S.buckets.map(b=>{const p=pct(b.spent,b.alloc);return`<tr><td>${esc(b.name)}</td><td>${usd(b.spent)} <small style="display:inline">/ ${usd(b.alloc)}</small></td><td><div style="display:flex;gap:10px;align-items:center"><div class="bar" style="width:100px"><i style="width:${p}%"></i></div><small style="display:inline">${Math.round(p)}%</small></div></td><td>${b.cards+pend(b.id)}</td></tr>`}).join('')}</tbody></table></div>
+<div class="box" style="display:flex;justify-content:space-between;margin-top:12px"><span>${c.total} cards across ${S.buckets.length} departments</span><a href="#cards">View department cards →</a></div></div>
+<div class="panel"><div class="ph"><div><h2>Tax compliance</h2><p style="margin-top:8px">Purchase-time checks · Film Nevada</p></div><span class="chip vio">NEVADA</span></div>
+<div style="display:flex;gap:14px;align-items:center"><b style="font-size:38px;font-weight:600">91%</b><span style="color:var(--ok);font-size:13px">Potentially eligible<small style="display:block;color:var(--muted);font-size:11px">of total production spend</small></span></div>
+<div class="stackbar"><i style="flex:91;background:#3f9a68"></i><i style="flex:6;background:#e2b04a"></i><i style="flex:3;background:#d9625f"></i></div>
+${[['Eligible','','$1,168,895','91%'],['Needs review','warn','$77,070','6%'],['Ineligible','bad','$38,535','3%']].map(r=>`<div class="kv"><span class="chip ${r[1]}">${r[0]}</span><b>${r[2]} <small style="display:inline;color:var(--faint);margin-left:12px">${r[3]}</small></b></div>`).join('')}
+<a class="note warn" href="#transactions" style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding:12px 14px;text-decoration:none"><span><b style="font-size:12px;margin:0">12 expenses need a closer look</b><small style="font-size:11px">Resolve flags before preparing your claim.</small></span><span style="font-size:12px">Review →</span></a></div></div>
+<div class="two wide"><div class="panel"><div class="ph"><div><h2>Recent transactions</h2><p>Every purchase tagged. Every record connected.</p></div><a href="#transactions" style="font-size:12px">View all transactions →</a></div>
+<div class="scroll"><table class="stack"><thead><tr><th>MERCHANT / DATE</th><th>DEPARTMENT</th><th class="num">AMOUNT</th><th>NEVADA TAG</th></tr></thead><tbody>${[TX[1],TX[0],TX[2],TX[4]].map(x=>{const r=check(x);return`<tr class="click" data-go="${txHref(x)}"><td>${x.m}<small>${x.when} · •• ${x.last}</small></td><td style="color:var(--muted)">${x.dept}<small>${r.a.code} ${r.a.d}</small></td><td class="num">${usd(x.amt,2)}</td><td>${x.exc&&exc?'<span class="chip vio">Queued for review</span>':tagChip(r)}</td></tr>`}).join('')}</tbody></table></div>
+<p style="font-size:11px;color:var(--muted);margin:10px 0 0">Tags applied automatically: <b style="color:var(--ink);font-weight:500">Production / Department / Budget line</b></p></div>
+<div class="panel"><h2>Your trail to a stronger claim</h2><p style="font-size:12px;color:var(--muted);margin:8px 0 16px">Build your evidence as you shoot—not after wrap.</p>
+<div class="box"><div class="row" style="margin:0 0 8px"><b style="color:var(--ink);font-weight:500">Audit preparation</b><span style="color:var(--vio)">2 of 4 complete</span></div><div class="bar dk"><i style="width:50%;background:#8b78d8"></i></div></div>
+${[['ok','Production & department tags','Applied to all transactions'],['ok','Vendor records','Local vendor details connected'],['warn','Receipt collection',`${5+TX.filter(x=>!S.rc[x.id]).length} receipts still to collect`],['warn',exc?'Compliance review · 1 queued':'Compliance review','12 flagged expenses to resolve']].map(r=>`<div class="step" style="margin:14px 4px"><span class="chip ${r[0]}" style="border-radius:50%;width:20px;height:20px;padding:0;text-align:center;line-height:20px">${r[0]==='ok'?'✓':'!'}</span><div><b>${r[1]}</b><p>${r[2]}</p></div></div>`).join('')}
+<button class="btn" style="width:100%;justify-content:center;background:var(--vio-bg);border-color:var(--vio-bg);color:var(--vio)" data-toast="The audit checklist isn't part of this prototype">View audit checklist →</button>
+<p style="font-size:10px;color:var(--muted);margin:10px 0 0">Credit eligibility and value are subject to final review.</p></div></div>
+${foot('ILLUSTRATIVE WORKSPACE · SAMPLE PRODUCTION DATA','All amounts in USD · Nevada film tax credit program')}`};
+
+V.buckets=()=>{const c=cardCounts(),n=S.buckets.length,chip=done('buckets');
+return`<div class="head"><div><h1>Department buckets</h1><p class="sub">Allocate your budget. Give every department a clear spending boundary.</p></div>${chip||'<a class="btn pri" href="#new-bucket">+ Create bucket</a>'}</div>
+${flash('buckets')}
+<div class="kpis">${kpi('Production budget','$2,400,000','Desert Bloom · Nevada')}${kpi('Allocated to buckets','$2,400,000','100% of production budget')}${kpi('Unallocated','$0','Move funds between buckets')}${S.issued.length?kpi('Department card records',c.total,`${c.active} active · ${c.pending} pending activation`):kpi('Active department cards',c.active,`Across ${n} department buckets`)}</div>
+<div class="sect"><h2>Your buckets <span class="cnt">${n}</span></h2><span class="lbl">PRODUCTION TO DATE · USD</span></div>
+<div class="buckets">${S.buckets.map(b=>{const p=pct(b.spent,b.alloc),pc=pend(b.id),isNew=b.isNew;
+const tag=isNew?(pc?'<span class="chip vio">Pending card</span>':'<span class="chip vio">New</span>'):'<span class="chip">Active</span>';
+const cards=isNew?(pc?`${pc} pending card`:'0 cards assigned'):`${b.cards+pc} active cards`;
+const link=isNew?(pc?`<a href="#cards">View card →</a>`:`<a href="#new-card" data-bucket="${b.id}">Issue card →</a>`):'<span style="color:var(--vio)">Spending cap on</span>';
+return`<div class="panel bk${isNew?' new':''}"><div class="t">${esc(b.name)}${tag}</div><div class="big">${usd(b.alloc-b.spent)}</div><div class="of">available of ${usd(b.alloc)} allocated</div><div class="bar"><i style="width:${p}%"></i></div><div class="row"><span>${usd(b.spent)} spent</span><span class="m">${p}% used</span></div><div class="row" style="margin-top:16px"><span class="m">${cards}</span>${link}</div></div>`}).join('')}
+${n<6?`<div class="panel bk cta"><b>A place for every production cost.</b><p>Split out a new department or budget line.<br>Reallocate funds without changing your total.</p><a class="btn pri" href="#new-bucket" style="align-self:flex-start">+ Create bucket</a></div>`:''}</div>
+<div class="note" style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap"><div><b style="font-size:13px;margin-bottom:4px">Your budget stays in control</b><p style="margin:0">Department cards draw from their bucket. Nevada compliance checks still apply to every purchase.</p></div><span style="font-size:12px;color:var(--vio)">Allocated budgets cannot exceed $2,400,000</span></div>
+${foot('ILLUSTRATIVE WORKSPACE · SAMPLE PRODUCTION DATA','All amounts in USD · Nevada film tax credit program')}`};
+
+let NB={name:'Wardrobe',amt:'50000',src:'pay'};
+V['new-bucket']=()=>{const s=B(NB.src)||S.buckets[0],a=+NB.amt||0,avail=s.alloc-s.spent,e=S.err;
+return`<a class="back" href="#buckets">← Department buckets</a><h1>Create department bucket</h1><p class="sub">Give a department its own allocation, spending boundary, and card access.</p>
+<div class="two"><form class="panel" id="fBucket" novalidate><div class="ex">PROTOTYPE EXAMPLE · prefilled with Wardrobe / $50,000 / Travel &amp; other · edit anything</div>
+<h3 style="margin-top:0">01 &nbsp;Department details</h3>
+<div class="f"><label for="bn">Bucket name *</label><input id="bn" data-nb="name" value="${esc(NB.name)}" autocomplete="off"><div class="${e.name?'err':'h'}">${e.name||'Use a department name your production team will recognize.'}</div></div>
+<div class="f"><label for="bp">Production</label><input id="bp" value="Desert Bloom · Las Vegas, Nevada" disabled></div>
+<h3>02 &nbsp;Fund this bucket</h3>
+<div class="f"><label for="ba">Bucket allocation *</label><div class="money"><input id="ba" data-nb="amt" inputmode="decimal" value="${esc(NB.amt)}"></div><div class="${e.amt?'err':'h'}">${e.amt||'USD · This is the maximum total spend available to this department.'}</div></div>
+<div class="f"><label for="bs">Funding source *</label><select id="bs" data-nb="src">${S.buckets.map(b=>`<option value="${b.id}"${b.id===s.id?' selected':''}>Transfer from ${esc(b.name)} (${usd(b.alloc-b.spent)} available)</option>`).join('')}</select><div class="h">All $2,400,000 is already allocated. This transfer frees up funds without increasing the budget.</div></div>
+<div class="box"><div class="kv"><span>${esc(s.name)} allocation</span><b>${usd(s.alloc)} → ${usd(s.alloc-a)}</b></div><div class="kv"><span>Available after transfer</span><b>${usd(avail-a)}</b></div><div class="kv"><span>New ${esc(NB.name||'bucket')} allocation</span><b>${usd(a)}</b></div></div>
+<h3>03 &nbsp;Spending safeguards</h3><ul class="check"><li>Stop card spending when the bucket is exhausted</li><li>Apply Nevada tax compliance checks to every purchase</li></ul><p style="font-size:11px;color:var(--muted);margin:0">Cards can be assigned after creation. No cards will be issued or moved by this transfer.</p>
+<div class="actions"><a class="btn" href="#buckets">Cancel</a><button class="btn pri" type="submit">Create bucket</button></div></form>
+<div><div class="panel"><h2 style="margin-bottom:16px">Allocation preview</h2><div class="lbl" style="color:var(--vio);text-transform:uppercase">${esc(NB.name||'New bucket')}</div><b style="display:block;font-size:34px;font-weight:600">${usd(a)}</b><p style="font-size:11px;color:var(--muted);margin:0 0 12px">Available immediately after creation</p>
+<div class="kv"><span>Cards assigned</span><b>0</b></div><div class="kv"><span>Spent so far</span><b>$0</b></div><div class="kv"><span>Transferred from</span><b>${esc(s.name)}</b></div>
+<div class="note ok" style="margin-top:12px;padding:14px"><b style="font-size:13px">Production budget stays at $2,400,000</b><p style="font-size:11px;margin:0">No new funds added. Existing spending and card assignments stay in their current buckets.</p></div></div>
+<div class="note"><b>Ready for the department’s first take.</b><p>After creating this bucket, assign department cards to give the ${esc(NB.name||'new')} team access to its allocation.</p></div></div></div>
+${foot('ILLUSTRATIVE WORKSPACE · PREFILLED CREATION EXAMPLE')}`};
+
+const cardRows=()=>{const sel=S.flash&&S.flash.view==='cards';
+return S.issued.map((c,i)=>`<tr${sel&&i===0?' class="sel"':''}><td>${esc(c.name)}<small>Virtual · ${esc(c.nick)} · ${c.acct}</small></td><td style="color:var(--muted)">${esc(B(c.bucket).name)}</td><td>${usd(c.limit)}</td><td><span class="chip warn">Pending activation</span></td></tr>`).join('')+
+BASE.map(r=>{const cam=r[2]==='camera',fz=cam&&S.cam.frozen;return`<tr class="click${cam?' sel':''}" data-go="${cam?'camera-card':''}" ${cam?'':'data-toast="Only Alex Morgan’s Camera card opens in this prototype"'}><td>${cam?`<a href="#camera-card">${r[0]} →</a>`:r[0]}<small>Virtual · •• ${r[1]}</small></td><td style="color:var(--muted)">${B(r[2]).name}</td><td>${usd(cam?S.cam.limit:r[3])}</td><td><span class="chip${fz?' bad':''}">${fz?'Frozen':'Active'}</span></td></tr>`}).join('')};
+V.cards=()=>{const c=cardCounts(),nb=S.lastNew&&B(S.lastNew),ready=nb&&!pend(nb.id),last=S.issued[0],showPending=last&&S.flash&&S.flash.view==='cards';
+let side;
+if(showPending)side=vcard(`${esc(B(last.bucket).name)} · pending activation`,last.name,'','Debit')+`<div class="note"><b style="font-size:17px">${esc(last.name.split(' ')[0])}’s card is pending activation.</b><p style="margin:0">${esc(B(last.bucket).name)} · ${usd(last.limit)} total limit<br>${usd(last.per)} maximum per purchase<br>Bucket balance: ${usd(B(last.bucket).alloc-B(last.bucket).spent)}</p><a class="btn pri" href="#buckets" style="margin-top:14px">View ${esc(B(last.bucket).name)} bucket →</a></div><div class="panel"><h2 style="font-size:15px">The card is not ready to spend yet.</h2><p style="font-size:11px;color:var(--muted);margin:10px 0 0">Card access remains pending until ${esc(last.name.split(' ')[0])} completes activation. This prototype simulates the creation state; no real card or email is sent.</p></div>`;
+else if(ready)side=vcard('Production spend','Desert Bloom','','Debit')+`<div class="note"><b style="font-size:17px">${esc(nb.name)} is ready for its first card.</b><p>Your new bucket has ${usd(nb.alloc)} available and no cards assigned. Issue a card to connect a cardholder to its budget.</p><a class="btn pri" href="#new-card" data-bucket="${nb.id}" style="margin-top:8px">Issue ${esc(nb.name)} card</a></div><div class="panel"><h2 style="font-size:15px">From issue to first purchase</h2><p style="font-size:11px;color:var(--muted);margin:10px 0 0">1. Choose a cardholder and bucket.<br>2. Set total and per-purchase limits.<br>3. Review the setup and issue the card.<br><br>New cards remain pending until the cardholder completes activation.</p></div>`;
+else side=vcard('Camera · virtual debit','Alex Morgan','4821',S.cam.frozen?'Frozen':'Active')+`<div class="panel"><h2 style="font-size:16px">Camera purchases, under control.</h2><p style="font-size:12px;color:var(--muted);margin:10px 0 16px">Pause purchases instantly, reopen spending, or increase the card allowance without changing your production budget.</p><a class="btn pri" href="#camera-card">Open Camera card</a></div>`;
+return`<div class="head"><div><h1>Department cards</h1><p class="sub">Put spending power in the right hands—with department-level control. Open a card to manage it.</p></div>${done('cards')||'<a class="btn pri" href="#new-card">+ Issue card</a>'}</div>${flash('cards')}
+<div class="kpis">${kpi('Total cards',c.total,`Across ${S.buckets.length} department buckets`)}${kpi('Active',c.active,'Ready for production purchases')}${kpi('Pending activation',c.pending,'Awaiting cardholder activation')}${kpi('Frozen',c.frozen,'Spending temporarily paused')}</div>
+<div class="two wide"><div class="panel"><div class="ph"><h2>Production cards</h2><span class="lbl">DESERT BLOOM · USD</span></div><p style="font-size:12px;color:var(--muted);margin:-4px 0 16px">Cards spend from their linked bucket. Card limits do not add to your production budget.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>CARDHOLDER / CARD</th><th>BUCKET</th><th>TOTAL CARD LIMIT</th><th>STATUS</th></tr></thead><tbody>${cardRows()}</tbody></table></div>
+<div class="row" style="margin-top:14px;font-size:11px"><span class="m">Showing ${5+S.issued.length} of ${c.total} production cards</span><span class="m">Sample card register</span></div></div><div>${side}</div></div>
+<div class="note" style="margin-top:24px"><b>One card. A clear compliance trail.</b><p style="margin:0">Production, department, and budget-line tags stay connected to every purchase. Nevada compliance checks apply automatically.</p></div>
+${foot('ILLUSTRATIVE WORKSPACE · SAMPLE CARDS · NOT LIVE ISSUANCE')}`};
+
+let NC=null;
+// Which Nevada schedule sections each department bucket can charge to (expense accounts only: labor isn't covered yet).
+const BSEC={camera:['2700'],grip:['2800','2900'],art:['2200','2300','2500','2600'],loc:['3300'],pay:['3500','3900','4000','6000','6100','6200','6300']};
+const linesFor=id=>{const b=B(id);let secs=BSEC[id];if(!secs){const w=b.name.toUpperCase().split(/[^A-Z]+/).filter(s=>s.length>3);secs=Object.keys(SECT).filter(k=>w.some(x=>SECT[k].includes(x)));if(!secs.length)secs=Object.keys(SECT)}
+  return RULES.map(r=>ACC[r[0]]).filter(a=>isExp(a)&&secs.includes(a.code.slice(0,4)))};
+const defaultLine=id=>{const l=linesFor(id);return(l.find(a=>/Purchases\/Rentals|Rentals$/.test(a.d)&&a.q)||l.find(a=>a.q)||l[0]||{}).code||''};
+const ncDefault=b=>({name:'Jordan Lee',email:'jordan.lee@example.com',nick:'Wardrobe purchases',bucket:b,acct:defaultLine(b),limit:'5000',per:'1000'});
+V['new-card']=()=>{if(!NC){const nb=S.lastNew&&!pend(S.lastNew)?S.lastNew:'camera';NC=ncDefault(nb);if(nb!=='camera')NC.nick=B(nb).name+' purchases';else NC.nick='Camera purchases'}
+const b=B(NC.bucket),e=S.err,avail=b.alloc-b.spent;
+return`<a class="back" href="#cards">← Department cards</a><h1>Issue department card</h1><p class="sub">Connect a cardholder to a bucket, set limits, and review before issuing.</p>
+<div class="two"><form class="panel" id="fCard" novalidate><div class="ex">PROTOTYPE EXAMPLE · No real card is issued and no invitation is sent.</div>
+<h3 style="margin-top:0">01 &nbsp;Who is this card for?</h3>
+<div class="g2"><div class="f"><label for="cn">Cardholder name *</label><input id="cn" data-nc="name" value="${esc(NC.name)}" autocomplete="off">${e.name?`<div class="err">${e.name}</div>`:''}</div><div class="f"><label for="ce">Email address *</label><input id="ce" type="email" data-nc="email" value="${esc(NC.email)}" autocomplete="off">${e.email?`<div class="err">${e.email}</div>`:''}</div></div>
+<div class="f"><label for="ck">Card nickname *</label><input id="ck" data-nc="nick" value="${esc(NC.nick)}"><div class="${e.nick?'err':'h'}">${e.nick||'A recognizable name for this card in your production records.'}</div></div>
+<h3>02 &nbsp;Link a department bucket</h3>
+<div class="f"><label for="cb">Department bucket *</label><select id="cb" data-nc="bucket">${S.buckets.map(x=>`<option value="${x.id}"${x.id===b.id?' selected':''}>${esc(x.name)} · ${usd(x.alloc-x.spent)} available</option>`).join('')}</select></div>
+<div class="f"><label for="ca">Nevada budget line *</label><select id="ca" data-nc="acct">${linesFor(b.id).map(a=>`<option value="${a.code}"${a.code===NC.acct?' selected':''}>${a.code} ${esc(a.d)}${a.q?'':' · never qualifies'}</option>`).join('')}</select><div class="h">${esc(lineHint(ACC[NC.acct]))} Every purchase on this card is checked against this line.</div></div>
+<div class="box" style="margin-bottom:8px"><b style="color:var(--vio);font-size:10px;margin-right:8px">VIRTUAL CARD</b>Digital card access after cardholder activation. No physical card will be ordered.</div>
+<h3>03 &nbsp;Set spending limits</h3>
+<div class="g2"><div class="f"><label for="cl">Total card limit *</label><div class="money"><input id="cl" data-nc="limit" inputmode="decimal" value="${esc(NC.limit)}"></div><div class="${e.limit?'err':'h'}">${e.limit||'Lifetime limit · no automatic reset'}</div></div><div class="f"><label for="cp">Per-purchase limit *</label><div class="money"><input id="cp" data-nc="per" inputmode="decimal" value="${esc(NC.per)}"></div><div class="${e.per?'err':'h'}">${e.per||'Each purchase must stay within this limit.'}</div></div></div>
+<div class="box"><ul class="check" style="margin:0"><li style="font-size:11px">Purchases stop at the card limit or the bucket’s available balance.</li><li style="font-size:11px">Nevada compliance checks apply to every purchase.</li></ul></div>
+<div class="actions"><a class="btn" href="#cards">Cancel</a><button class="btn pri" type="submit">Issue virtual card</button></div></form>
+<div><div id="ncPrev">${vcard(`${esc(b.name)} · virtual debit`,NC.name||'Cardholder','','Preview')}</div>
+<div class="panel" id="ncRev"><h2 style="margin-bottom:12px">Review card setup</h2><div class="kv"><span>Production</span><b>Desert Bloom</b></div><div class="kv"><span>Department bucket</span><b>${esc(b.name)}</b></div><div class="kv"><span>Nevada budget line</span><b>${NC.acct?NC.acct+' '+esc(ACC[NC.acct].d):'—'}</b></div><div class="kv"><span>Nevada tag</span><b>${NC.acct?tagTxt(ACC[NC.acct]):'—'}</b></div><div class="kv"><span>Total card limit</span><b>${usd(+NC.limit||0)}</b></div><div class="kv"><span>Per purchase</span><b>${usd(+NC.per||0)}</b></div><div class="kv"><span>Initial status</span><b>Pending activation</b></div>
+<div class="note ok" style="margin-top:12px;padding:14px"><b style="font-size:13px">Bucket balance stays at ${usd(avail)}</b><p style="font-size:11px;margin:0">Issuing a card does not move or reserve funds. Only completed spending reduces the available balance.</p></div></div>
+<div class="note"><b>Activation comes before spending.</b><p>The card starts as pending activation. The cardholder must complete activation before purchases are enabled.</p></div></div></div>
+${foot('ILLUSTRATIVE WORKSPACE · PREFILLED CARD-ISSUING EXAMPLE')}`};
+
+V['camera-card']=()=>{const c=S.cam,rem=c.limit-c.spent,b=B('camera'),fz=c.frozen;
+return`<a class="back" href="#cards">← Department cards</a><h1>Camera card</h1><p class="sub">Alex Morgan · Virtual debit · Ending 4821 · Desert Bloom</p>
+${flash('camera-card')||(fz?`<div class="banner" style="background:var(--bad-bg);color:var(--bad)"><div><b>Card frozen · purchases paused</b><p>New purchases are declined until you unfreeze. Records, limits and the linked bucket are unchanged.</p></div></div>`:`<div class="banner"><div><b>Card active · purchases enabled</b><p>Spending remains subject to the card limit, bucket balance, and Nevada compliance rules.</p></div></div>`)}
+<div class="two"><div class="panel"><h2 style="margin-bottom:16px">Spending allowance</h2>
+<div class="three"><div><small class="lbl">Remaining allowance</small><b style="display:block;font-size:26px;color:${fz?'var(--faint)':'var(--vio)'};font-weight:600">${usd(rem)}</b></div><div><small class="lbl">Total card limit</small><b style="display:block;font-size:26px;font-weight:600">${usd(c.limit)}</b></div><div><small class="lbl">Spent on this card</small><b style="display:block;font-size:26px;font-weight:600">${usd(c.spent)}</b></div></div>
+<p style="font-size:11px;color:var(--muted);margin:12px 0">Remaining allowance is the card limit minus recorded spend. A frozen card cannot use this allowance.</p>
+<div style="display:flex;gap:12px;margin:16px 0 20px;flex-wrap:wrap"><button class="btn" data-act="freeze">${fz?'Unfreeze card':'Freeze card'}</button><a class="btn pri" href="#add-funds">+ Add funds</a></div>
+<div class="box"><b style="color:var(--ink);font-size:13px;font-weight:600;display:block;margin-bottom:6px">Linked department bucket</b><div class="kv"><span>Department</span><b>Camera</b></div><div class="kv"><span>Bucket allocation</span><b>${usd(b.alloc)}</b></div><div class="kv"><span>Spent across the bucket</span><b>${usd(b.spent)}</b></div><div class="kv"><span>Bucket available</span><b>${usd(b.alloc-b.spent)}</b></div><p style="margin:6px 0 0;font-size:11px">Card allowance is not a separate bank balance. Only completed production spending reduces the bucket balance.</p></div>
+<h3>Recent card activity</h3><div class="kv" style="align-items:center"><span style="color:var(--ink)">Vegas Film Gear<small style="display:block;color:var(--muted);font-size:11px">Today, 10:42 AM · Camera / 2700-18 Camera Rentals</small></span><b>$4,850.00 &nbsp;<a class="chip" href="#tx-vfg">QE · 15%</a></b></div>
+<div class="note" style="margin-top:14px;padding:14px 16px"><b style="font-size:13px">Freeze is reversible. Your records stay intact.</b><p style="font-size:11px;margin:0">Use Unfreeze card to reopen spending. The card number, linked bucket, and existing limits stay the same.</p></div></div>
+<div>${vcard('Camera · virtual debit','Alex Morgan','4821',fz?'Frozen':'Active')}<div class="panel"><h2 style="font-size:16px;margin-bottom:12px">Always-on safeguards</h2><p style="font-size:12px;color:var(--muted);margin:0">• Purchases cannot exceed remaining card allowance.<br>• Camera bucket must have enough available budget.<br>• Nevada purchase checks stay on.<br>• Freezing blocks new purchases only.</p><p style="font-size:11px;color:var(--muted);margin:14px 0 0">This workflow manages the existing Camera card. It does not change other department cards.</p></div></div></div>
+${foot('INTERACTIVE SAMPLE · NOT CONNECTED TO A CARD ISSUER')}`};
+
+V['add-funds']=()=>{const c=S.cam,a=S.addAmt,b=B('camera'),avail=b.alloc-b.spent,newRem=c.limit+a-c.spent,over=newRem>avail;
+return`<a class="back" href="#camera-card">← Camera card</a><h1>Add funds to card</h1><p class="sub">Increase Alex Morgan’s spending allowance within the Camera bucket.</p>
+<div class="banner vio"><div><b style="font-size:13px">Interactive sample · choose an amount below</b><p style="font-size:11px">This increases the total card limit. It is not a bank transfer, new deposit, or separate card balance.</p></div></div>
+<div class="two"><div class="panel"><h3 style="margin-top:0">01 &nbsp;Choose an allowance increase</h3><div class="presets">${[1000,2500,5000].map(v=>`<button data-amt="${v}" class="${v===a?'on':''}" aria-pressed="${v===a}">+ ${usd(v)}</button>`).join('')}</div>
+<div class="amt"><small>AMOUNT TO ADD · USD</small><b>${usd(a)}</b></div><p style="font-size:11px;color:var(--muted);margin:12px 0">Preset amounts let you test the workflow. Typed amounts would be part of the app implementation.</p>
+<h3>02 &nbsp;Review the new limit</h3><div class="kv"><span>Current card limit</span><b>${usd(c.limit)}</b></div><div class="kv"><span>Allowance to add</span><b>${usd(a)}</b></div><div class="kv"><span>New total card limit</span><b>${usd(c.limit+a)}</b></div><div class="kv"><span>Recorded spend</span><b>${usd(c.spent)}</b></div><div class="kv"><span>New remaining allowance</span><b>${usd(newRem)}</b></div>
+<div class="box" style="margin-top:12px"><b style="color:var(--ink);font-size:13px;font-weight:600">Budget source · Camera</b><div class="kv"><span>Available in linked bucket</span><b>${usd(avail)}</b></div><p style="margin:0;font-size:11px">The new remaining allowance cannot exceed the bucket’s available budget. Issued allowances are not reserved funds, so purchases still check the live bucket balance.</p></div>
+${over?'<p class="f"><span class="err">This would exceed the Camera bucket’s available budget.</span></p>':''}
+<div class="actions"><a class="btn" href="#camera-card">Cancel</a><button class="btn pri" data-act="addfunds"${over?' disabled':''}>Confirm addition</button></div></div>
+<div><div class="panel"><h2 style="margin-bottom:12px">Camera purchases</h2><p style="font-size:12px;color:var(--muted);margin:0 0 8px">Alex Morgan · Virtual debit · •• 4821</p><div class="kv"><span>Card status</span><b>${c.frozen?'Frozen':'Active'}</b></div><div class="kv"><span>Department</span><b>Camera</b></div><div class="kv"><span>Production</span><b>Desert Bloom</b></div></div>
+<div class="note ok"><b style="font-size:16px">Your production budget stays the same.</b><p>Camera bucket allocation remains ${usd(b.alloc)} and its available budget stays ${usd(avail)} until more spending happens.</p><p style="font-size:11px">This action only changes the selected card’s spending allowance. Other cards are unchanged.</p></div></div></div>
+${foot('INTERACTIVE SAMPLE · NO REAL FUNDS MOVE')}`};
+
+// ---- Receipts: one per purchase, uploaded by the cardholder or production. Kept in this browser window only. ----
+const xml=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
+const rcSVG=x=>{const a=ACC[x.acct]||{d:''},L=(y,t,s=13,w=400,anchor='start',xx=24)=>`<text x="${anchor==='end'?276:xx}" y="${y}" font-size="${s}" font-weight="${w}" text-anchor="${anchor}" font-family="Courier New,monospace" fill="#222">${xml(t)}</text>`;
+  const s=`<svg xmlns="http://www.w3.org/2000/svg" width="300" height="400" viewBox="0 0 300 400"><rect width="300" height="400" fill="#fffdf7"/>${L(46,x.m.toUpperCase(),15,700,'middle',150).replace('x="24"','x="150"')}${L(68,x.v.place||'',12,400,'middle',150).replace('x="24"','x="150"')}<line x1="24" y1="90" x2="276" y2="90" stroke="#999" stroke-dasharray="4 4"/>${L(116,x.when)}${L(140,a.d||'Purchase')}${L(140,usd(x.amt,2),13,400,'end')}${L(164,'Production: Desert Bloom',11)}<line x1="24" y1="190" x2="276" y2="190" stroke="#999" stroke-dasharray="4 4"/>${L(218,'TOTAL',14,700)}${L(218,usd(x.amt,2),14,700,'end')}${L(250,'VISA DEBIT •• '+x.last,11)}${L(272,'APPROVED',11)}${L(360,'SAMPLE RECEIPT · NOT A REAL DOCUMENT',9,400,'middle',150).replace('x="24"','x="150"')}</svg>`;
+  return'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s)};
+const kb=n=>n>1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB';
+const hasRc=x=>!!S.rc[x.id];
+const rcChip=x=>hasRc(x)?'<span class="chip">Attached</span>':'<span class="chip warn">Missing</span>';
+const rcBox=x=>{const r=S.rc[x.id];
+  if(r){const src=r.sample?rcSVG(x):r.img?r.url:'';return`<div class="rc"><div class="rcimg">${src?`<img src="${src}" alt="Receipt for ${esc(x.m)}">`:'<div class="pdf">PDF</div>'}</div><div style="flex:1"><b style="font-weight:500;overflow-wrap:anywhere">${esc(r.name)}</b><small>${r.sample?'Sample receipt':kb(r.size)} · attached ${esc(r.at)}</small><div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><label class="btn">Replace<input type="file" data-rcpt="${x.id}" accept="image/*,application/pdf" hidden></label><button class="btn" data-rcrm="${x.id}">Remove</button></div></div></div>`}
+  return`<label class="drop" data-drop="${x.id}"><input type="file" data-rcpt="${x.id}" accept="image/*,application/pdf" hidden><svg class="ico" viewBox="0 0 24 24" style="width:26px;height:26px"><path d="M12 16V4M7 9l5-5 5 5M4 16v4h16v-4"/></svg><b>Upload receipt</b><span>Drop a photo or PDF here, or click to choose</span></label>`};
+const rcPanel=x=>`<div class="panel"><div class="ph"><h2>Receipt</h2>${rcChip(x)}</div>${rcBox(x)}<p style="font-size:11px;color:var(--muted);margin:12px 0 0">The receipt is the evidence a reviewer uses for this purchase: vendor name and address, what was bought, and the total. In this prototype it stays in your browser window only.</p></div>`;
+
+V.transactions=()=>{const t=totals(),q=S.exc.queued,f=S.txf;
+const rows=TX.map(x=>({x,r:check(x)})).filter(o=>f==='all'||(f==='review'&&o.r.tag==='REVIEW')||(f==='nq'&&o.r.tag==='NQ')||(f==='rc'&&!hasRc(o.x)));
+const nr=TX.filter(x=>check(x).tag==='REVIEW').length,nn=TX.filter(x=>check(x).tag==='NQ').length,nm=TX.filter(x=>!hasRc(x)).length;
+return`<h1>Transactions</h1><p class="sub">Card-captured purchases, checked against the Nevada schedule at purchase. Attach a receipt to each one; only exceptions need more.</p>
+<div class="kpis">${kpi('Total production spend',usd(t.spent),'All spending · production to date')}${kpi('Exceptions to review','$77,070','12 expenses · eligibility unconfirmed')}${kpi('Receipts missing',nm,`of ${TX.length} recent purchases`)}${kpi('Queued for review',q?1:0,'Exceptions queued · not approved')}</div>
+<div class="panel"><div class="ph"><h2>Recent transactions</h2><span class="lbl">DESERT BLOOM · USD</span></div>
+<div class="filters" style="flex-wrap:wrap"><button data-txf="all" class="${f==='all'?'on':''}">All purchases · ${TX.length}</button><button data-txf="review" class="${f==='review'?'on':''}">Needs review · ${nr}</button><button data-txf="nq" class="${f==='nq'?'on':''}">Not qualified · ${nn}</button><button data-txf="rc" class="${f==='rc'?'on':''}">Missing receipt · ${nm}</button></div>
+<p style="font-size:12px;color:var(--muted);margin:0 0 14px">Open any purchase to attach its receipt and see which Nevada rules it passed. ${q?'The Desert Light Rentals exception is queued for review.':'Desert Light Rentals needs a receipt so a reviewer can assess it.'}</p>
+<div class="scroll"><table class="stack"><thead><tr><th>MERCHANT / DATE</th><th>DEPARTMENT / BUDGET LINE</th><th class="num">AMOUNT</th><th>NEVADA TAG</th><th class="num">EST. CREDIT</th><th>RECEIPT</th><th>REVIEW STATUS</th></tr></thead><tbody>
+${rows.map(({x,r})=>{const h=txHref(x),st=x.exc?(q?['Queued for review','var(--vio)']:['Action needed','var(--warn)']):r.tag==='NQ'?['Not required · NQ','var(--muted)']:['Not required','var(--muted)'];
+return`<tr class="click${x.exc?' sel':''}" data-go="${h}"><td><a href="#${h}">${x.m} →</a><small>${x.when} · ${x.who} · •• ${x.last}</small></td><td style="color:var(--muted)">${x.dept}<small>${r.a.code} ${r.a.d}</small></td><td class="num">${usd(x.amt,2)}</td><td>${x.exc&&q?'<span class="chip vio">Queued</span>':tagChip(r)}</td><td class="num">${r.tag==='QE'?usd(r.credit,2):'—'}</td><td>${rcChip(x)}</td><td style="color:${st[1]};font-weight:${x.exc?500:400}">${st[0]}</td></tr>`}).join('')||'<tr><td colspan="7" style="color:var(--muted);padding:24px 12px">No purchases in this view.</td></tr>'}</tbody></table></div>
+<div class="legend">NEVADA TAGS <span class="chip">QE · 15%</span><span class="chip warn">Needs review</span><span class="chip grey">NQ · 0%</span></div><p style="font-size:11px;color:var(--muted);margin:0">QE = Nevada qualified expense from a Nevada business. NQ purchases still go through; they just earn no credit. Rule checks are not a final tax-eligibility decision.</p></div>
+<div class="three" style="margin-top:24px">${[['01 &nbsp;Capture the purchase','Card activity supplies merchant and amount; card setup adds the production, department and Nevada budget line.'],['02 &nbsp;Attach the receipt','The cardholder uploads a photo or PDF. It becomes the evidence for that purchase.'],['03 &nbsp;Review only exceptions','A reviewer assesses what the rules can’t settle, like whether the vendor is a Nevada business. Submission is not tax approval.']].map(s=>`<div class="note"><b style="font-size:13px">${s[0]}</b><p style="margin:0">${s[1]}</p></div>`).join('')}</div>
+${foot('INTERACTIVE SAMPLE · SIMULATED CARD DATA · RULES FROM NEVADA SCHEDULE REV. 2021')}`};
+
+const ruleCards=r=>r.ch.map(c=>`<div class="rule${c.s==='warn'?' warn':''}"${c.s==='fail'?' style="background:var(--bad-bg);color:var(--bad)"':''}><b>${c.s==='pass'?'PASSED':c.s==='warn'?'CHECK':'NOT QUALIFIED'} &nbsp;· &nbsp;${c.t}</b>${esc(c.d)}</div>`).join('');
+const detailRows=(x,r,extra=[])=>[['Merchant',x.m],['Amount',usd(x.amt,2)],['Merchant location',x.v.place||'—'],['Cardholder',`${x.who} · •• ${x.last}`],['Department · card setup',x.dept],['Budget line · card setup',`${r.a.code} ${r.a.d}`],['Schedule tag',tagTxt(r.a)],...extra].map(k=>`<div class="kv"><span>${k[0]}</span><b>${esc(k[1])}</b></div>`).join('');
+const rulesPanel=r=>`<div class="panel"><h2>Nevada rules applied</h2><p class="lbl" style="margin:4px 0 14px">SCHEDULE OF QUALIFIED EXPENDITURES · REV. 2021</p>${ruleCards(r)}<p style="font-size:11px;color:var(--muted);margin:0">Checks follow the schedule you supplied. They are not legal or tax advice; final eligibility is decided at review.</p></div>`;
+
+V.tx=id=>{const x=TX.find(t=>t.id===id),r=check(x);
+const head=r.tag==='QE'?['','Qualified expense · QE at 15%',`Estimated credit ${usd(r.credit,2)}. Every rule for ${r.a.code} ${r.a.d} passed.`]:r.tag==='NQ'?['bad','Not qualified · NQ at 0%','The purchase went through, but it earns no Nevada credit. '+(r.ch.find(c=>c.s==='fail')||{}).d]:['warn','Needs review',''];
+return`<a class="back" href="#transactions">← Transactions</a><h1>${x.m}</h1><p class="sub">${usd(x.amt,2)} · ${x.when} · Desert Bloom · card-captured sample</p>
+<div class="banner ${head[0]==='bad'?'':head[0]}"${head[0]==='bad'?' style="background:var(--bad-bg);color:var(--bad)"':''}><div><b>${head[1]}</b><p>${esc(head[2])}</p></div></div>
+<div class="two"><div><div class="panel"><h2 style="margin-bottom:12px">Captured purchase details</h2>${detailRows(x,r,[['Nevada tag',r.tag==='QE'?'QE · 15%':'NQ · 0%'],['Estimated credit',r.tag==='QE'?usd(r.credit,2):'$0.00']])}</div>${rcPanel(x)}</div>
+<div>${rulesPanel(r)}</div></div>
+${foot('INTERACTIVE SAMPLE · SIMULATED CARD CAPTURE AND RULE CHECKS')}`};
+
+const SAMPLE_NOTE='Vendor says the lighting package came from its own Las Vegas inventory.';
+const known=e=>[['loc','Has a physical location in Nevada'],['fte','Has at least one full-time equivalent employee in Nevada'],['reg','Is registered to transact business in Nevada']];
+V.exception=()=>{const x=TX[0],e=S.exc,r=check(x),ok=hasRc(x),pot=x.amt*.15;
+return`<a class="back" href="#transactions">← Transactions</a><h1>Desert Light Rentals</h1><p class="sub">$2,340.00 · Today, 9:18 AM · Desert Bloom · card-captured sample</p>
+<div class="banner warn"><div><b>1 exception · attach the receipt so a reviewer can assess this vendor</b><p style="font-size:11px">${r.a.code} ${r.a.d} earns 15% only if the vendor is a Nevada business (NRS 360.7583). Fade2stage doesn’t verify vendors yet, so a reviewer decides from the receipt and anything you know.</p></div></div>
+<div class="two"><div><div class="panel"><h2 style="margin-bottom:12px">Captured purchase details</h2>${detailRows(x,r,[['Review status','Action needed'],['If approved','QE · 15% = '+usd(pot,2)+' est. credit']])}</div>
+<div class="panel" id="resolve"><h2 style="margin-bottom:16px">Resolve the exception</h2>
+<div class="box" style="padding:18px;margin-bottom:14px"><div class="ph" style="margin-bottom:12px"><b style="color:var(--ink);font-size:13px;font-weight:600">1. Attach the receipt <span style="color:var(--bad)">*</span></b>${rcChip(x)}</div>${rcBox(x)}</div>
+<div class="box" style="padding:18px;margin-bottom:14px"><b style="color:var(--ink);font-size:13px;font-weight:600">2. What do you know about the vendor? <span style="font-weight:400;color:var(--muted)">(optional)</span></b><p style="margin:6px 0 4px">A Nevada business needs all three. Tick only what you know; the reviewer checks the rest.</p>
+${known().map(c=>`<label style="display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--ink);cursor:pointer;margin-top:8px"><input type="checkbox" data-exc="${c[0]}" ${e[c[0]]?'checked':''} style="width:18px;height:18px;margin-top:2px;flex:none">${c[1]}</label>`).join('')}
+<p style="margin:14px 0 6px">Did the vendor get this equipment from outside Nevada to rent to you? A pass-through qualifies only if the vendor regularly deals in it.</p>
+<div style="display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--ink)">${[['no','No, their own Nevada stock'],['yes','Yes, from out of state'],['unsure','Not sure']].map(o=>`<label style="display:flex;gap:8px;align-items:center;cursor:pointer;min-height:32px"><input type="radio" name="pt" data-exc="pt" value="${o[0]}" ${e.pt===o[0]?'checked':''} style="width:18px;height:18px">${o[1]}</label>`).join('')}</div>
+${e.pt==='yes'?`<label style="display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--ink);cursor:pointer;margin-top:12px"><input type="checkbox" data-exc="dealer" ${e.dealer?'checked':''} style="width:18px;height:18px;margin-top:2px">Desert Light Rentals regularly rents lighting equipment of this kind.</label>`:''}</div>
+<div class="f" style="margin-bottom:12px"><label for="xc" class="lbl" style="font-weight:400">Notes for the reviewer (optional)</label><textarea id="xc" data-exc="note" placeholder="Anything the receipt doesn’t show…">${esc(e.note)}</textarea></div>
+<button class="btn" data-act="sample">Use sample receipt</button>
+<p style="font-size:11px;color:var(--muted);margin:12px 0">The original purchase data and rule results stay with the review.</p>
+<div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="#transactions">Back to transactions</a><button class="btn pri" data-act="sendexc" id="sendexc"${ok?'':' disabled'}>Send exception for review</button></div>
+${ok?'':'<p style="font-size:11px;color:var(--warn);margin:10px 0 0">Attach the receipt to send.</p>'}</div></div>
+<div>${rulesPanel(r)}<div class="note"><b style="font-size:17px">One exception. One review packet.</b><p>Automatically included: merchant, amount, purchase time, card context, budget line and every rule result.</p><p>You add the receipt. A reviewer judges the Nevada business question from it until vendor verification arrives in a later version.</p></div></div></div>
+${foot('INTERACTIVE SAMPLE · SIMULATED CARD CAPTURE, RULE CHECKS AND REVIEW')}`};
+
+V['exception-queued']=()=>{if(!S.exc.queued)return V.exception();const e=S.exc,pot=2340*.15,x=TX[0],kn=known().filter(c=>e[c[0]]).map(c=>c[1].replace(/^(Has|Is) /,'')).join('; ');
+return`<h1>Exception sent for review</h1><p class="sub">Desert Light Rentals · $2,340.00 · Grip &amp; lighting · 2800-18 Electric Package</p>
+<div class="banner vio"><div><b>Purchase captured. Receipt attached. Exception queued.</b><p>The review packet holds the purchase data, the receipt, every Nevada rule result and your notes. This is not tax approval.</p></div></div>
+<div class="two"><div><div class="panel"><h2 style="margin-bottom:12px">Exception review record</h2>${[['Merchant','Desert Light Rentals'],['Amount','$2,340.00'],['Cardholder','Sam Rivera · •• 7290'],['Budget line','Grip & lighting / 2800-18 Electric Package'],['Receipt',S.rc.dlr?S.rc.dlr.name:'—'],['Known about the vendor',kn||'Nothing given · reviewer to assess'],['Pass-through',e.pt==='yes'?(e.dealer?'Yes · vendor regularly deals in this property':'Yes · regular dealing not confirmed'):e.pt==='no'?'No · vendor’s own Nevada stock':e.pt==='unsure'?'Not sure':'Not answered'],['Notes',e.note||'—'],['Review status','Queued for review'],['If approved','QE · 15% = '+usd(pot,2)],['Tax eligibility','Unconfirmed']].map(r=>`<div class="kv"><span>${r[0]}</span><b style="max-width:60%;overflow-wrap:anywhere">${esc(r[1])}</b></div>`).join('')}
+<div style="display:flex;gap:12px;margin-top:16px;flex-wrap:wrap"><a class="btn pri" href="#transactions">Back to transactions</a><a class="btn" href="#tax">View Nevada rules</a></div></div>
+<div class="panel"><h2>What’s complete—and what isn’t</h2>${[['','COMPLETE','Purchase data captured','Merchant, amount, time and card details are in the record.'],['','COMPLETE','Receipt attached','The receipt and your notes are included for review.'],['warn','PENDING','Nevada business assessment','A reviewer decides from the receipt whether the vendor meets NRS 360.7583.']].map(s=>`<div class="step"><span class="chip ${s[0]}" style="font-size:9px;padding:6px">${s[1]}</span><div><b>${s[2]}</b><p>${s[3]}</p></div></div>`).join('')}</div></div>
+<div>${rcPanel(x)}<div class="note warn"><b style="font-size:17px">Queued is not approved.</b><p>The $2,340.00 purchase stays in needs-review spend until a reviewer confirms it. Only then does it count toward the 15% estimate.</p></div>
+<div class="panel"><h2 style="font-size:15px;margin-bottom:10px">Review workflow updated</h2><div class="kv"><span>Purchase data</span><b>Captured</b></div><div class="kv"><span>Queued for review</span><b>1 expense</b></div><div class="kv"><span>Pass-through purchases</span><b>${e.pt==='yes'?'1 · counts toward 50% limit':'0'}</b></div><div class="kv"><span>Expenses needing assessment</span><b>12 expenses</b></div></div></div></div>
+${foot('INTERACTIVE SAMPLE · SIMULATED CARD DATA AND REVIEW · NO LIVE SUBMISSION')}`};
+
+// ---- Test a purchase: runs the same check() the cards use, on a purchase you describe. ----
+const ttFresh=()=>({m:'Desert Light Rentals',amt:'2340',acct:'2800-18',nv:'yes',place:'Las Vegas, NV',agency:false,resident:'',miles:false,pt:'no',dealer:false,preset:'nvlight'});
+const TTP=[
+ ['nvlight','Lighting rental, Nevada vendor',{m:'Desert Light Rentals',amt:'2340',acct:'2800-18',nv:'yes',place:'Las Vegas, NV',pt:'no'}],
+ ['flightdirect','Flight booked direct',{m:'Airline booking',amt:'418',acct:'3900-02',nv:'no',place:'online',agency:false}],
+ ['flightagency','Flight via Nevada travel agency',{m:'Silver State Travel',amt:'418',acct:'3900-02',nv:'yes',place:'Las Vegas, NV',agency:true}],
+ ['kitca','Kit rental to California crew',{m:'Camera kit · crew member',amt:'350',acct:'2700-82',nv:'unknown',place:'Los Angeles, CA',resident:'no'}],
+ ['kitnv','Kit rental to Nevada crew',{m:'Camera kit · crew member',amt:'350',acct:'2700-82',nv:'unknown',place:'Henderson, NV',resident:'yes'}],
+ ['passthru','Camera from Burbank via Nevada rental house',{m:'Vegas Film Gear',amt:'4850',acct:'2700-18',nv:'yes',place:'Las Vegas, NV',pt:'yes',dealer:true}],
+ ['nostaff','Vegas address, no Nevada employees',{m:'Strip Prop House',amt:'900',acct:'2600-78',nv:'no',place:'Las Vegas, NV'}],
+ ['unknown','Vendor status unknown',{m:'Mojave Set Supply',amt:'865.50',acct:'2500-06',nv:'unknown',place:'Las Vegas, NV'}],
+ ['mileage','Mileage, Las Vegas to Los Angeles',{m:'Personal vehicle mileage',amt:'190',acct:'3500-18',nv:'yes',place:'Las Vegas, NV',miles:false}],
+ ['ticket','Parking ticket',{m:'Parking citation',amt:'85',acct:'3500-22',nv:'yes',place:'Las Vegas, NV'}],
+ ['insure','Insurance, out-of-state broker',{m:'Production insurance policy',amt:'12000',acct:'6000-02',nv:'no',place:'New York, NY',agency:false}],
+ ['labor','Director of Photography on a card',{m:'DP day rate',amt:'1500',acct:'2700-02',nv:'yes',place:'Las Vegas, NV'}]];
+const ttX=t=>({acct:t.acct,amt:+t.amt||0,dept:(ACC[t.acct]?ACC[t.acct].sec:'').toLowerCase().replace(/(^|[\s/(])\S/g,s=>s.toUpperCase()),
+  v:{nv:t.nv==='yes'?true:t.nv==='no'?false:null,place:t.place,agency:!!t.agency,resident:t.resident==='yes'?true:t.resident==='no'?false:null,nvMiles:!!t.miles,pt:t.pt,dealer:!!t.dealer}});
+const ttSec=()=>{const g={};for(const r of RULES){const a=ACC[r[0]],k=a.code.slice(0,4);(g[k]=g[k]||[]).push(a)}return g};
+// ---- Paste a Stripe purchase: reads a Stripe Issuing authorization, transaction or webhook event and fills the tester. ----
+// Stripe sends merchant name, city, state, country and category. It never says which budget line a purchase is for
+// (that comes from the card's metadata) or whether the vendor is a Nevada business (that comes from review).
+const STS=[
+ ['vfg','Las Vegas rental house · webhook',{id:'evt_1QsamplE01',object:'event',type:'issuing_authorization.request',data:{object:{id:'iauth_1QsamplVFG',object:'issuing.authorization',amount:0,approved:false,currency:'usd',status:'pending',
+   pending_request:{amount:485000,currency:'usd',merchant_amount:485000,merchant_currency:'usd'},
+   card:{id:'ic_1QsamplCAM',object:'issuing.card',last4:'4821',cardholder:{id:'ich_1QsamplAM',name:'Alex Morgan'},metadata:{production:'Desert Bloom',budget_line:'2700-18'}},
+   merchant_data:{category:'photographic_photocopy_microfilm_equipment_and_supplies',category_code:'5044',city:'Las Vegas',country:'US',name:'VEGAS FILM GEAR',postal_code:'89118',state:'NV'},metadata:{}}}}],
+ ['pcg','Burbank supplier · transaction',{id:'ipi_1QsamplPCG',object:'issuing.transaction',amount:-61240,currency:'usd',type:'capture',card:'ic_1QsamplGRP',authorization:'iauth_1QsamplPCG',
+   merchant_data:{category:'hardware_stores',category_code:'5251',city:'Burbank',country:'US',name:'PACIFIC COAST GRIP SUPPLY',postal_code:'91502',state:'CA'},metadata:{budget_line:'2900-18'}}],
+ ['amzn','Amazon order · authorization',{id:'iauth_1QsamplAMZ',object:'issuing.authorization',amount:14799,approved:true,currency:'usd',status:'closed',
+   card:{id:'ic_1QsamplART',object:'issuing.card',last4:'5018',cardholder:{id:'ich_1QsamplCB',name:'Casey Brooks'},metadata:{production:'Desert Bloom',budget_line:'2500-06'}},
+   merchant_data:{category:'book_stores',category_code:'5942',city:'Amzn.com/bill',country:'US',name:'AMZN Mktp US*2K4LM0',postal_code:'98109',state:'WA'},metadata:{}}],
+ ['dlr','Vegas vendor, no budget line on card',{id:'iauth_1QsamplDLR',object:'issuing.authorization',amount:234000,approved:true,currency:'usd',status:'closed',
+   card:{id:'ic_1QsamplLGT',object:'issuing.card',last4:'7290',cardholder:{id:'ich_1QsamplSR',name:'Sam Rivera'},metadata:{production:'Desert Bloom'}},
+   merchant_data:{category:'equipment_tool_furniture_and_appliance_rental_and_leasing',category_code:'7394',city:'Las Vegas',country:'US',name:'DESERT LIGHT RENTALS',postal_code:'89103',state:'NV'},metadata:{}}]];
+const stNorm=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+const stRead=txt=>{let o;
+  try{o=JSON.parse(txt)}catch(e){return{err:'That isn’t valid JSON. Copy the whole object from Stripe: the purchase’s JSON in the Dashboard, the API response, or the webhook event from the Stripe CLI.'}}
+  if(o&&o.object==='event'&&o.data&&o.data.object)o=o.data.object;
+  if(!o||!/^issuing\.(authorization|transaction)$/.test(o.object))return{err:'This isn’t a Stripe Issuing purchase. Look for "object": "issuing.authorization" or "issuing.transaction", or paste the webhook event that contains one.'};
+  const md=o.merchant_data||{},auth=o.object==='issuing.authorization',pr=o.pending_request||{};
+  const cents=Math.abs(auth?(o.amount||pr.amount||o.merchant_amount||0):(o.amount||0)),cur=(auth&&!o.amount&&pr.currency)||o.currency||'usd';
+  const meta={...(o.card&&typeof o.card==='object'&&o.card.metadata||{}),...(o.metadata||{})},line=String(meta.budget_line||meta.budget_code||meta.account||'').trim();
+  const place=[md.city,md.state].filter(Boolean).join(', ')+(md.country&&md.country!=='US'?` (${md.country})`:''),name=md.name||'';
+  const amzn=/\bamzn\b|amazon/i.test(name),known=TX.find(x=>stNorm(x.m)===stNorm(name));
+  let nv,nvWhy;
+  if(amzn){nv='unknown';nvWhy='Amazon marketplace: the card shows Amazon’s billing address, not the seller. Check “Sold by” and “Ships from” on the receipt.'}
+  else if(md.country&&md.country!=='US'){nv='no';nvWhy=`Stripe shows the merchant in ${md.country}, so it has no Nevada location.`}
+  else if(md.state&&md.state!=='NV'){nv='no';nvWhy=`Stripe shows the merchant in ${md.state}, not Nevada, so it fails the Nevada location test.`}
+  else if(known&&known.v.nv===true){nv='yes';nvWhy='Matches a vendor already confirmed at review.'}
+  else if(known&&known.v.nv===false){nv='no';nvWhy='Matches a vendor already found not to be a Nevada business.'}
+  else{nv='unknown';nvWhy=known?'Known vendor, still waiting on review.':'Stripe can’t say this. The vendor isn’t in the register yet, so a reviewer checks the receipt.'}
+  const rows=[
+   ['Merchant',name||'missing',name?'ok':'miss'],
+   ['Amount',cents?usd(cents/100,2)+(cur!=='usd'?' '+cur.toUpperCase():''):'missing',cents?'ok':'miss'],
+   ['Location',place||'missing',place?'ok':'miss'],
+   ['Category',md.category_code?`${md.category_code} ${String(md.category||'').replace(/_/g,' ')}`:'missing','info','Shown for reference. A category isn’t a budget line.'],
+   ['Budget line',ACC[line]?`${line} ${ACC[line].d}`:line?`${line} isn’t on the Nevada schedule`:'not on the card',ACC[line]?'ok':'miss',ACC[line]?'From the card’s metadata.':'Add budget_line to the card’s metadata in Stripe, or pick one below.'],
+   ['Nevada business',nv==='yes'?'Yes':nv==='no'?'No':'Not known',nv==='unknown'?'miss':'ok',nvWhy]];
+  const notes=[];
+  if(auth&&o.status==='reversed')notes.push('This authorization was reversed, so no money was spent.');
+  else if(auth&&o.approved===false&&o.status!=='pending')notes.push('Stripe declined this purchase, so nothing was spent.');
+  if(auth&&o.status==='pending'&&pr.amount)notes.push('Live approval request: Fade2stage would tag it as the card is used.');
+  if(cur!=='usd')notes.push('Not in US dollars. The credit estimate treats the amount as dollars.');
+  return{id:o.id||'',kind:auth?'authorization':'transaction',rows,notes,
+   tt:{m:name,amt:cents?(cents/100).toFixed(2):'',acct:ACC[line]?line:'',nv,place:amzn?'Amazon marketplace, seller not shown':place,agency:false,resident:'',miles:false,pt:'no',dealer:false,preset:''}}};
+const stApply=txt=>{S.st=txt;const r=stRead(txt);if(r.err){S.stErr=r.err;return}S.stErr='';S.tt={...r.tt,src:{id:r.id,kind:r.kind,rows:r.rows,notes:r.notes}}};
+const stBox=t=>`<details class="stbox"${S.stOpen?' open':''}><summary>Or paste a Stripe purchase</summary>
+<p style="font-size:12px;color:var(--muted);margin:10px 0">From your Stripe sandbox, paste an Issuing authorization, transaction or webhook event. Fade2stage reads what Stripe sends and fills the form. Nothing is sent anywhere.</p>
+<div class="filters" style="flex-wrap:wrap;margin-bottom:10px"><span class="lbl" style="align-self:center;margin-right:4px">SAMPLES</span>${STS.map(s=>`<button data-stx="${s[0]}">${s[1]}</button>`).join('')}</div>
+<div class="f"><label for="st-json">Stripe JSON</label><textarea id="st-json" data-st rows="6" spellcheck="false" style="font-family:ui-monospace,Consolas,monospace;font-size:12px" placeholder='{"object": "issuing.authorization", "merchant_data": { ... }, ... }'>${esc(S.st||'')}</textarea>${S.stErr?`<div class="err" role="alert" style="color:var(--bad);font-size:12px;margin-top:6px">${esc(S.stErr)}</div>`:''}</div>
+<button class="btn pri" data-stx="read">Read Stripe purchase</button></details>
+${t.src?`<div class="stsrc"><div class="lbl" style="margin-bottom:8px">FROM STRIPE · ${esc(t.src.kind)} ${esc(t.src.id)}</div><table><tbody>${t.src.rows.map(r=>`<tr><td style="white-space:nowrap;color:var(--muted);padding-right:14px">${r[2]==='ok'?'<span style="color:var(--ok)">✓</span>':r[2]==='miss'?'<span style="color:var(--warn)">!</span>':'<span style="color:var(--faint)">·</span>'} ${r[0]}</td><td><b style="font-weight:600">${esc(r[1])}</b>${r[3]?`<small style="display:block;color:var(--muted)">${esc(r[3])}</small>`:''}</td></tr>`).join('')}</tbody></table>${t.src.notes.map(n=>`<p style="font-size:12px;margin:8px 0 0">${esc(n)}</p>`).join('')}<p style="font-size:11px;color:var(--muted);margin:8px 0 0">Edit anything in the form below to try a different answer.</p></div>`:''}`;
+
+const ttPanel=()=>{if(!S.tt)S.tt=ttFresh();const t=S.tt,a=ACC[t.acct],r=check(ttX(t)),G=ttSec(),c=a?a.c:'';
+  const why=r.ch.find(c=>c.s==='fail')||r.ch.find(c=>c.s==='warn');
+  const sel=(k,opts)=>`<select id="tt-${k}" data-tt="${k}">${opts.map(o=>`<option value="${o[0]}"${t[k]===o[0]?' selected':''}>${o[1]}</option>`).join('')}</select>`;
+  const big=r.tag==='QE'?['','QE · 15%','var(--ok)']:r.tag==='NQ'?['grey','NQ · 0%','var(--muted)']:['warn','Needs review','var(--warn)'];
+return`<div class="panel" id="tester" style="margin-bottom:24px;border-color:#d8d1f3"><div class="ph"><div><h2>Test a purchase</h2><p>Describe any card purchase and see the tag the Nevada rules give it. Uses the same checks as the real transactions.</p></div><button class="btn" data-ttp="reset">Clear</button></div>
+<div class="lbl" style="margin-bottom:8px">TRY A SCENARIO</div><div class="filters" style="flex-wrap:wrap;margin-bottom:18px">${TTP.map(p=>`<button data-ttp="${p[0]}" class="${t.preset===p[0]?'on':''}">${p[1]}</button>`).join('')}</div>
+${stBox(t)}
+<div class="two" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)"><div>
+<div class="g2"><div class="f"><label for="tt-m">Merchant</label><input id="tt-m" data-tt="m" value="${esc(t.m)}" autocomplete="off"></div><div class="f"><label for="tt-amt">Amount</label><div class="money"><input id="tt-amt" data-tt="amt" inputmode="decimal" value="${esc(t.amt)}"></div></div></div>
+<div class="f"><label for="tt-acct">Nevada budget line</label><select id="tt-acct" data-tt="acct">${t.acct&&ACC[t.acct]?'':'<option value="" selected>Pick a budget line</option>'}${Object.keys(G).map(k=>`<optgroup label="${k} ${esc(SECT[k]||'')}">${G[k].map(x=>`<option value="${x.code}"${x.code===t.acct?' selected':''}>${x.code} ${esc(x.d)} · ${x.q?(x.t==='ATL'||x.t==='BTL'?'labor':'QE or NQ'):'NQ'}</option>`).join('')}</optgroup>`).join('')}</select><div class="h">${a?`${esc(a.sec)} · ${tagTxt(a)}${c?' · '+esc(c):''}`:''}</div></div>
+<div class="g2"><div class="f"><label for="tt-nv">Is the vendor a Nevada business?</label>${sel('nv',[['yes','Yes: location, employee and registration'],['no','No: fails NRS 360.7583'],['unknown','Not known yet']])}</div><div class="f"><label for="tt-place">Vendor location</label><input id="tt-place" data-tt="place" value="${esc(t.place)}" autocomplete="off"></div></div>
+${/travel agency|insurance agency/i.test(c)?`<label class="tick"><input type="checkbox" data-tt="agency" ${t.agency?'checked':''}>Bought through a Nevada ${/travel/i.test(c)?'travel':'insurance'} agency</label>`:''}
+${/residents only/i.test(c)?`<div class="f"><label for="tt-resident">Paid to a Nevada resident?</label>${sel('resident',[['','Not known'],['yes','Yes, Nevada resident'],['no','No, not a Nevada resident']])}</div>`:''}
+${/portion driven/i.test(c)?`<label class="tick"><input type="checkbox" data-tt="miles" ${t.miles?'checked':''}>Only the miles driven in Nevada are claimed</label>`:''}
+${a&&a.q&&isExp(a)?`<div class="f"><label for="tt-pt">Did the vendor bring the property in from out of state?</label>${sel('pt',[['no','No'],['yes','Yes, pass-through']])}</div>${t.pt==='yes'?`<label class="tick"><input type="checkbox" data-tt="dealer" ${t.dealer?'checked':''}>The vendor regularly deals in this kind of property</label>`:''}`:''}
+</div>
+<div><div style="border-radius:8px;padding:20px;background:${r.tag==='QE'?'var(--ok-bg)':r.tag==='NQ'?'#eef0f3':'var(--warn-bg)'};margin-bottom:14px" aria-live="polite"><div class="lbl">RESULT</div><b style="display:block;font-size:30px;font-weight:600;color:${big[2]};margin:4px 0">${big[1]}</b>
+<div style="font-size:13px">${r.tag==='QE'?`Estimated credit <b>${usd(r.credit,2)}</b> on ${usd(+t.amt||0,2)}`:r.tag==='NQ'?`No credit on ${usd(+t.amt||0,2)}`:`No credit until a reviewer resolves it`}</div>
+<p style="font-size:12px;margin:10px 0 0;color:var(--ink)">${why?`<b style="font-weight:600">Why:</b> ${esc(why.d)}`:'<b style="font-weight:600">Why:</b> every rule for this budget line passed.'}</p></div>
+${ruleCards(r)}</div></div>
+<p style="font-size:11px;color:var(--muted);margin:6px 0 0">Results follow the Nevada schedule (Rev. 2021) and NRS 360.7583 as written into this prototype. Not legal or tax advice; Film Nevada’s decision is final.</p></div>`};
+
+V.tax=()=>{const q=S.rq.trim().toLowerCase(),f=S.rf;
+const list=RULES.map(r=>ACC[r[0]]).filter(a=>(f==='all'||(f==='card'&&a.q&&isExp(a))||(f==='labor'&&(a.t==='ATL'||a.t==='BTL'))||(f==='nq'&&!a.q))&&(!q||(a.code+' '+a.d+' '+a.sec+' '+a.c).toLowerCase().includes(q)));
+const n=k=>RULES.filter(r=>{const a=ACC[r[0]];return k==='card'?a.q&&isExp(a):k==='labor'?a.t==='ATL'||a.t==='BTL':k==='nq'?!a.q:true}).length;
+const conds=[['Nevada business','Every QE purchase must come from a Nevada business (NRS 360.7591). Under NRS 360.7583 that means a physical location in Nevada, at least one full-time equivalent employee in Nevada, and registration to transact business in Nevada. Otherwise it is NQ. For now a reviewer assesses this from each purchase’s receipt; vendor verification comes in a later version.'],['Travel & living','Flights and travel qualify only if purchased through a Nevada travel agency.'],['Insurance','Policies qualify only if purchased through a Nevada insurance agency.'],['Box/kit rentals','Qualify only when paid to Nevada residents.'],['Mileage','Only the portion driven in Nevada qualifies.'],['Pass-through','Property a Nevada vendor gets from out of state qualifies only if the vendor regularly deals in it, and pass-through can’t exceed 50% of property bought, rented or leased.'],['Never qualifies','Story rights, music clearances, Dolby/SDDS and other license fees, stock footage, publicity, legal & accounting, screenings, parking tickets and the completion bond.']];
+const prod=[['15%','Nevada qualified expenses (QE) bought on cards','Applied to every card purchase'],['+5%','More than 50% of filming days in a qualified rural county','0 of 18 days so far (sample schedule)'],['15% / 12%','Labor rates: Nevada residents 15%, non-resident above-the-line 12%','Labor · not covered yet'],['+5%','More than 50% of below-the-line crew are Nevada residents, by workdays (not extras)','Labor · not covered yet'],['$750,000','Compensation cap for any one individual','Labor · not covered yet'],['10% / 5%','Producer caps: Nevada-resident producers above 10%, non-resident producers above 5% of qualified Nevada spend','Labor · not covered yet']];
+return`<h1>Tax compliance</h1><p class="sub">Nevada Transferable Tax Credit for Film · Schedule of Qualified Expenditures (Rev. 2021). These rules are built into every Desert Bloom card.</p>
+<div class="kpis">${kpi('Potentially eligible','$1,168,895','91% of spend · subject to review',1)}${kpi('Needs review','$77,070','12 expenses · 6% of spend')}${kpi('Not qualified (NQ)','$38,535','3% of spend · earns no credit')}${kpi('Accounts on file',RULES.length,`${n('card')} card-eligible · ${n('nq')} never qualify`)}</div>
+${ttPanel()}
+<div class="two wide" style="margin-bottom:24px"><div class="panel"><div class="ph"><div><h2>Rates by tag</h2><p>Every account in the schedule carries one of these tags.</p></div></div>
+<div class="scroll"><table class="stack"><thead><tr><th>TAG</th><th>MEANS</th><th>TYPE</th><th class="num">RATE</th><th>ON CARDS</th></tr></thead><tbody>${TAGS.map(t=>`<tr><td><b>${t[0]}</b></td><td>${t[1]}${t[4]?`<small>${t[4]}</small>`:''}</td><td style="color:var(--muted)">${t[2]}</td><td class="num">${t[3]}</td><td>${t[2]==='Expense'?'<span class="chip">Checked at purchase</span>':'<span class="chip grey">Not covered yet</span>'}</td></tr>`).join('')}</tbody></table></div>
+<h3>Checked on every card purchase</h3>${conds.map(c=>`<div class="kv" style="align-items:flex-start"><span style="flex:none;width:130px;color:var(--ink);font-weight:500">${c[0]}</span><b style="font-weight:400;color:var(--muted);text-align:left;flex:1">${c[1]}</b></div>`).join('')}</div>
+<div class="panel"><h2 style="margin-bottom:6px">Production-level rules</h2><p style="font-size:12px;color:var(--muted);margin:0 0 12px">Rates, bonuses and caps that apply across Desert Bloom.</p>${prod.map(p=>`<div class="step" style="margin:12px 0"><b style="flex:none;width:72px;font-size:15px;font-weight:600">${p[0]}</b><div style="flex:1"><b style="font-weight:400">${p[1]}</b><p>${p[2]}</p></div></div>`).join('')}
+<div class="note" style="margin-top:8px;padding:14px"><b style="font-size:13px">Card purchases only, for now</b><p style="font-size:11px;margin:0">Fade2stage checks expense accounts (QE/NQ) on every card. Labor rules (residency forms, labor rates, the crew bonus and compensation caps) aren’t covered yet.</p></div></div></div>
+<div class="panel" id="rulebook"><div class="ph"><div><h2>Rulebook · ${RULES.length} Nevada accounts</h2><p>Search the schedule the cards are hard-coded with.</p></div><span class="lbl">REV. 2021</span></div>
+<div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:14px"><div class="f" style="margin:0;flex:1 1 240px"><input id="rq" data-rq placeholder="Search by account, name or section, e.g. 2700, flights, wardrobe" value="${esc(S.rq)}" aria-label="Search the rulebook"></div>
+<div class="filters" style="margin:0">${[['card','Card purchases'],['labor','Labor'],['nq','Never qualifies'],['all','All']].map(b=>`<button data-rf="${b[0]}" class="${f===b[0]?'on':''}">${b[1]} · ${n(b[0])}</button>`).join('')}</div></div>
+<div class="scroll" style="max-height:560px;overflow-y:auto"><table class="stack"><thead><tr><th>ACCT</th><th>DESCRIPTION</th><th>SECTION</th><th>QUALIFIES</th><th>TAG</th><th>CONDITION</th></tr></thead><tbody>${list.map(a=>`<tr><td style="white-space:nowrap;font-variant-numeric:tabular-nums">${a.code}</td><td>${esc(a.d)}</td><td style="color:var(--muted);font-size:12px">${esc(a.sec)}</td><td>${a.q?'<span class="chip">Yes</span>':'<span class="chip grey">No</span>'}</td><td style="white-space:nowrap">${tagTxt(a)}</td><td style="color:var(--muted);font-size:12px">${esc(a.c)}</td></tr>`).join('')||'<tr><td colspan="6" style="color:var(--muted);padding:24px 12px">No accounts match that search.</td></tr>'}</tbody></table></div>
+<p style="font-size:11px;color:var(--muted);margin:12px 0 0">Showing ${list.length} of ${RULES.length}. Transcribed from the schedule you supplied; not legal or tax advice.</p></div>
+${foot('RULES FROM NEVADA SCHEDULE OF QUALIFIED EXPENDITURES · REV. 2021','All amounts in USD · Nevada film tax credit program')}`};
+const stub=(t,d)=>()=>`<h1>${t}</h1><p class="sub">${d}</p><div class="panel" style="text-align:center;padding:56px 24px"><h2>This screen isn’t in the Figma file yet</h2><p style="color:var(--muted);margin:8px 0 20px">The clickable flows cover the overview, buckets, cards and transactions.</p><a class="btn pri" href="#overview">Back to overview</a></div>${foot('INTERACTIVE SAMPLE')}`;
+// Vendors: the Nevada business register that decides QE vs NQ on every card purchase.
+V.vendors=()=>{const q=S.exc.queued;
+const VEN=[...new Map(TX.map(x=>[x.m,x])).values()].map(x=>{const spend=TX.filter(t=>t.m===x.m).reduce((a,t)=>a+t.amt,0);
+  const st=x.exc?(q?['vio','Pending review','Receipt sent · awaiting reviewer']:['warn','Not confirmed',hasRc(x)?'Receipt attached · not yet sent':'Receipt needed for review']):x.v.nv?['','Confirmed at review','From receipt and vendor details']:['grey','Not a Nevada business',x.v.agency===false?'Direct airline booking, not a Nevada travel agency':'Out-of-state vendor'];
+  const cr=x.exc?[S.exc.loc||null,S.exc.fte||null,S.exc.reg||null]:x.v.nv?[true,true,true]:[false,null,null];
+  return{x,spend,st,cr}});
+const crit=cr=>['NV location','FTE employee','Registered'].map((l,i)=>`<span style="white-space:nowrap;color:${cr[i]===true?'var(--ok)':cr[i]===false?'var(--bad)':'var(--faint)'}">${cr[i]===true?'✓':cr[i]===false?'✗':'?'} ${l}</span>`).join(' &nbsp;');
+const ver=VEN.filter(v=>v.st[1].startsWith('Confirmed')).length,open=VEN.filter(v=>v.st[0]==='warn'||v.st[0]==='vio').length,out=VEN.filter(v=>v.st[0]==='grey').length;
+return`<div class="head"><div><h1 style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">Vendors <span class="chip vio" style="font-size:12px">Coming later</span></h1><p class="sub">Every QE purchase needs a vendor that meets the Nevada business definition. This screen previews the vendor register planned for a later version.</p></div><button class="btn" data-toast="Vendor verification is planned for a later version">+ Add vendor</button></div>
+<div class="banner vio"><div><b style="font-size:14px">Preview · vendor verification comes in a later version</b><p>For now, Fade2stage doesn’t verify vendors. A reviewer decides each purchase from its receipt. The statuses below show what reviewers have confirmed so far.</p></div></div>
+<div class="kpis">${kpi('Vendors seen on cards',VEN.length,'From recent Desert Bloom purchases')}${kpi('Confirmed at review',ver,'Purchases tag QE at 15%',1)}${kpi('Not confirmed yet',open,q?'1 sent for review':'Purchases held as needs review')}${kpi('Out of state',out,'Purchases tag NQ at 0%')}</div>
+<div class="two wide"><div class="panel"><div class="ph"><h2>Vendor register</h2><span class="lbl">DESERT BLOOM · SAMPLE</span></div>
+<div class="scroll"><table class="stack"><thead><tr><th>VENDOR</th><th>LOCATION</th><th>NEVADA STATUS</th><th class="num">CARD SPEND</th></tr></thead><tbody>${VEN.map(({x,spend,st,cr})=>`<tr class="click${st[0]==='warn'?' sel':''}" data-go="${txHref(x)}"><td><a href="#${txHref(x)}">${x.m} →</a><small>${x.dept}</small></td><td style="color:var(--muted)">${x.v.place}</td><td><span class="chip ${st[0]}">${st[1]}</span><small>${st[2]}</small><small style="margin-top:4px">${crit(cr)}</small></td><td class="num">${usd(spend,2)}</td></tr>`).join('')}</tbody></table></div>
+<p style="font-size:11px;color:var(--muted);margin:12px 0 0">A parking citation counts as a Nevada vendor, but its account (3500-22 Parking Tickets) never qualifies, so it stays NQ.</p></div>
+<div><div class="note"><b style="font-size:17px">The vendor decides the tag.</b><p>For card purchases, the Nevada schedule turns almost entirely on one question: does the vendor meet the definition of a Nevada business?</p><p><b style="display:inline;font-size:13px;margin:0">Planned:</b> verify a vendor once and every later purchase from them tags QE automatically.</p><p><b style="display:inline;font-size:13px;margin:0">Today:</b> a reviewer decides from each purchase’s receipt.</p></div>
+<div class="panel"><h2 style="font-size:15px;margin-bottom:10px">What a vendor record will need</h2><p style="font-size:12px;color:var(--muted);margin:0"><b style="color:var(--ink);font-weight:500">Nevada business, per NRS 360.7583 (all three):</b><br>• A physical location in Nevada<br>• At least one full-time equivalent employee in Nevada<br>• Registered to transact business in Nevada<br><br><b style="color:var(--ink);font-weight:500">Also, depending on the purchase:</b><br>• For travel: booked through a Nevada travel agency<br>• For insurance: bought through a Nevada insurance agency<br>• For rentals and purchases: whether property is passed through from out of state</p></div></div></div>
+${foot('INTERACTIVE SAMPLE · SAMPLE VENDOR RECORDS')}`};
+V.reports=stub('Reports &amp; exports','Audit-ready exports for your production.');
+
+let cur='';
+const view=v=>{if(v.startsWith('tx-')){const id=v.slice(3);if(id==='dlr')return V.exception();if(TX.some(t=>t.id===id))return V.tx(id)}return(V[v]||V.overview)()};
+const render=()=>{let v=location.hash.slice(1);if(!V[v]&&!(v.startsWith('tx-')&&TX.some(t=>t.id===v.slice(3))))v='overview';
+if(v!==cur){if(S.flash&&S.flash.view!==v)S.flash=null;S.err={};if(cur==='new-card'&&v!=='new-card')NC=null;cur=v;scrollTo(0,0)}
+const sec=SECTION[v]||(v.startsWith('tx-')?'transactions':'');const nav=NAV.map(n=>`<a href="#${n[0]}" class="${n[0]===sec?'on':''}"${n[0]===sec?' aria-current="page"':''}><svg viewBox="0 0 24 24">${ico[n[2]]}</svg>${n[1]}</a>`).join('');
+$('#nav').innerHTML=nav;$('#mnav').innerHTML=nav;
+$('#main').innerHTML=`<div class="view">${view(v)}</div>`;};
+const rerender=()=>{const a=document.activeElement,id=a&&a.id,pos=a&&a.selectionStart;const v=cur;$('#main').innerHTML=`<div>${view(v)}</div>`;if(id){const e=document.getElementById(id);if(e){e.focus();try{e.setSelectionRange(pos,pos)}catch(_){}}}};
+addEventListener('hashchange',render);
+
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-toast],[data-go],[data-act],[data-amt],[data-txf],[data-rf],[data-bucket],[data-rcrm],[data-ttp],[data-stx]');if(!t)return;
+  if(t.dataset.stx){const k=t.dataset.stx,s=STS.find(x=>x[0]===k);S.stOpen=true;if(s)stApply(JSON.stringify(s[2],null,2));else if(k==='read'){const el=document.getElementById('st-json');stApply(el?el.value:S.st||'')}rerender();return}
+  if(t.dataset.ttp){const id=t.dataset.ttp,p=TTP.find(x=>x[0]===id);S.tt=p?{m:'',amt:'',acct:'2800-18',nv:'unknown',place:'',agency:false,resident:'',miles:false,pt:'no',dealer:false,...p[2],preset:id}:ttFresh();rerender();return}
+  if(t.dataset.rcrm){const r=S.rc[t.dataset.rcrm];if(r&&r.url)URL.revokeObjectURL(r.url);delete S.rc[t.dataset.rcrm];toast('Receipt removed');rerender();return}
+  if(t.dataset.rf){S.rf=t.dataset.rf;rerender();return}
+  if(t.dataset.bucket){NC=null;const id=t.dataset.bucket;NC=ncDefault(id);NC.nick=B(id).name+' purchases';return}
+  if(t.dataset.toast){toast(t.dataset.toast);return}
+  if(t.dataset.go&&!e.target.closest('a')){go(t.dataset.go);return}
+  if(t.dataset.amt){S.addAmt=+t.dataset.amt;rerender();return}
+  if(t.dataset.txf){S.txf=t.dataset.txf;rerender();return}
+  const a=t.dataset.act;
+  if(a==='reset'){for(const r of Object.values(S.rc))if(r.url)URL.revokeObjectURL(r.url);S=fresh();NC=null;NB={name:'Wardrobe',amt:'50000',src:'pay'};toast('Demo reset to the starting data');cur='';go('overview');render()}
+  if(a==='freeze'){S.cam.frozen=!S.cam.frozen;S.flash=null;toast(S.cam.frozen?'Camera card frozen. New purchases will be declined.':'Camera card unfrozen. Purchases enabled.');rerender()}
+  if(a==='addfunds'){const old=S.cam.limit;S.cam.limit+=S.addAmt;S.flash={view:'camera-card',title:`Allowance increased by ${usd(S.addAmt)}`,text:`Total card limit ${usd(old)} → ${usd(S.cam.limit)}. Camera bucket allocation is unchanged.`};go('camera-card')}
+  if(a==='sample'){S.rc.dlr={name:'desert-light-rentals-receipt.jpg',sample:true,at:'just now'};Object.assign(S.exc,{pt:'no',dealer:false,note:SAMPLE_NOTE});rerender()}
+  if(a==='sendexc'){if(!S.rc.dlr)return;S.exc.queued=true;go('exception-queued')}
+});
+document.addEventListener('toggle',e=>{if(e.target.classList&&e.target.classList.contains('stbox'))S.stOpen=e.target.open},true);
+document.addEventListener('input',e=>{const t=e.target;
+  if(t.dataset.nb!==undefined){NB[t.dataset.nb]=t.value.replace(t.dataset.nb==='amt'?/[^0-9.]/g:/^$/,'');S.err={};if(t.tagName==='SELECT'||t.dataset.nb==='amt'||t.dataset.nb==='name')rerender()}
+  if(t.dataset.nc==='bucket'){NC.bucket=t.value;NC.acct=defaultLine(t.value);if(/ purchases$/.test(NC.nick))NC.nick=B(t.value).name+' purchases';S.err={};rerender();return}
+  if(t.dataset.nc!==undefined){NC[t.dataset.nc]=(t.dataset.nc==='limit'||t.dataset.nc==='per')?t.value.replace(/[^0-9.]/g,''):t.value;S.err={};rerender()}
+  if(t.dataset.exc){const k=t.dataset.exc;if(k==='note'){S.exc.note=t.value;return}S.exc[k]=t.type==='checkbox'?t.checked:t.value;if(k==='pt'&&t.value==='no')S.exc.dealer=false;S.exc.nv=S.exc.loc&&S.exc.fte&&S.exc.reg;rerender()}
+  if(t.dataset.rq!==undefined){S.rq=t.value;rerender()}
+  if(t.dataset.st!==undefined){S.st=t.value;return}
+  if(t.dataset.tt){const k=t.dataset.tt,T=S.tt;T[k]=t.type==='checkbox'?t.checked:k==='amt'?t.value.replace(/[^0-9.]/g,''):t.value;
+    if(k==='acct')Object.assign(T,{agency:false,resident:'',miles:false,pt:'no',dealer:false});if(k==='pt'&&t.value==='no')T.dealer=false;T.preset='';rerender()}
+});
+// Receipt uploads: file picker or drag and drop. Images get a preview; PDFs show their name.
+const attach=(id,f)=>{if(!f)return;if(!/^image\/|application\/pdf/.test(f.type)){toast('Use a photo or a PDF');return}if(f.size>15*1048576){toast('That file is over 15 MB');return}
+  const old=S.rc[id];if(old&&old.url)URL.revokeObjectURL(old.url);
+  S.rc[id]={name:f.name,size:f.size,img:f.type.startsWith('image/'),url:URL.createObjectURL(f),at:'just now'};toast('Receipt attached');rerender()};
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.rcpt)attach(t.dataset.rcpt,t.files&&t.files[0])});
+document.addEventListener('dragover',e=>{const d=e.target.closest&&e.target.closest('[data-drop]');if(d){e.preventDefault();d.classList.add('over')}});
+document.addEventListener('dragleave',e=>{const d=e.target.closest&&e.target.closest('[data-drop]');if(d)d.classList.remove('over')});
+document.addEventListener('drop',e=>{const d=e.target.closest&&e.target.closest('[data-drop]');if(d){e.preventDefault();attach(d.dataset.drop,e.dataTransfer.files[0])}});
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;
+  if(f.id==='fBucket'){const err={},name=NB.name.trim(),amt=+NB.amt,s=B(NB.src);
+    if(!name)err.name='Enter a bucket name.';else if(S.buckets.some(b=>b.name.toLowerCase()===name.toLowerCase()))err.name='A bucket with this name already exists.';
+    if(!(amt>0))err.amt='Enter an allocation above $0.';else if(amt>s.alloc-s.spent)err.amt=`${s.name} only has ${usd(s.alloc-s.spent)} available to transfer.`;
+    if(Object.keys(err).length){S.err=err;rerender();return}
+    const id='b'+Date.now();s.alloc-=amt;S.buckets.push({id,name,alloc:amt,spent:0,cards:0,isNew:true});S.lastNew=id;
+    S.flash={view:'buckets',title:`${esc(name)} bucket created`,text:`${usd(amt)} moved from ${esc(s.name)}. Your production budget is unchanged.`,chip:'Bucket created'};
+    NB={name:'',amt:'',src:'pay'};go('buckets')}
+  if(f.id==='fCard'){const err={},c=NC,b=B(c.bucket),lim=+c.limit,per=+c.per;
+    if(!c.name.trim())err.name='Enter the cardholder’s name.';
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.email.trim()))err.email='Enter a valid email address.';
+    if(!c.nick.trim())err.nick='Give the card a nickname.';
+    if(!(lim>0))err.limit='Enter a limit above $0.';else if(lim>b.alloc-b.spent)err.limit=`Above the ${b.name} bucket’s ${usd(b.alloc-b.spent)} available.`;
+    if(!(per>0))err.per='Enter a limit above $0.';else if(per>lim)err.per='Can’t be more than the total card limit.';
+    if(Object.keys(err).length){S.err=err;rerender();return}
+    S.issued.unshift({name:c.name.trim(),email:c.email.trim(),nick:c.nick.trim(),bucket:b.id,acct:c.acct,limit:lim,per});
+    S.flash={view:'cards',title:`${esc(b.name)} card created · pending activation`,text:`${esc(c.name.trim())} · ${usd(lim)} total limit · ${usd(per)} per purchase. Spending stays off until activation.`,chip:'Card created'};
+    NC=null;go('cards');
+    S._bucketFlash={id:b.id,name:c.name.trim()}}
+});
+// After issuing a card, the bucket page shows the "first card" banner once.
+addEventListener('hashchange',()=>{const bf=S._bucketFlash;if(bf&&cur==='buckets'){const b=B(bf.id);if(b){S.flash={view:'buckets',title:`${esc(b.name)} has its first card`,text:`${esc(bf.name)} · pending activation. Bucket allocation and available balance remain ${usd(b.alloc-b.spent)}.`,chip:'Card linked'};S._bucketFlash=null;rerender()}}});
+render();
+}
+</script>
+</body>
+</html>
