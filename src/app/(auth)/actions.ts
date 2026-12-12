@@ -12,7 +12,7 @@ export async function signupAction(_: AuthState, form: FormData): Promise<AuthSt
   const back = { name: f.name, email: f.email };
   const err = checkSignup(f);
   if (Object.keys(err).length) return { err, ...back };
-  const user = await createUser(getDb(), f);
+  const user = await createUser(await getDb(), f);
   if (!user) return { err: { email: 'This email already has an account. Log in instead.' }, ...back };
   await startSession(user.id);
   redirect(safeNext(form.get('next')));
@@ -21,7 +21,7 @@ export async function signupAction(_: AuthState, form: FormData): Promise<AuthSt
 export async function loginAction(_: AuthState, form: FormData): Promise<AuthState> {
   const email = text(form, 'email'), password = text(form, 'password');
   if (!email.trim() || !password) return { err: { form: 'Enter your email and password.' }, email };
-  const r = await logIn(getDb(), email, password);
+  const r = await logIn(await getDb(), email, password);
   if (r === 'wait') return { err: { form: 'Too many tries. Wait 15 minutes, then try again.' }, email };
   if (r === 'wrong') return { err: { form: 'That email and password don’t match an account.' }, email };
   await startSession(r.id);

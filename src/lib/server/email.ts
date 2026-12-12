@@ -9,7 +9,8 @@ export const emailReady = () => isTestMode();
 
 export function resetEmail(to: string, name: string, token: string): Email {
   // The web address comes from settings, never from the visitor's request, so nobody can make us email a link to their own site.
-  const link = new URL('/reset-password', process.env.APP_URL || 'http://localhost:3000');
+  const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+  const link = new URL('/reset-password', process.env.APP_URL || (vercel ? `https://${vercel}` : 'http://localhost:3000'));
   link.searchParams.set('token', token);
   return {
     to, link: link.href, subject: 'Reset your Fade2stage password',

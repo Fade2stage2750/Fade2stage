@@ -9,5 +9,5 @@ export const metadata: Metadata = { title: 'Choose a new password · Fade2stage'
 export default async function Page({ searchParams }: { searchParams: Promise<{ token?: string | string[] }> }) {
   const { token } = await searchParams;
   const t = typeof token === 'string' ? token : '';
-  return <ResetForm token={t} valid={resetIsValid(getDb(), t)} />;
+  return <ResetForm token={t} valid={!!t && await resetIsValid(await getDb(), t)} />;
 }

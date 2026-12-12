@@ -43,7 +43,7 @@ Accounts are saved. The production data (budgets, cards, purchases) is still the
 
 ## Accounts
 
-- Accounts are kept in a SQLite file, `data/fade2stage.db`, created on first use. Git ignores it, so each computer has its own accounts. Set `DATABASE_PATH` to keep it elsewhere.
+- Accounts are kept in Postgres. With `DATABASE_URL` set, the app uses that hosted database. Without it, the app runs its own small Postgres (PGlite) and saves to `data/pg`, which git ignores, so each computer has its own accounts. The tables are created automatically.
 - Passwords are stored only as salted scrypt hashes.
 - A login lasts 7 days. Logging out ends it on the server too.
 - After 10 wrong passwords in 15 minutes, that email has to wait.
@@ -51,7 +51,17 @@ Accounts are saved. The production data (budgets, cards, purchases) is still the
 - **No email service is connected yet.** With `npm run dev`, the reset email is shown on the page as a test. In a production build it is never shown, and the page says reset emails aren't set up. To connect a service, change `src/lib/server/email.ts`, send the email from `forgotAction` in `src/app/(auth)/reset-actions.ts`, and set `APP_URL` to the site's address.
 - `src/proxy.ts` guards the pages. It does not guard `/api` routes: a new route that handles private data must check the login itself.
 
-**Before real users:** move accounts to a hosted database (services such as Vercel don't keep local files), and connect an email service, and add email confirmation and teams with roles.
+**Before real users:** connect an email service, and add email confirmation and teams with roles.
+
+## Put it online with Vercel
+
+1. In Vercel, choose **New Project**, pick this repository and click **Deploy**. Vercel recognizes Next.js by itself.
+2. In the project, open **Storage**, add a **Neon** Postgres database and connect it to the project. This sets `DATABASE_URL`. Don't use a custom prefix, because that changes the name.
+3. Open **Deployments** and redeploy, so the site picks up the database.
+
+After that, every push to `main` updates the site. Logging in shows an error until step 3 is done.
+
+By default, preview sites for other branches use the same database as the real site.
 
 ## The rules
 

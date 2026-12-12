@@ -13,7 +13,7 @@ export async function forgotAction(_: ForgotState, form: FormData): Promise<Forg
   const email = text(form, 'email');
   if (!validEmail(email)) return { err: 'Enter a valid email address.', email };
   if (!emailReady()) return { err: 'Password reset emails aren’t set up yet. Contact the Fade2stage team for help.', email };
-  const r = createReset(getDb(), email);
+  const r = await createReset(await getDb(), email);
   const mail = r && resetEmail(r.user.email, r.user.name, r.token);
   // When an email service is added, send `mail` with after() from next/server, so a slow send doesn't reveal which emails have accounts.
   // The answer is the same whether or not the account exists. Only test mode shows more.
@@ -25,7 +25,7 @@ export async function resetAction(_: ResetState, form: FormData): Promise<ResetS
   const err = checkPassword(password);
   if (err) return { err };
   if (password !== text(form, 'confirm')) return { err: 'The two passwords don’t match.' };
-  if (!await resetPassword(getDb(), text(form, 'token'), password)) return { expired: true };
+  if (!await resetPassword(await getDb(), text(form, 'token'), password)) return { expired: true };
   await stopSession();
   redirect('/login?reset=done');
 }

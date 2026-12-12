@@ -8,15 +8,17 @@ export const SESSION_COOKIE = 'f2s_session';
 
 /** The logged-in user. Sends visitors who aren't logged in to the login page. Call this before reading or changing private data. */
 export async function requireUser(): Promise<User> {
-  const user = sessionUser(getDb(), (await cookies()).get(SESSION_COOKIE)?.value);
+  const token = (await cookies()).get(SESSION_COOKIE)?.value; // read first, so a build never opens the database
+  const user = await sessionUser(await getDb(), token);
   if (!user) redirect('/login');
   return user;
 }
 
 export async function startSession(userId: string) {
   const jar = await cookies();
-  endSession(getDb(), jar.get(SESSION_COOKIE)?.value);
-  const { token, expires } = createSession(getDb(), userId);
+  const db = await getDb();
+  await endSession(db, jar.get(SESSION_COOKIE)?.value);
+  const { token, expires } = await createSession(db, userId);
   jar.set(SESSION_COOKIE, token, {
     httpOnly: true, sameSite: 'lax', secure: process.env.NODE_ENV === 'production', path: '/', expires: new Date(expires),
   });
@@ -24,6 +26,6 @@ export async function startSession(userId: string) {
 
 export async function stopSession() {
   const jar = await cookies();
-  endSession(getDb(), jar.get(SESSION_COOKIE)?.value);
+  await endSession(await getDb(), jar.get(SESSION_COOKIE)?.value);
   jar.delete(SESSION_COOKIE);
 }
