@@ -8,23 +8,24 @@ It is built with **Next.js** (React and TypeScript). The original one-file versi
 
 ## Run it
 
-You need [Node.js](https://nodejs.org) (the LTS version).
+You need [Node.js](https://nodejs.org) version 22.13 or newer.
 
 ```bash
 npm install      # first time only
-npm run dev      # then open http://localhost:3000
+npm run dev      # then open http://localhost:3000 and create an account
 ```
 
 Other commands:
 
 | Command | What it does |
 |---|---|
-| `npm test` | Runs the rules tests |
+| `npm test` | Runs the rules and accounts tests |
 | `npm run build` | Makes a production build and checks the TypeScript |
 | `npm start` | Runs the production build |
 
 ## What it does
 
+- **Accounts:** sign up, log in and log out. Every page needs a login.
 - **Overview:** shows the budget, spend so far and the estimated Nevada tax credit.
 - **Department buckets and cards:** create budget buckets, issue cards with limits, freeze cards and add funds.
 - **Transactions:** every card purchase is tagged as one of three results:
@@ -38,7 +39,17 @@ Other commands:
   - **Paste a Stripe purchase**, which reads a Stripe Issuing test purchase and tags it.
 - **Vendors:** a preview of vendor verification, planned for a later version.
 
-The demo data lives in the browser and resets when the page reloads. There is no database yet.
+Accounts are saved. The production data (budgets, cards, purchases) is still the same sample for everyone; it lives in the browser and resets on reload or log out.
+
+## Accounts
+
+- Accounts are kept in a SQLite file, `data/fade2stage.db`, created on first use. Git ignores it, so each computer has its own accounts. Set `DATABASE_PATH` to keep it elsewhere.
+- Passwords are stored only as salted scrypt hashes.
+- A login lasts 7 days. Logging out ends it on the server too.
+- After 10 wrong passwords in 15 minutes, that email has to wait.
+- `src/proxy.ts` guards the pages. It does not guard `/api` routes: a new route that handles private data must check the login itself.
+
+**Before real users:** move accounts to a hosted database (services such as Vercel don't keep local files), and add email confirmation, password reset and teams with roles.
 
 ## The rules
 
@@ -58,11 +69,14 @@ The screens, the API and the Stripe webhook all use the same rules code.
 | `src/lib/rules.ts` | The rules engine: tags a purchase as QE, NQ or Needs review |
 | `src/lib/stripe.ts` | Reads Stripe Issuing authorizations, transactions and webhook events |
 | `src/lib/stripe-signature.ts` | Checks that a webhook really came from Stripe |
-| `src/app/` | The pages; each folder is a route |
+| `src/lib/server/` | Accounts, passwords, sessions and the accounts database |
+| `src/proxy.ts` | Sends visitors who aren't logged in to the login page |
+| `src/app/(app)/` | The pages that need a login; each folder is a route |
+| `src/app/(auth)/` | The sign up and log in pages |
 | `src/app/api/check` | `POST` a purchase and get its tag back |
 | `src/app/api/stripe/webhook` | Receives Stripe Issuing events and tags them |
 | `src/components/` | The page frame, shared state, purchase tester and receipt upload |
-| `tests/` | Tests for the 12 tester scenarios, the sample purchases, Stripe reading and webhook signatures |
+| `tests/` | Tests for the 12 tester scenarios, the sample purchases, Stripe reading, webhook signatures and accounts |
 
 ## Stripe
 

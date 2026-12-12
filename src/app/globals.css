@@ -119,3 +119,20 @@ input[type=checkbox],input[type=radio]{margin:0}
 main{padding:22px 16px}}
 @media(max-width:600px){.kpis,.buckets,.three,.g2,.tax{grid-template-columns:minmax(0,1fr)}h1{font-size:26px}.kpi b{font-size:24px}.panel{padding:18px 16px}
 .stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:4px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-size:11px;color:var(--muted)}.stack td:empty{display:none}}
+
+/* Accounts: sign up, log in and the account menu. */
+.auth{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);min-height:100vh}
+.auth-side{background:var(--side);color:#d7dbe6;padding:32px;display:flex;flex-direction:column;justify-content:space-between}
+.auth-side .logo{padding:0}.auth-side h2{color:#fff;font-size:24px}.auth-side p{margin:0;max-width:320px;color:#a8afc0}
+.auth-main{display:grid;place-items:center;padding:32px;max-width:none}
+.auth-form{width:100%;max-width:420px;padding:32px}.auth-form .btn{width:100%;justify-content:center;min-height:44px}
+.auth-alt{margin:20px 0 0;font-size:13px;color:var(--muted);text-align:center}
+.banner.bad{background:var(--bad-bg);color:var(--bad);font-size:13px}
+.f input[aria-invalid]{border-color:var(--bad)}
+.acct{position:relative;flex:none}.nm{display:block;max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acct-menu{position:absolute;right:0;top:calc(100% + 12px);width:240px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px;box-shadow:0 8px 24px rgba(20,25,37,.12);z-index:6}
+.acct-menu b,.acct-menu small{display:block;overflow-wrap:anywhere}.acct-menu b{font-weight:600}.acct-menu small{color:var(--muted);font-size:12px;margin-bottom:14px}
+.acct-menu .btn{width:100%;justify-content:center}
+.mbar{display:flex;justify-content:space-between;align-items:center;padding-right:16px}.mout{background:none;border:0;color:#d7dbe6;font-size:13px;padding:12px 0 8px;cursor:pointer;white-space:nowrap}
+@media(max-width:960px){.auth{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}.auth-side{padding:20px 16px}.auth-side .logo{margin:0}.auth-side>div:last-child{display:none}.auth-main{padding:24px 16px;place-items:start center}}
+@media(max-width:600px){.auth-form{padding:24px 16px}}

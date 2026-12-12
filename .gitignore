@@ -11,3 +11,6 @@ npm-debug.log*
 
 # Written by next dev on every run
 AGENTS.md
+
+# Local accounts database
+data/

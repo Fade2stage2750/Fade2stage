@@ -6,6 +6,7 @@ import { useEffect, useRef, type ReactNode } from 'react';
 import { useStore, findBucket } from './Store';
 import { ICONS, NAV, sectionOf, viewOf } from './ui';
 import { usd } from '@/lib/format';
+import AccountMenu, { LogoutButton, type ShellUser } from './AccountMenu';
 
 function Nav({ section }: { section: string }) {
   return (
@@ -17,7 +18,7 @@ function Nav({ section }: { section: string }) {
   );
 }
 
-export default function Shell({ children }: { children: ReactNode }) {
+export default function Shell({ user, children }: { user: ShellUser; children: ReactNode }) {
   const { update, toast, toastText, toastOn } = useStore();
   const path = usePathname();
   const view = viewOf(path);
@@ -74,12 +75,12 @@ export default function Shell({ children }: { children: ReactNode }) {
           </div>
         </aside>
         <div>
-          <div className="mtop"><div className="logo">fade2stage</div><nav><Nav section={section} /></nav></div>
+          <div className="mtop"><div className="mbar"><div className="logo">fade2stage</div><LogoutButton className="mout" /></div><nav><Nav section={section} /></nav></div>
           <header className="top">
             <div className="crumb">Workspace<i>/</i><b>Desert Bloom</b></div>
             <button className="search" onClick={t('Search isn’t connected in this prototype')}><svg className="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6" /><path d="m20 20-4.5-4.5" /></svg>Search anything…<kbd>⌘ K</kbd></button>
             <button className="iconbtn" aria-label="Notifications" onClick={t('No new notifications')}><svg className="ico" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 21h4" /></svg></button>
-            <button className="who" onClick={t('One workspace in this prototype')}><span>Production workspace<small>Line producer</small></span><svg className="ico" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5" /></svg></button>
+            <AccountMenu user={user} />
           </header>
           <main><div className="view" key={path}>{children}</div></main>
         </div>
