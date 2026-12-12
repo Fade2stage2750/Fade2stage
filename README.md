@@ -43,7 +43,8 @@ Accounts are saved. The production data (budgets, cards, purchases) is still the
 
 ## Accounts
 
-- Accounts are kept in Postgres. With `DATABASE_URL` set, the app uses that hosted database. Without it, the app runs its own small Postgres (PGlite) and saves to `data/pg`, which git ignores, so each computer has its own accounts. The tables are created automatically.
+- Accounts are kept in Postgres. With `DATABASE_URL` or `POSTGRES_URL` set, the app uses that hosted database (Supabase). Without them, the app runs its own small Postgres (PGlite) and saves to `data/pg`, which git ignores, so each computer has its own accounts. The tables are created automatically.
+- Supabase can open tables to the web through its Data API. The app turns on row level security for every table, with no policies, so only the app can read them. Do the same for any new table.
 - Passwords are stored only as salted scrypt hashes.
 - A login lasts 7 days. Logging out ends it on the server too.
 - After 10 wrong passwords in 15 minutes, that email has to wait.
@@ -56,7 +57,7 @@ Accounts are saved. The production data (budgets, cards, purchases) is still the
 ## Put it online with Vercel
 
 1. In Vercel, choose **New Project**, pick this repository and click **Deploy**. Vercel recognizes Next.js by itself.
-2. In the project, open **Storage**, add a **Neon** Postgres database and connect it to the project. This sets `DATABASE_URL`. Don't use a custom prefix, because that changes the name.
+2. In the project, open **Storage**, add a **Supabase** database and connect it to the project. This sets `POSTGRES_URL`. Don't use a custom prefix, because that changes the name.
 3. Open **Deployments** and redeploy, so the site picks up the database.
 
 After that, every push to `main` updates the site. Logging in shows an error until step 3 is done.

@@ -1,5 +1,5 @@
 import { beforeAll, beforeEach, describe, expect, it } from 'vitest';
-import { openLocalDb, type Db } from '../src/lib/server/db';
+import { connection, openLocalDb, type Db } from '../src/lib/server/db';
 import { FAILURE_WINDOW_MS, MAX_FAILURES, RESET_MS, SESSION_MS, checkSignup, createReset, createSession, createUser, endSession, logIn, resetIsValid, resetPassword, safeNext, sessionUser } from '../src/lib/server/accounts';
 
 const casey = { name: ' Casey Rivera ', email: 'Casey@Example.com', password: 'test-password-1' };
@@ -92,4 +92,17 @@ describe('where to go after login', () => {
   it('keeps pages on this site', () => expect(safeNext('/transactions/vfg?a=1')).toBe('/transactions/vfg?a=1'));
   for (const bad of ['https://evil.example', '//evil.example', '/\\evil.example', '/\t/evil.example', '/.//evil.example', 'tax', undefined])
     it(`refuses ${JSON.stringify(bad)}`, () => expect(safeNext(bad)).toBe('/'));
+});
+
+describe('database safety', () => {
+  it('locks every table against Supabase’s public Data API', async () => {
+    const open = await db.q("SELECT relname FROM pg_class WHERE relnamespace = 'public'::regnamespace AND relkind = 'r' AND NOT relrowsecurity");
+    expect(open).toEqual([]);
+  });
+  it('checks Supabase’s certificate, and leaves other hosts alone', () => {
+    const s = connection('postgres://u:p@aws-0-us-east-1.pooler.supabase.com:6543/postgres?sslmode=require&supa=x');
+    expect(s.connectionString).not.toContain('sslmode');
+    expect(s.ssl?.ca.length).toBeGreaterThan(0);
+    for (const url of ['postgres://u:p@db.example.com/x?sslmode=require', 'postgres://u:p@db.supabase.com.evil.example/x']) expect(connection(url)).toEqual({ connectionString: url });
+  });
 });
