@@ -9,6 +9,8 @@ export function proxy(req: NextRequest) {
   if (req.method !== 'GET' && req.method !== 'HEAD') return NextResponse.next();
   const { pathname, search } = req.nextUrl;
   const authPage = pathname === '/login' || pathname === '/signup';
+  // Open to everyone, logged in or not.
+  if (pathname === '/forgot-password' || pathname === '/reset-password') return NextResponse.next();
   const user = sessionUser(getDb(), req.cookies.get(SESSION_COOKIE)?.value);
   if (user && authPage) return NextResponse.redirect(new URL('/', req.url));
   if (!user && !authPage) {

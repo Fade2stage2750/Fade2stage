@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useActionState, useState } from 'react';
 import { loginAction, signupAction, type AuthState } from '@/app/(auth)/actions';
 
-export default function AuthForm({ mode, next }: { mode: 'login' | 'signup'; next: string }) {
+export default function AuthForm({ mode, next, notice }: { mode: 'login' | 'signup'; next: string; notice?: string }) {
   const signup = mode === 'signup';
   const [st, action, busy] = useActionState<AuthState, FormData>(signup ? signupAction : loginAction, { err: {} });
   const [show, setShow] = useState(false);
@@ -15,6 +15,7 @@ export default function AuthForm({ mode, next }: { mode: 'login' | 'signup'; nex
     <form className="panel auth-form" action={action} noValidate>
       <h1>{signup ? 'Create your account' : 'Log in'}</h1>
       <p className="sub">{signup ? 'Start with the Desert Bloom sample production.' : 'Welcome back to your production workspace.'}</p>
+      {notice && !st.err.form && <div className="banner" role="status">{notice}</div>}
       {st.err.form && <div className="banner bad" role="alert">{st.err.form}</div>}
       <input type="hidden" name="next" value={next} />
       {signup && (
@@ -26,7 +27,7 @@ export default function AuthForm({ mode, next }: { mode: 'login' | 'signup'; nex
       <div className="f"><label htmlFor="password">Password</label>
         <input id="password" name="password" type={show ? 'text' : 'password'} autoComplete={signup ? 'new-password' : 'current-password'} {...bad('password')} />
         {msg('password') || (signup && <div className="h">At least 8 characters.</div>)}</div>
-      <label className="tick"><input type="checkbox" checked={show} onChange={e => setShow(e.target.checked)} />Show password</label>
+      <div className="tickrow"><label className="tick"><input type="checkbox" checked={show} onChange={e => setShow(e.target.checked)} />Show password</label>{!signup && <Link href="/forgot-password">Forgot password?</Link>}</div>
       <button className="btn pri" disabled={busy}>{busy ? 'One moment…' : signup ? 'Create account' : 'Log in'}</button>
       <p className="auth-alt">{signup ? 'Already have an account? ' : 'New to Fade2stage? '}<Link href={other}>{signup ? 'Log in' : 'Create an account'}</Link></p>
     </form>

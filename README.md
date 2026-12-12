@@ -25,7 +25,7 @@ Other commands:
 
 ## What it does
 
-- **Accounts:** sign up, log in and log out. Every page needs a login.
+- **Accounts:** sign up, log in, log out and reset a forgotten password. Every page needs a login.
 - **Overview:** shows the budget, spend so far and the estimated Nevada tax credit.
 - **Department buckets and cards:** create budget buckets, issue cards with limits, freeze cards and add funds.
 - **Transactions:** every card purchase is tagged as one of three results:
@@ -47,9 +47,11 @@ Accounts are saved. The production data (budgets, cards, purchases) is still the
 - Passwords are stored only as salted scrypt hashes.
 - A login lasts 7 days. Logging out ends it on the server too.
 - After 10 wrong passwords in 15 minutes, that email has to wait.
+- Password reset links work once, for 1 hour. Using one logs the person out everywhere. An account can have 3 unused links at a time.
+- **No email service is connected yet.** With `npm run dev`, the reset email is shown on the page as a test. In a production build it is never shown, and the page says reset emails aren't set up. To connect a service, change `src/lib/server/email.ts`, send the email from `forgotAction` in `src/app/(auth)/reset-actions.ts`, and set `APP_URL` to the site's address.
 - `src/proxy.ts` guards the pages. It does not guard `/api` routes: a new route that handles private data must check the login itself.
 
-**Before real users:** move accounts to a hosted database (services such as Vercel don't keep local files), and add email confirmation, password reset and teams with roles.
+**Before real users:** move accounts to a hosted database (services such as Vercel don't keep local files), and connect an email service, and add email confirmation and teams with roles.
 
 ## The rules
 
@@ -72,7 +74,7 @@ The screens, the API and the Stripe webhook all use the same rules code.
 | `src/lib/server/` | Accounts, passwords, sessions and the accounts database |
 | `src/proxy.ts` | Sends visitors who aren't logged in to the login page |
 | `src/app/(app)/` | The pages that need a login; each folder is a route |
-| `src/app/(auth)/` | The sign up and log in pages |
+| `src/app/(auth)/` | The sign up, log in and password reset pages |
 | `src/app/api/check` | `POST` a purchase and get its tag back |
 | `src/app/api/stripe/webhook` | Receives Stripe Issuing events and tags them |
 | `src/components/` | The page frame, shared state, purchase tester and receipt upload |

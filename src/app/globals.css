@@ -136,3 +136,6 @@ main{padding:22px 16px}}
 .mbar{display:flex;justify-content:space-between;align-items:center;padding-right:16px}.mout{background:none;border:0;color:#d7dbe6;font-size:13px;padding:12px 0 8px;cursor:pointer;white-space:nowrap}
 @media(max-width:960px){.auth{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}.auth-side{padding:20px 16px}.auth-side .logo{margin:0}.auth-side>div:last-child{display:none}.auth-main{padding:24px 16px;place-items:start center}}
 @media(max-width:600px){.auth-form{padding:24px 16px}}
+.tickrow{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px;margin:-4px 0 12px}.tickrow .tick{margin:0}
+.auth-form .banner{font-size:13px}.auth-form a.btn.pri{color:#fff}
+.testmail .mail{background:#fff;color:var(--ink);border-radius:6px;padding:14px;margin-top:10px;overflow-wrap:anywhere}.mail small,.mail strong{display:block}.mail small{color:var(--muted);font-size:12px;margin-bottom:4px}.mail strong{font-weight:600}.testmail .mail p{margin:6px 0 10px}
