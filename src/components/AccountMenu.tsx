@@ -3,10 +3,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { logoutAction } from '@/app/(auth)/actions';
 
-export type ShellUser = { name: string; email: string };
+export type ShellUser = { name: string; email: string; demo: boolean };
 
-export const LogoutButton = ({ className }: { className: string }) => (
-  <form action={logoutAction}><button className={className}>Log out</button></form>
+export const LogoutButton = ({ className, demo }: { className: string; demo: boolean }) => (
+  <form action={logoutAction}><button className={className}>{demo ? 'Leave demo' : 'Log out'}</button></form>
 );
 
 export default function AccountMenu({ user }: { user: ShellUser }) {
@@ -26,7 +26,7 @@ export default function AccountMenu({ user }: { user: ShellUser }) {
         <span><span className="nm">{user.name}</span><small>Production workspace</small></span>
         <svg className="ico" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5" /></svg>
       </button>
-      {open && <div className="acct-menu"><b>{user.name}</b><small>{user.email}</small><LogoutButton className="btn" /></div>}
+      {open && <div className="acct-menu"><b>{user.name}</b><small>{user.email}</small><LogoutButton className="btn" demo={user.demo} /></div>}
     </div>
   );
 }

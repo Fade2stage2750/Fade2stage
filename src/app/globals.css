@@ -139,3 +139,4 @@ main{padding:22px 16px}}
 .tickrow{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px;margin:-4px 0 12px}.tickrow .tick{margin:0}
 .auth-form .banner{font-size:13px}.auth-form a.btn.pri{color:#fff}
 .testmail .mail{background:#fff;color:var(--ink);border-radius:6px;padding:14px;margin-top:10px;overflow-wrap:anywhere}.mail small,.mail strong{display:block}.mail small{color:var(--muted);font-size:12px;margin-bottom:4px}.mail strong{font-weight:600}.testmail .mail p{margin:6px 0 10px}
+.auth-form .btn.demo{margin-top:12px}

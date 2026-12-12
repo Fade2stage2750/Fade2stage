@@ -75,7 +75,7 @@ export default function Shell({ user, children }: { user: ShellUser; children: R
           </div>
         </aside>
         <div>
-          <div className="mtop"><div className="mbar"><div className="logo">fade2stage</div><LogoutButton className="mout" /></div><nav><Nav section={section} /></nav></div>
+          <div className="mtop"><div className="mbar"><div className="logo">fade2stage</div><LogoutButton className="mout" demo={user.demo} /></div><nav><Nav section={section} /></nav></div>
           <header className="top">
             <div className="crumb">Workspace<i>/</i><b>Desert Bloom</b></div>
             <button className="search" onClick={t('Search isn’t connected in this prototype')}><svg className="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6" /><path d="m20 20-4.5-4.5" /></svg>Search anything…<kbd>⌘ K</kbd></button>

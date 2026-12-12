@@ -25,7 +25,8 @@ Other commands:
 
 ## What it does
 
-- **Accounts:** sign up, log in, log out and reset a forgotten password. Every page needs a login.
+- **Accounts:** sign up, log in, log out and reset a forgotten password. Every page needs a login or the demo.
+- **Demo:** "View the demo" on the log in page opens the sample production without an account or a database.
 - **Overview:** shows the budget, spend so far and the estimated Nevada tax credit.
 - **Department buckets and cards:** create budget buckets, issue cards with limits, freeze cards and add funds.
 - **Transactions:** every card purchase is tagged as one of three results:
@@ -60,7 +61,7 @@ Accounts are saved. The production data (budgets, cards, purchases) is still the
 2. In the project, open **Storage**, add a **Supabase** database and connect it to the project. This sets `POSTGRES_URL`. Don't use a custom prefix, because that changes the name.
 3. Open **Deployments** and redeploy, so the site picks up the database.
 
-After that, every push to `main` updates the site. Logging in shows an error until step 3 is done.
+After that, every push to `main` updates the site. Until step 3 is done, visitors can view the demo but not log in.
 
 By default, preview sites for other branches use the same database as the real site.
 

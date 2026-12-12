@@ -2,7 +2,7 @@
 // The sign up and log in form. The server does the checking; this shows the result.
 import Link from 'next/link';
 import { useActionState, useState } from 'react';
-import { loginAction, signupAction, type AuthState } from '@/app/(auth)/actions';
+import { demoAction, loginAction, signupAction, type AuthState } from '@/app/(auth)/actions';
 
 export default function AuthForm({ mode, next, notice }: { mode: 'login' | 'signup'; next: string; notice?: string }) {
   const signup = mode === 'signup';
@@ -29,6 +29,7 @@ export default function AuthForm({ mode, next, notice }: { mode: 'login' | 'sign
         {msg('password') || (signup && <div className="h">At least 8 characters.</div>)}</div>
       <div className="tickrow"><label className="tick"><input type="checkbox" checked={show} onChange={e => setShow(e.target.checked)} />Show password</label>{!signup && <Link href="/forgot-password">Forgot password?</Link>}</div>
       <button className="btn pri" disabled={busy}>{busy ? 'One moment…' : signup ? 'Create account' : 'Log in'}</button>
+      <button className="btn demo" formAction={demoAction}>View the demo, no account needed</button>
       <p className="auth-alt">{signup ? 'Already have an account? ' : 'New to Fade2stage? '}<Link href={other}>{signup ? 'Log in' : 'Create an account'}</Link></p>
     </form>
   );
