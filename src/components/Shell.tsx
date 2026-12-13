@@ -6,6 +6,7 @@ import { useEffect, useRef, type ReactNode } from 'react';
 import { useStore, findBucket } from './Store';
 import { ICONS, NAV, sectionOf, viewOf } from './ui';
 import { usd } from '@/lib/format';
+import GuideBar from './GuideBar';
 import AccountMenu, { LogoutButton, type ShellUser } from './AccountMenu';
 
 function Nav({ section }: { section: string }) {
@@ -33,6 +34,7 @@ export default function Shell({ user, children }: { user: ShellUser; children: R
     update(s => {
       if (s.flash && s.flash.view !== view) s.flash = null;
       s.err = {};
+      if (!s.seen.includes(view)) s.seen.push(view);
       if (was === 'new-card' && view !== 'new-card') s.nc = null;
       if (view === 'buckets' && s.bucketFlash) {
         const b = findBucket(s, s.bucketFlash.id);
@@ -40,7 +42,10 @@ export default function Shell({ user, children }: { user: ShellUser; children: R
         s.bucketFlash = null;
       }
     });
-    window.scrollTo(0, 0);
+    // A link to part of a page (like /tax#tester) lands on that part; anything else starts at the top.
+    const target = location.hash && document.getElementById(location.hash.slice(1));
+    if (target) requestAnimationFrame(() => target.scrollIntoView({ block: 'start' }));
+    else window.scrollTo(0, 0);
   }, [view, update]);
 
   // On small screens, tables stack into label/value rows. Each cell gets its column name as a label.
@@ -82,7 +87,7 @@ export default function Shell({ user, children }: { user: ShellUser; children: R
             <button className="iconbtn" aria-label="Notifications" onClick={t('No new notifications')}><svg className="ico" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 21h4" /></svg></button>
             <AccountMenu user={user} />
           </header>
-          <main><div className="view" key={path}>{children}</div></main>
+          <main><div className="view" key={path}>{children}</div><GuideBar view={view} /></main>
         </div>
       </div>
       <div className={'toast' + (toastOn ? ' show' : '')} role="status">{toastText}</div>

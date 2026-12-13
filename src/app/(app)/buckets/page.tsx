@@ -1,4 +1,5 @@
 'use client';
+import Term from '@/components/Term';
 import Link from 'next/link';
 import { useStore, cardCounts, pendingCards, ncDefault } from '@/components/Store';
 import { FlashBanner, Foot, Kpi, useDone } from '@/components/ui';
@@ -10,13 +11,13 @@ export default function Buckets() {
   return (
     <>
       <div className="head">
-        <div><h1>Department buckets</h1><p className="sub">Allocate your budget. Give every department a clear spending boundary.</p></div>
+        <div><h1>Department <Term k="bucket">buckets</Term></h1><p className="sub">Allocate your budget. Give every department a clear spending boundary.</p></div>
         {done || <Link className="btn pri" href="/buckets/new">+ Create bucket</Link>}
       </div>
       <FlashBanner view="buckets" />
       <div className="kpis">
         <Kpi l="Production budget" v="$2,400,000" s="Desert Bloom · Nevada" />
-        <Kpi l="Allocated to buckets" v="$2,400,000" s="100% of production budget" />
+        <Kpi l={<><Term k="allocated">Allocated</Term> to buckets</>} v="$2,400,000" s="100% of production budget" />
         <Kpi l="Unallocated" v="$0" s="Move funds between buckets" />
         {S.issued.length
           ? <Kpi l="Department card records" v={c.total} s={`${c.active} active · ${c.pending} pending activation`} />

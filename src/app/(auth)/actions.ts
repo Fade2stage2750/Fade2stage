@@ -13,7 +13,8 @@ const tryDb = () => getDb().catch(e => { console.error(e); return null; });
 
 export async function demoAction(form: FormData) {
   await startDemo();
-  redirect(safeNext(form.get('next')));
+  const next = safeNext(form.get('next'));
+  redirect(next === '/' ? '/start' : next); // first-time visitors begin with the plain-language guide
 }
 
 export async function signupAction(_: AuthState, form: FormData): Promise<AuthState> {
@@ -26,7 +27,8 @@ export async function signupAction(_: AuthState, form: FormData): Promise<AuthSt
   const user = await createUser(db, f);
   if (!user) return { err: { email: 'This email already has an account. Log in instead.' }, ...back };
   await startSession(user.id);
-  redirect(safeNext(form.get('next')));
+  const next = safeNext(form.get('next'));
+  redirect(next === '/' ? '/start' : next);
 }
 
 export async function loginAction(_: AuthState, form: FormData): Promise<AuthState> {

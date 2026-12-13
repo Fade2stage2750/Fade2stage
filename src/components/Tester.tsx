@@ -83,7 +83,7 @@ export default function Tester() {
       </div>
       <div className="lbl" style={{ marginBottom: 8 }}>TRY A SCENARIO</div>
       <div className="filters" style={{ flexWrap: 'wrap', marginBottom: 18 }}>
-        {TTP.map(([id, label]) => <button key={id} className={t.preset === id ? 'on' : ''} onClick={() => update(s => { s.tt = presetForm(id); })}>{label}</button>)}
+        {TTP.map(([id, label]) => <button key={id} className={t.preset === id ? 'on' : ''} onClick={() => update(s => { s.tt = presetForm(id); s.triedTester = true; })}>{label}</button>)}
       </div>
       <StripePaste />
       <div className="two" style={{ gridTemplateColumns: 'minmax(0,1fr) minmax(0,1fr)' }}>

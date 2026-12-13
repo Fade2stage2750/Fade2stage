@@ -14,18 +14,19 @@ export const ICONS: Record<string, ReactNode> = {
   card: <><rect x="3" y="6" width="18" height="12" rx="2" /><path d="M3 10h18M7 15h3" /></>,
   people: <><circle cx="9" cy="8" r="3" /><path d="M3.5 19a5.5 5.5 0 0 1 11 0M16 5a3 3 0 0 1 0 6M17.5 14a5 5 0 0 1 3 5" /></>,
   shield: <><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z" /><path d="m9 12 2 2 4-4" /></>,
+  flag: <><path d="M5 21V4" /><path d="M5 4h11l-2 4 2 4H5" /></>,
   doc: <><path d="M6 3h8l4 4v14H6z" /><path d="M14 3v4h4M9 12h6M9 16h6" /></>,
 };
 
 export const NAV: [href: string, label: string, icon: string, section: string][] = [
-  ['/', 'Overview', 'grid', 'overview'], ['/buckets', 'Department buckets', 'wallet', 'buckets'], ['/transactions', 'Transactions', 'swap', 'transactions'],
+  ['/start', 'Start here', 'flag', 'start'], ['/', 'Overview', 'grid', 'overview'], ['/buckets', 'Department buckets', 'wallet', 'buckets'], ['/transactions', 'Transactions', 'swap', 'transactions'],
   ['/cards', 'Department cards', 'card', 'cards'], ['/vendors', 'Vendors', 'people', 'vendors'], ['/tax', 'Tax compliance', 'shield', 'tax'], ['/reports', 'Reports & exports', 'doc', 'reports'],
 ];
 
 /** The screen a path shows, used for flash banners and nav highlighting. */
 export function viewOf(path: string): string {
   const map: Record<string, string> = {
-    '/': 'overview', '/buckets': 'buckets', '/buckets/new': 'new-bucket', '/cards': 'cards', '/cards/new': 'new-card',
+    '/start': 'start', '/': 'overview', '/buckets': 'buckets', '/buckets/new': 'new-bucket', '/cards': 'cards', '/cards/new': 'new-card',
     '/cards/camera': 'camera-card', '/cards/camera/add-funds': 'add-funds', '/transactions': 'transactions',
     '/vendors': 'vendors', '/tax': 'tax', '/reports': 'reports',
   };
@@ -38,7 +39,7 @@ export const sectionOf = (view: string) =>
 
 export const txHref = (x: Tx) => '/transactions/' + x.id;
 
-export const Kpi = ({ l, v, s, hl }: { l: string; v: ReactNode; s: string; hl?: boolean }) => (
+export const Kpi = ({ l, v, s, hl }: { l: ReactNode; v: ReactNode; s: string; hl?: boolean }) => (
   <div className={'panel kpi' + (hl ? ' hl' : '')}><small>{l}</small><b>{v}</b><span>{s}</span></div>
 );
 
@@ -79,7 +80,7 @@ export const VCard = ({ kind, name, num, right }: { kind: string; name: string; 
 );
 
 export const TagChip = ({ r }: { r: Result }) =>
-  r.tag === 'QE' ? <span className="chip">QE · 15%</span> : r.tag === 'NQ' ? <span className="chip grey">NQ · 0%</span> : <span className="chip warn">Needs review</span>;
+  r.tag === 'QE' ? <span className="chip" title="Qualified: counts toward the Nevada credit">QE · 15%</span> : r.tag === 'NQ' ? <span className="chip grey" title="Not qualified: earns no Nevada credit">NQ · 0%</span> : <span className="chip warn" title="The app couldn’t decide; a person checks it">Needs review</span>;
 
 export const RuleCards = ({ r }: { r: Result }) => (
   <>{r.ch.map((c, i) => (

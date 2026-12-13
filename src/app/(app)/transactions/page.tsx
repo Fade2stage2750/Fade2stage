@@ -1,4 +1,5 @@
 'use client';
+import Term from '@/components/Term';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useStore, totals } from '@/components/Store';
@@ -33,7 +34,7 @@ export default function Transactions() {
           {filters.map(([k, label]) => <button key={k} className={f === k ? 'on' : ''} onClick={() => update(s => { s.txf = k; })}>{label}</button>)}
         </div>
         <p style={{ fontSize: 12, color: 'var(--muted)', margin: '0 0 14px' }}>Open any purchase to attach its receipt and see which Nevada rules it passed. {q ? 'The Desert Light Rentals exception is queued for review.' : 'Desert Light Rentals needs a receipt so a reviewer can assess it.'}</p>
-        <div className="scroll"><table className="stack"><thead><tr><th>MERCHANT / DATE</th><th>DEPARTMENT / BUDGET LINE</th><th className="num">AMOUNT</th><th>NEVADA TAG</th><th className="num">EST. CREDIT</th><th>RECEIPT</th><th>REVIEW STATUS</th></tr></thead><tbody>
+        <div className="scroll"><table className="stack"><thead><tr><th>MERCHANT / DATE</th><th>DEPARTMENT / <Term k="budget-line">BUDGET LINE</Term></th><th className="num">AMOUNT</th><th><Term k="tag">NEVADA TAG</Term></th><th className="num"><Term k="credit">EST. CREDIT</Term></th><th><Term k="receipt">RECEIPT</Term></th><th>REVIEW STATUS</th></tr></thead><tbody>
           {rows.length ? rows.map(({ x, r }) => {
             const st = x.exc ? (q ? ['Queued for review', 'var(--vio)'] : ['Action needed', 'var(--warn)']) : r.tag === 'NQ' ? ['Not required · NQ', 'var(--muted)'] : ['Not required', 'var(--muted)'];
             return (

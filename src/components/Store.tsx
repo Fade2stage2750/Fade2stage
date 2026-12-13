@@ -21,6 +21,8 @@ export type State = {
   nb: NewBucketForm; nc: NewCardForm | null;
   tt: TesterForm; st: string; stErr: string; stOpen: boolean;
   bucketFlash: { id: string; name: string } | null;
+  /** Screens visited, and whether the Start here guide is on. */
+  seen: string[]; guide: boolean; triedTester: boolean;
 };
 
 export const fresh = (): State => ({
@@ -35,7 +37,7 @@ export const fresh = (): State => ({
     air: { name: 'airline-booking-receipt.jpg', sample: true, at: 'Monday' },
   },
   nb: { name: 'Wardrobe', amt: '50000', src: 'pay' }, nc: null,
-  tt: ttFresh(), st: '', stErr: '', stOpen: false, bucketFlash: null,
+  tt: ttFresh(), st: '', stErr: '', stOpen: false, bucketFlash: null, seen: [], guide: false, triedTester: false,
 });
 
 export const ncDefault = (S: State, bucketId: string): NewCardForm => {

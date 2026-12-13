@@ -1,4 +1,5 @@
 'use client';
+import Term from '@/components/Term';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useStore, cardCounts, findBucket, pendingCards, ncDefault } from '@/components/Store';
@@ -52,7 +53,7 @@ export default function Cards() {
         <div className="panel">
           <div className="ph"><h2>Production cards</h2><span className="lbl">DESERT BLOOM · USD</span></div>
           <p style={{ fontSize: 12, color: 'var(--muted)', margin: '-4px 0 16px' }}>Cards spend from their linked bucket. Card limits do not add to your production budget.</p>
-          <div className="scroll"><table className="stack"><thead><tr><th>CARDHOLDER / CARD</th><th>BUCKET</th><th>TOTAL CARD LIMIT</th><th>STATUS</th></tr></thead><tbody>
+          <div className="scroll"><table className="stack"><thead><tr><th>CARDHOLDER / CARD</th><th><Term k="bucket">BUCKET</Term></th><th>TOTAL CARD LIMIT</th><th>STATUS</th></tr></thead><tbody>
             {S.issued.map((ic, i) => (
               <tr key={'i' + i} className={sel && i === 0 ? 'sel' : undefined}>
                 <td>{ic.name}<small>Virtual · {ic.nick} · {ic.acct}</small></td>

@@ -1,4 +1,5 @@
 'use client';
+import Term from '@/components/Term';
 import { useStore, type State } from '@/components/Store';
 import { Foot, Kpi } from '@/components/ui';
 import Tester from '@/components/Tester';
@@ -33,11 +34,11 @@ export default function Tax() {
   return (
     <>
       <h1>Tax compliance</h1>
-      <p className="sub">Nevada Transferable Tax Credit for Film · Schedule of Qualified Expenditures (Rev. 2021). These rules are built into every Desert Bloom card.</p>
+      <p className="sub">Nevada Transferable Tax Credit for Film · <Term k="schedule">Schedule of Qualified Expenditures</Term> (Rev. 2021). These rules are built into every Desert Bloom card.</p>
       <div className="kpis">
-        <Kpi l="Potentially eligible" v="$1,168,895" s="91% of spend · subject to review" hl />
-        <Kpi l="Needs review" v="$77,070" s="12 expenses · 6% of spend" />
-        <Kpi l="Not qualified (NQ)" v="$38,535" s="3% of spend · earns no credit" />
+        <Kpi l={<Term k="eligible">Potentially eligible</Term>} v="$1,168,895" s="91% of spend · subject to review" hl />
+        <Kpi l={<Term k="review">Needs review</Term>} v="$77,070" s="12 expenses · 6% of spend" />
+        <Kpi l={<Term k="nq">Not qualified (NQ)</Term>} v="$38,535" s="3% of spend · earns no credit" />
         <Kpi l="Accounts on file" v={RULES.length} s={`${count('card')} card-eligible · ${count('nq')} never qualify`} />
       </div>
       <Tester />

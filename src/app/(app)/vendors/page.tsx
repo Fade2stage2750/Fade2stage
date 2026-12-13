@@ -1,4 +1,5 @@
 'use client';
+import Term from '@/components/Term';
 // Vendors: a preview of the Nevada business register planned for a later version.
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -33,7 +34,7 @@ export default function Vendors() {
       <div className="head">
         <div>
           <h1 style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>Vendors <span className="chip vio" style={{ fontSize: 12 }}>Coming later</span></h1>
-          <p className="sub">Every QE purchase needs a vendor that meets the Nevada business definition. This screen previews the vendor register planned for a later version.</p>
+          <p className="sub">Every QE purchase needs a <Term k="vendor">vendor</Term> that meets the <Term k="nv-business">Nevada business</Term> definition. This screen previews the vendor register planned for a later version.</p>
         </div>
         <button className="btn" onClick={() => toast('Vendor verification is planned for a later version')}>+ Add vendor</button>
       </div>

@@ -1,4 +1,5 @@
 'use client';
+import Term from '@/components/Term';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useStore, totals, cardCounts, pendingCards } from '@/components/Store';
@@ -28,15 +29,15 @@ export default function Overview() {
         <Kpi l="Production budget" v="$2,400,000" s="Approved production budget" />
         <Kpi l="Total spent" v={usd(t.spent)} s={pct(t.spent, 2400000) + '% of production budget'} />
         <Kpi l="Available budget" v={usd(t.avail)} s={pct(t.avail, 2400000) + '% remaining to spend'} />
-        <Kpi l="Potential eligible spend" v="$1,168,895" s="91% of spend · subject to review" hl />
+        <Kpi l={<>Potential <Term k="eligible">eligible spend</Term></>} v="$1,168,895" s="91% of spend · subject to review" hl />
       </div>
       <div className="panel" style={{ marginBottom: 24 }}>
         <div className="ph">
-          <div><h2>Your tax-credit outlook</h2><p style={{ fontSize: 13 }}>Approved amount and estimated credit based on spending to date.</p></div>
+          <div><h2>Your <Term k="credit">tax-credit</Term> outlook</h2><p style={{ fontSize: 13 }}>Approved amount and estimated credit based on spending to date.</p></div>
           <Link className="chip vio" href="/tax">NV SCHEDULE · REV. 2021</Link>
         </div>
         <div className="tax">
-          <div><small>Approved tax-credit amount</small><b>$360,000</b><span>Sample approved cap—not a payment.</span></div>
+          <div><small><Term k="cap">Approved tax-credit amount</Term></small><b>$360,000</b><span>Sample approved cap—not a payment.</span></div>
           <div className="hl"><small>Estimated credit from spend</small><b>$175,334.25</b><span>Based on $1,168,895 in potentially eligible spend.</span></div>
           <div><small>Remaining approval capacity</small><b>$184,665.75</b><span>Amount below the cap—not guaranteed credit.</span></div>
         </div>
@@ -49,7 +50,7 @@ export default function Overview() {
       </div>
       <div className="two wide" style={{ marginBottom: 24 }}>
         <div className="panel">
-          <div className="ph"><div><h2>Department budgets</h2><p>Keep every department within its bucket.</p></div><Link href="/buckets" style={{ fontSize: 12 }}>Department buckets →</Link></div>
+          <div className="ph"><div><h2>Department <Term k="bucket">budgets</Term></h2><p>Keep every department within its bucket.</p></div><Link href="/buckets" style={{ fontSize: 12 }}>Department buckets →</Link></div>
           <div className="scroll"><table className="stack"><thead><tr><th>DEPARTMENT</th><th>SPENT / ALLOCATED</th><th>BUDGET USED</th><th>CARDS</th></tr></thead><tbody>
             {S.buckets.map(b => {
               const p = pct(b.spent, b.alloc);
@@ -80,7 +81,7 @@ export default function Overview() {
       <div className="two wide">
         <div className="panel">
           <div className="ph"><div><h2>Recent transactions</h2><p>Every purchase tagged. Every record connected.</p></div><Link href="/transactions" style={{ fontSize: 12 }}>View all transactions →</Link></div>
-          <div className="scroll"><table className="stack"><thead><tr><th>MERCHANT / DATE</th><th>DEPARTMENT</th><th className="num">AMOUNT</th><th>NEVADA TAG</th></tr></thead><tbody>
+          <div className="scroll"><table className="stack"><thead><tr><th>MERCHANT / DATE</th><th>DEPARTMENT</th><th className="num">AMOUNT</th><th><Term k="tag">NEVADA TAG</Term></th></tr></thead><tbody>
             {[TX[1], TX[0], TX[2], TX[4]].map(x => {
               const r = check(x);
               return (
@@ -96,7 +97,7 @@ export default function Overview() {
           <p style={{ fontSize: 11, color: 'var(--muted)', margin: '10px 0 0' }}>Tags applied automatically: <b style={{ color: 'var(--ink)', fontWeight: 500 }}>Production / Department / Budget line</b></p>
         </div>
         <div className="panel">
-          <h2>Your trail to a stronger claim</h2>
+          <h2>Your trail to a stronger <Term k="claim">claim</Term></h2>
           <p style={{ fontSize: 12, color: 'var(--muted)', margin: '8px 0 16px' }}>Build your evidence as you shoot—not after wrap.</p>
           <div className="box"><div className="row" style={{ margin: '0 0 8px' }}><b style={{ color: 'var(--ink)', fontWeight: 500 }}>Audit preparation</b><span style={{ color: 'var(--vio)' }}>2 of 4 complete</span></div><div className="bar dk"><i style={{ width: '50%', background: '#8b78d8' }} /></div></div>
           {[['ok', 'Production & department tags', 'Applied to all transactions'], ['ok', 'Vendor records', 'Local vendor details connected'], ['warn', 'Receipt collection', `${5 + missing} receipts still to collect`], ['warn', queued ? 'Compliance review · 1 queued' : 'Compliance review', '12 flagged expenses to resolve']].map(r => (
