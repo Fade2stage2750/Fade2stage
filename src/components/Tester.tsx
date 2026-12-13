@@ -60,7 +60,7 @@ export default function Tester() {
   const { S, update } = useStore();
   const t = S.tt, a = ACC[t.acct], r = check(ttX(t)), c = a ? a.c : '';
   const why = r.ch.find(x => x.s === 'fail') || r.ch.find(x => x.s === 'warn');
-  const big = r.tag === 'QE' ? ['QE · 15%', 'var(--ok)', 'var(--ok-bg)'] : r.tag === 'NQ' ? ['NQ · 0%', 'var(--muted)', '#eef0f3'] : ['Needs review', 'var(--warn)', 'var(--warn-bg)'];
+  const big = r.tag === 'QE' ? ['Counts · 15%', 'var(--ok)', 'var(--ok-bg)'] : r.tag === 'NQ' ? ['Doesn’t count', 'var(--muted)', '#eef0f3'] : ['Needs review', 'var(--warn)', 'var(--warn-bg)'];
 
   const set = <K extends keyof TesterForm>(k: K, v: TesterForm[K]) => update(s => {
     const T = s.tt;
@@ -78,7 +78,7 @@ export default function Tester() {
   return (
     <div className="panel" id="tester" style={{ marginBottom: 24, borderColor: '#d8d1f3' }}>
       <div className="ph">
-        <div><h2>Test a purchase</h2><p>Describe any card purchase and see the tag the Nevada rules give it. Uses the same checks as the real transactions.</p></div>
+        <div><h2>Test a purchase</h2><p>Describe any card purchase and see whether it counts for Nevada, and why. Uses the same checks as real purchases.</p></div>
         <button className="btn" onClick={() => update(s => { s.tt = ttFresh(); })}>Clear</button>
       </div>
       <div className="lbl" style={{ marginBottom: 8 }}>TRY A SCENARIO</div>
@@ -89,13 +89,13 @@ export default function Tester() {
       <div className="two" style={{ gridTemplateColumns: 'minmax(0,1fr) minmax(0,1fr)' }}>
         <div>
           <div className="g2">
-            <div className="f"><label htmlFor="tt-m">Merchant</label><input id="tt-m" value={t.m} onChange={e => set('m', e.target.value)} autoComplete="off" /></div>
+            <div className="f"><label htmlFor="tt-m">Seller</label><input id="tt-m" value={t.m} onChange={e => set('m', e.target.value)} autoComplete="off" /></div>
             <div className="f"><label htmlFor="tt-amt">Amount</label><div className="money"><input id="tt-amt" inputMode="decimal" value={t.amt} onChange={e => set('amt', e.target.value)} /></div></div>
           </div>
           <div className="f">
-            <label htmlFor="tt-acct">Nevada budget line</label>
+            <label htmlFor="tt-acct">Budget code</label>
             <select id="tt-acct" value={a ? t.acct : ''} onChange={e => set('acct', e.target.value)}>
-              {!a && <option value="">Pick a budget line</option>}
+              {!a && <option value="">Pick a budget code</option>}
               {Object.keys(GROUPS).map(k => (
                 <optgroup key={k} label={`${k} ${SECT[k] || ''}`}>
                   {GROUPS[k].map(x => <option key={x.code} value={x.code}>{x.code} {x.d} · {x.q ? (isLabor(x) ? 'labor' : 'QE or NQ') : 'NQ'}</option>)}
@@ -119,9 +119,9 @@ export default function Tester() {
         <div>
           <div style={{ borderRadius: 8, padding: 20, background: big[2], marginBottom: 14 }} aria-live="polite">
             <div className="lbl">RESULT</div>
-            <b style={{ display: 'block', fontSize: 30, fontWeight: 600, color: big[1], margin: '4px 0' }}>{big[0]}</b>
+            <b style={{ display: 'block', fontSize: 30, fontWeight: 600, color: big[1], margin: '4px 0' }}>{big[0]}{r.tag !== 'REVIEW' && <span className="code" style={{ fontSize: 16 }}> {r.tag}</span>}</b>
             <div style={{ fontSize: 13 }}>{r.tag === 'QE' ? <>Estimated credit <b>{usd(r.credit, 2)}</b> on {usd(+t.amt || 0, 2)}</> : r.tag === 'NQ' ? `No credit on ${usd(+t.amt || 0, 2)}` : 'No credit until a reviewer resolves it'}</div>
-            <p style={{ fontSize: 12, margin: '10px 0 0', color: 'var(--ink)' }}><b style={{ fontWeight: 600 }}>Why:</b> {why ? why.d : 'every rule for this budget line passed.'}</p>
+            <p style={{ fontSize: 12, margin: '10px 0 0', color: 'var(--ink)' }}><b style={{ fontWeight: 600 }}>Why:</b> {why ? why.d : 'every rule for this budget code passed.'}</p>
           </div>
           <RuleCards r={r} />
         </div>

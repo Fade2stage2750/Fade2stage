@@ -19,7 +19,7 @@ export const STS: [id: string, label: string, payload: Json][] = [
   ['amzn', 'Amazon order · authorization', { id: 'iauth_1QsamplAMZ', object: 'issuing.authorization', amount: 14799, approved: true, currency: 'usd', status: 'closed',
     card: { id: 'ic_1QsamplART', object: 'issuing.card', last4: '5018', cardholder: { id: 'ich_1QsamplCB', name: 'Casey Brooks' }, metadata: { production: 'Desert Bloom', budget_line: '2500-06' } },
     merchant_data: { category: 'book_stores', category_code: '5942', city: 'Amzn.com/bill', country: 'US', name: 'AMZN Mktp US*2K4LM0', postal_code: '98109', state: 'WA' }, metadata: {} }],
-  ['dlr', 'Vegas vendor, no budget line on card', { id: 'iauth_1QsamplDLR', object: 'issuing.authorization', amount: 234000, approved: true, currency: 'usd', status: 'closed',
+  ['dlr', 'Vegas vendor, no budget code on card', { id: 'iauth_1QsamplDLR', object: 'issuing.authorization', amount: 234000, approved: true, currency: 'usd', status: 'closed',
     card: { id: 'ic_1QsamplLGT', object: 'issuing.card', last4: '7290', cardholder: { id: 'ich_1QsamplSR', name: 'Sam Rivera' }, metadata: { production: 'Desert Bloom' } },
     merchant_data: { category: 'equipment_tool_furniture_and_appliance_rental_and_leasing', category_code: '7394', city: 'Las Vegas', country: 'US', name: 'DESERT LIGHT RENTALS', postal_code: '89103', state: 'NV' }, metadata: {} }],
 ];
@@ -52,11 +52,11 @@ export function readStripe(input: unknown): StripeRead {
   else { nv = 'unknown'; nvWhy = known ? 'Known vendor, still waiting on review.' : 'Stripe can’t say this. The vendor isn’t in the register yet, so a reviewer checks the receipt.'; }
   const acc = ACC[line];
   const rows: TesterSource['rows'] = [
-    ['Merchant', name || 'missing', name ? 'ok' : 'miss'],
+    ['Seller', name || 'missing', name ? 'ok' : 'miss'],
     ['Amount', cents ? usd(cents / 100, 2) + (cur !== 'usd' ? ' ' + cur.toUpperCase() : '') : 'missing', cents ? 'ok' : 'miss'],
     ['Location', place || 'missing', place ? 'ok' : 'miss'],
     ['Category', md.category_code ? `${md.category_code} ${String(md.category || '').replace(/_/g, ' ')}` : 'missing', 'info', 'Shown for reference. A category isn’t a budget line.'],
-    ['Budget line', acc ? `${line} ${acc.d}` : line ? `${line} isn’t on the Nevada schedule` : 'not on the card', acc ? 'ok' : 'miss', acc ? 'From the card’s metadata.' : 'Add budget_line to the card’s metadata in Stripe, or pick one below.'],
+    ['Budget code', acc ? `${line} ${acc.d}` : line ? `${line} isn’t on the Nevada schedule` : 'not on the card', acc ? 'ok' : 'miss', acc ? 'From the card’s metadata.' : 'Add budget_line to the card’s metadata in Stripe, or pick one below.'],
     ['Nevada business', nv === 'yes' ? 'Yes' : nv === 'no' ? 'No' : 'Not known', nv === 'unknown' ? 'miss' : 'ok', nvWhy],
   ];
   const notes: string[] = [];

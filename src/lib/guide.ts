@@ -14,7 +14,7 @@ export const GUIDE: GuideStep[] = [
   {
     href: '/buckets/new', views: ['new-bucket', 'buckets'], title: 'Give a department its budget',
     why: 'Each department, like Camera or Wardrobe, gets its own share of the money. Its cards can’t spend more than that.',
-    todo: 'The form is filled in with an example. Click “Create bucket”.',
+    todo: 'The form is filled in with an example. Click “Create budget”.',
     done: s => s.buckets.some(b => b.isNew),
   },
   {
@@ -26,7 +26,7 @@ export const GUIDE: GuideStep[] = [
   {
     href: '/transactions/dlr', views: ['tx-dlr'], title: 'Check a purchase the app wasn’t sure about',
     why: 'Most purchases are sorted automatically. This one wasn’t, because nobody has confirmed the vendor is a Nevada business.',
-    todo: 'Tick what you know about the vendor, click “Use sample receipt”, then “Send exception for review”.',
+    todo: 'Tick what you know about the vendor, click “Use sample receipt”, then “Send for review”.',
     done: s => s.exc.queued,
   },
   {

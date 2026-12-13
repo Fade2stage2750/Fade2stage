@@ -38,7 +38,7 @@ export default function Shell({ user, children }: { user: ShellUser; children: R
       if (was === 'new-card' && view !== 'new-card') s.nc = null;
       if (view === 'buckets' && s.bucketFlash) {
         const b = findBucket(s, s.bucketFlash.id);
-        if (b) s.flash = { view: 'buckets', title: `${b.name} has its first card`, text: `${s.bucketFlash.name} · pending activation. Bucket allocation and available balance remain ${usd(b.alloc - b.spent)}.`, chip: 'Card linked' };
+        if (b) s.flash = { view: 'buckets', title: `${b.name} has its first card`, text: `${s.bucketFlash.name} · not active yet. The budget and what’s left in it stay at ${usd(b.alloc - b.spent)}.`, chip: 'Card linked' };
         s.bucketFlash = null;
       }
     });
@@ -73,7 +73,7 @@ export default function Shell({ user, children }: { user: ShellUser; children: R
           <button className="prod" onClick={t('One production in this prototype')}><small>CURRENT PRODUCTION</small><b>Desert Bloom ⌄</b><span>Feature film · Nevada</span></button>
           <nav><Nav section={section} /></nav>
           <div className="side-foot">
-            <div className="take"><b>Made for your next take.</b>One production.<br />One compliance trail.</div>
+            <div className="take"><b>Made for your next take.</b>One production.<br />One paper trail.</div>
             <button className="side-btn" onClick={t('Help isn’t part of this prototype')}><svg className="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.5M12 16.5v.5" /></svg>Help &amp; support</button>
             <button className="side-btn" onClick={t('Settings aren’t part of this prototype')}><svg className="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" /></svg>Settings</button>
             <div className="tiny">FADE2STAGE · PRODUCTION SPEND</div>

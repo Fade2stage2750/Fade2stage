@@ -19,15 +19,15 @@ export default function Cards() {
   if (showPending) {
     const b = findBucket(S, last.bucket), first = last.name.split(' ')[0];
     side = <>
-      <VCard kind={`${b.name} · pending activation`} name={last.name} right="Debit" />
-      <div className="note"><b style={{ fontSize: 17 }}>{first}’s card is pending activation.</b><p style={{ margin: 0 }}>{b.name} · {usd(last.limit)} total limit<br />{usd(last.per)} maximum per purchase<br />Bucket balance: {usd(b.alloc - b.spent)}</p><Link className="btn pri" href="/buckets" style={{ marginTop: 14 }}>View {b.name} bucket →</Link></div>
+      <VCard kind={`${b.name} · not active yet`} name={last.name} right="Debit" />
+      <div className="note"><b style={{ fontSize: 17 }}>{first}’s card isn’t active yet.</b><p style={{ margin: 0 }}>{b.name} · {usd(last.limit)} total limit<br />{usd(last.per)} maximum per purchase<br />Left in budget: {usd(b.alloc - b.spent)}</p><Link className="btn pri" href="/buckets" style={{ marginTop: 14 }}>View {b.name} bucket →</Link></div>
       <div className="panel"><h2 style={{ fontSize: 15 }}>The card is not ready to spend yet.</h2><p style={{ fontSize: 11, color: 'var(--muted)', margin: '10px 0 0' }}>Card access remains pending until {first} completes activation. This prototype simulates the creation state; no real card or email is sent.</p></div>
     </>;
   } else if (ready && nb) {
     side = <>
       <VCard kind="Production spend" name="Desert Bloom" right="Debit" />
-      <div className="note"><b style={{ fontSize: 17 }}>{nb.name} is ready for its first card.</b><p>Your new bucket has {usd(nb.alloc)} available and no cards assigned. Issue a card to connect a cardholder to its budget.</p><Link className="btn pri" href="/cards/new" onClick={() => update(s => { s.nc = ncDefault(s, nb.id); })} style={{ marginTop: 8 }}>Issue {nb.name} card</Link></div>
-      <div className="panel"><h2 style={{ fontSize: 15 }}>From issue to first purchase</h2><p style={{ fontSize: 11, color: 'var(--muted)', margin: '10px 0 0' }}>1. Choose a cardholder and bucket.<br />2. Set total and per-purchase limits.<br />3. Review the setup and issue the card.<br /><br />New cards remain pending until the cardholder completes activation.</p></div>
+      <div className="note"><b style={{ fontSize: 17 }}>{nb.name} is ready for its first card.</b><p>The new budget has {usd(nb.alloc)} available and no cards assigned. Give someone a card to spend it.</p><Link className="btn pri" href="/cards/new" onClick={() => update(s => { s.nc = ncDefault(s, nb.id); })} style={{ marginTop: 8 }}>Issue {nb.name} card</Link></div>
+      <div className="panel"><h2 style={{ fontSize: 15 }}>From issue to first purchase</h2><p style={{ fontSize: 11, color: 'var(--muted)', margin: '10px 0 0' }}>1. Choose a cardholder and budget.<br />2. Set total and per-purchase limits.<br />3. Review the setup and issue the card.<br /><br />New cards remain pending until the cardholder completes activation.</p></div>
     </>;
   } else {
     side = <>
@@ -44,7 +44,7 @@ export default function Cards() {
       </div>
       <FlashBanner view="cards" />
       <div className="kpis">
-        <Kpi l="Total cards" v={c.total} s={`Across ${S.buckets.length} department buckets`} />
+        <Kpi l="Total cards" v={c.total} s={`Across ${S.buckets.length} departments`} />
         <Kpi l="Active" v={c.active} s="Ready for production purchases" />
         <Kpi l="Pending activation" v={c.pending} s="Awaiting cardholder activation" />
         <Kpi l="Frozen" v={c.frozen} s="Spending temporarily paused" />
@@ -52,14 +52,14 @@ export default function Cards() {
       <div className="two wide">
         <div className="panel">
           <div className="ph"><h2>Production cards</h2><span className="lbl">DESERT BLOOM · USD</span></div>
-          <p style={{ fontSize: 12, color: 'var(--muted)', margin: '-4px 0 16px' }}>Cards spend from their linked bucket. Card limits do not add to your production budget.</p>
+          <p style={{ fontSize: 12, color: 'var(--muted)', margin: '-4px 0 16px' }}>Cards spend from their department’s budget. Card limits don’t add money to the production.</p>
           <div className="scroll"><table className="stack"><thead><tr><th>CARDHOLDER / CARD</th><th><Term k="bucket">BUCKET</Term></th><th>TOTAL CARD LIMIT</th><th>STATUS</th></tr></thead><tbody>
             {S.issued.map((ic, i) => (
               <tr key={'i' + i} className={sel && i === 0 ? 'sel' : undefined}>
                 <td>{ic.name}<small>Virtual · {ic.nick} · {ic.acct}</small></td>
                 <td style={{ color: 'var(--muted)' }}>{findBucket(S, ic.bucket).name}</td>
                 <td>{usd(ic.limit)}</td>
-                <td><span className="chip warn">Pending activation</span></td>
+                <td><span className="chip warn">Not active yet</span></td>
               </tr>
             ))}
             {BASE.map(r => {
@@ -78,7 +78,7 @@ export default function Cards() {
         </div>
         <div>{side}</div>
       </div>
-      <div className="note" style={{ marginTop: 24 }}><b>One card. A clear compliance trail.</b><p style={{ margin: 0 }}>Production, department, and budget-line tags stay connected to every purchase. Nevada compliance checks apply automatically.</p></div>
+      <div className="note" style={{ marginTop: 24 }}><b>One card. A clear paper trail.</b><p style={{ margin: 0 }}>Every purchase keeps its production, department and budget code. Nevada’s rules check it automatically.</p></div>
       <Foot l="ILLUSTRATIVE WORKSPACE · SAMPLE CARDS · NOT LIVE ISSUANCE" />
     </>
   );

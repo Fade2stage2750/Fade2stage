@@ -54,7 +54,7 @@ export function check(x: Purchase): Result {
   P('Production match', 'Card is assigned to Desert Bloom.');
   if (!a) W('Budget line missing', 'The card has no account from the Nevada schedule.');
   else {
-    P('Budget line mapped', `${x.dept} → ${a.code} ${a.d} (${tagTxt(a)}).`);
+    P('Budget code matched', `${x.dept} → ${a.code} ${a.d} (${tagTxt(a)}).`);
     if (!a.q) F('Account never qualifies', `${a.code} ${a.d} is marked NO on the schedule, so it is tagged NQ at 0%.`);
     else if (isLabor(a)) W('Labor account', 'This is a labor line (AR/ANR/BR/BNR). Fade2stage covers card purchases only, so labor isn’t checked yet.');
     else {

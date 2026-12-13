@@ -13,7 +13,7 @@ export default function AddFunds() {
     update(s => {
       const old = s.cam.limit;
       s.cam.limit += s.addAmt;
-      s.flash = { view: 'camera-card', title: `Allowance increased by ${usd(s.addAmt)}`, text: `Total card limit ${usd(old)} → ${usd(s.cam.limit)}. Camera bucket allocation is unchanged.` };
+      s.flash = { view: 'camera-card', title: `Allowance increased by ${usd(s.addAmt)}`, text: `Total card limit ${usd(old)} → ${usd(s.cam.limit)}. The Camera budget is unchanged.` };
     });
     router.push('/cards/camera');
   };
@@ -21,7 +21,7 @@ export default function AddFunds() {
     <>
       <Link className="back" href="/cards/camera">← Camera card</Link>
       <h1>Add funds to card</h1>
-      <p className="sub">Increase Alex Morgan’s spending allowance within the Camera bucket.</p>
+      <p className="sub">Let Alex Morgan spend more from the Camera budget.</p>
       <div className="banner vio"><div><b style={{ fontSize: 13 }}>Interactive sample · choose an amount below</b><p style={{ fontSize: 11 }}>This increases the total card limit. It is not a bank transfer, new deposit, or separate card balance.</p></div></div>
       <div className="two">
         <div className="panel">
@@ -39,10 +39,10 @@ export default function AddFunds() {
           <div className="kv"><span>New remaining allowance</span><b>{usd(newRem)}</b></div>
           <div className="box" style={{ marginTop: 12 }}>
             <b style={{ color: 'var(--ink)', fontSize: 13, fontWeight: 600 }}>Budget source · Camera</b>
-            <div className="kv"><span>Available in linked bucket</span><b>{usd(avail)}</b></div>
-            <p style={{ margin: 0, fontSize: 11 }}>The new remaining allowance cannot exceed the bucket’s available budget. Issued allowances are not reserved funds, so purchases still check the live bucket balance.</p>
+            <div className="kv"><span>Left in the budget</span><b>{usd(avail)}</b></div>
+            <p style={{ margin: 0, fontSize: 11 }}>A card can’t be allowed more than is left in its budget. Card allowances don’t set money aside, so every purchase still checks what’s left.</p>
           </div>
-          {over && <p className="f"><span className="err">This would exceed the Camera bucket’s available budget.</span></p>}
+          {over && <p className="f"><span className="err">That’s more than is left in the Camera budget.</span></p>}
           <div className="actions"><Link className="btn" href="/cards/camera">Cancel</Link><button className="btn pri" onClick={confirm} disabled={over}>Confirm addition</button></div>
         </div>
         <div>
@@ -53,7 +53,7 @@ export default function AddFunds() {
             <div className="kv"><span>Department</span><b>Camera</b></div>
             <div className="kv"><span>Production</span><b>Desert Bloom</b></div>
           </div>
-          <div className="note ok"><b style={{ fontSize: 16 }}>Your production budget stays the same.</b><p>Camera bucket allocation remains {usd(b.alloc)} and its available budget stays {usd(avail)} until more spending happens.</p><p style={{ fontSize: 11 }}>This action only changes the selected card’s spending allowance. Other cards are unchanged.</p></div>
+          <div className="note ok"><b style={{ fontSize: 16 }}>Your production budget stays the same.</b><p>The Camera budget stays at {usd(b.alloc)}, with {usd(avail)} left until more is spent.</p><p style={{ fontSize: 11 }}>This action only changes the selected card’s spending allowance. Other cards are unchanged.</p></div>
         </div>
       </div>
       <Foot l="INTERACTIVE SAMPLE · NO REAL FUNDS MOVE" />

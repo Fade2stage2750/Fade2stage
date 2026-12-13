@@ -157,3 +157,4 @@ main{padding:22px 16px}}
 .gb-act{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.gb-x{background:none;border:0;font-size:22px;line-height:1;color:inherit;cursor:pointer;padding:8px;min-width:40px;min-height:40px}
 .gb-space{height:140px}
 @media(max-width:960px){.guidebar{left:12px;right:12px;bottom:12px;padding:12px 14px;gap:10px}.guidebar b{font-size:14px}.gb-space{height:200px}}
+.code{font-weight:400;opacity:.75;font-size:.9em}

@@ -11,19 +11,19 @@ export default function Buckets() {
   return (
     <>
       <div className="head">
-        <div><h1>Department <Term k="bucket">buckets</Term></h1><p className="sub">Allocate your budget. Give every department a clear spending boundary.</p></div>
-        {done || <Link className="btn pri" href="/buckets/new">+ Create bucket</Link>}
+        <div><h1>Department <Term k="bucket">budgets</Term></h1><p className="sub">Split the production’s money between departments. Each one can only spend its share.</p></div>
+        {done || <Link className="btn pri" href="/buckets/new">+ Create budget</Link>}
       </div>
       <FlashBanner view="buckets" />
       <div className="kpis">
         <Kpi l="Production budget" v="$2,400,000" s="Desert Bloom · Nevada" />
-        <Kpi l={<><Term k="allocated">Allocated</Term> to buckets</>} v="$2,400,000" s="100% of production budget" />
-        <Kpi l="Unallocated" v="$0" s="Move funds between buckets" />
+        <Kpi l={<><Term k="allocated">Shared out</Term> to departments</>} v="$2,400,000" s="100% of production budget" />
+        <Kpi l="Not shared out yet" v="$0" s="Move money between departments" />
         {S.issued.length
-          ? <Kpi l="Department card records" v={c.total} s={`${c.active} active · ${c.pending} pending activation`} />
-          : <Kpi l="Active department cards" v={c.active} s={`Across ${n} department buckets`} />}
+          ? <Kpi l="Department card records" v={c.total} s={`${c.active} active · ${c.pending} not active yet`} />
+          : <Kpi l="Active department cards" v={c.active} s={`Across ${n} departments`} />}
       </div>
-      <div className="sect"><h2>Your buckets <span className="cnt">{n}</span></h2><span className="lbl">PRODUCTION TO DATE · USD</span></div>
+      <div className="sect"><h2>Your budgets <span className="cnt">{n}</span></h2><span className="lbl">PRODUCTION TO DATE · USD</span></div>
       <div className="buckets">
         {S.buckets.map(b => {
           const p = pct(b.spent, b.alloc), pc = pendingCards(S, b.id), isNew = b.isNew;
@@ -31,7 +31,7 @@ export default function Buckets() {
             <div key={b.id} className={'panel bk' + (isNew ? ' new' : '')}>
               <div className="t">{b.name}{isNew ? (pc ? <span className="chip vio">Pending card</span> : <span className="chip vio">New</span>) : <span className="chip">Active</span>}</div>
               <div className="big">{usd(b.alloc - b.spent)}</div>
-              <div className="of">available of {usd(b.alloc)} allocated</div>
+              <div className="of">left of a {usd(b.alloc)} budget</div>
               <div className="bar"><i style={{ width: p + '%' }} /></div>
               <div className="row"><span>{usd(b.spent)} spent</span><span className="m">{p}% used</span></div>
               <div className="row" style={{ marginTop: 16 }}>
@@ -46,14 +46,14 @@ export default function Buckets() {
         {n < 6 && (
           <div className="panel bk cta">
             <b>A place for every production cost.</b>
-            <p>Split out a new department or budget line.<br />Reallocate funds without changing your total.</p>
-            <Link className="btn pri" href="/buckets/new" style={{ alignSelf: 'flex-start' }}>+ Create bucket</Link>
+            <p>Add a budget for another department.<br />Move money around without changing your total.</p>
+            <Link className="btn pri" href="/buckets/new" style={{ alignSelf: 'flex-start' }}>+ Create budget</Link>
           </div>
         )}
       </div>
       <div className="note" style={{ display: 'flex', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap' }}>
-        <div><b style={{ fontSize: 13, marginBottom: 4 }}>Your budget stays in control</b><p style={{ margin: 0 }}>Department cards draw from their bucket. Nevada compliance checks still apply to every purchase.</p></div>
-        <span style={{ fontSize: 12, color: 'var(--vio)' }}>Allocated budgets cannot exceed $2,400,000</span>
+        <div><b style={{ fontSize: 13, marginBottom: 4 }}>Your budget stays in control</b><p style={{ margin: 0 }}>Each card spends from its department’s budget. Nevada’s rules still check every purchase.</p></div>
+        <span style={{ fontSize: 12, color: 'var(--vio)' }}>Department budgets can’t add up to more than $2,400,000</span>
       </div>
       <Foot l="ILLUSTRATIVE WORKSPACE · SAMPLE PRODUCTION DATA" r="All amounts in USD · Nevada film tax credit program" />
     </>

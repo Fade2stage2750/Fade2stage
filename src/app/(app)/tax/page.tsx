@@ -33,13 +33,13 @@ export default function Tax() {
   const list = ALL.filter(a => inFilter(a, f) && (!q || `${a.code} ${a.d} ${a.sec} ${a.c}`.toLowerCase().includes(q)));
   return (
     <>
-      <h1>Tax compliance</h1>
+      <h1>Nevada rules</h1>
       <p className="sub">Nevada Transferable Tax Credit for Film · <Term k="schedule">Schedule of Qualified Expenditures</Term> (Rev. 2021). These rules are built into every Desert Bloom card.</p>
       <div className="kpis">
-        <Kpi l={<Term k="eligible">Potentially eligible</Term>} v="$1,168,895" s="91% of spend · subject to review" hl />
+        <Kpi l={<Term k="eligible">May count</Term>} v="$1,168,895" s="91% of spend · subject to review" hl />
         <Kpi l={<Term k="review">Needs review</Term>} v="$77,070" s="12 expenses · 6% of spend" />
-        <Kpi l={<Term k="nq">Not qualified (NQ)</Term>} v="$38,535" s="3% of spend · earns no credit" />
-        <Kpi l="Accounts on file" v={RULES.length} s={`${count('card')} card-eligible · ${count('nq')} never qualify`} />
+        <Kpi l={<Term k="nq">Doesn’t count (NQ)</Term>} v="$38,535" s="3% of spend · earns no credit" />
+        <Kpi l="Accounts on file" v={RULES.length} s={`${count('card')} can count on cards · ${count('nq')} never count`} />
       </div>
       <Tester />
       <div className="two wide" style={{ marginBottom: 24 }}>

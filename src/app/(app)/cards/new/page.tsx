@@ -31,13 +31,13 @@ export default function NewCard() {
     if (!NC.name.trim()) err.name = 'Enter the cardholder’s name.';
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(NC.email.trim())) err.email = 'Enter a valid email address.';
     if (!NC.nick.trim()) err.nick = 'Give the card a nickname.';
-    if (!(lim > 0)) err.limit = 'Enter a limit above $0.'; else if (lim > avail) err.limit = `Above the ${b.name} bucket’s ${usd(avail)} available.`;
+    if (!(lim > 0)) err.limit = 'Enter a limit above $0.'; else if (lim > avail) err.limit = `More than the ${usd(avail)} left in the ${b.name} budget.`;
     if (!(per > 0)) err.per = 'Enter a limit above $0.'; else if (per > lim) err.per = 'Can’t be more than the total card limit.';
     if (Object.keys(err).length) { update(s => { s.err = err; }); return; }
     const name = NC.name.trim();
     update(s => {
       s.issued.unshift({ name, email: NC.email.trim(), nick: NC.nick.trim(), bucket: b.id, acct: NC.acct, limit: lim, per });
-      s.flash = { view: 'cards', title: `${b.name} card created · pending activation`, text: `${name} · ${usd(lim)} total limit · ${usd(per)} per purchase. Spending stays off until activation.`, chip: 'Card created' };
+      s.flash = { view: 'cards', title: `${b.name} card created · not active yet`, text: `${name} · ${usd(lim)} total limit · ${usd(per)} per purchase. Spending stays off until activation.`, chip: 'Card created' };
       s.bucketFlash = { id: b.id, name };
     });
     router.push('/cards');
@@ -48,7 +48,7 @@ export default function NewCard() {
     <>
       <Link className="back" href="/cards">← Department cards</Link>
       <h1>Issue department card</h1>
-      <p className="sub">Connect a cardholder to a bucket, set limits, and review before issuing.</p>
+      <p className="sub">Choose who gets the card, which budget it spends from, and how much they can spend.</p>
       <div className="two">
         <form className="panel" noValidate onSubmit={submit}>
           <div className="ex">PROTOTYPE EXAMPLE · No real card is issued and no invitation is sent.</div>
@@ -58,13 +58,13 @@ export default function NewCard() {
             <div className="f"><label htmlFor="ce">Email address *</label><input id="ce" type="email" value={NC.email} onChange={ev => set('email', ev.target.value)} autoComplete="off" />{e.email && <div className="err">{e.email}</div>}</div>
           </div>
           <div className="f"><label htmlFor="ck">Card nickname *</label><input id="ck" value={NC.nick} onChange={ev => set('nick', ev.target.value)} /><div className={e.nick ? 'err' : 'h'}>{e.nick || 'A recognizable name for this card in your production records.'}</div></div>
-          <h3>02 &nbsp;Link a department bucket</h3>
-          <div className="f"><label htmlFor="cb">Department bucket *</label>
+          <h3>02 &nbsp;Choose a department budget</h3>
+          <div className="f"><label htmlFor="cb">Department budget *</label>
             <select id="cb" value={b.id} onChange={ev => set('bucket', ev.target.value)}>
               {S.buckets.map(x => <option key={x.id} value={x.id}>{x.name} · {usd(x.alloc - x.spent)} available</option>)}
             </select>
           </div>
-          <div className="f"><label htmlFor="ca">Nevada budget line *</label>
+          <div className="f"><label htmlFor="ca">Budget code *</label>
             <select id="ca" value={NC.acct} onChange={ev => set('acct', ev.target.value)}>
               {linesFor(b).map(a => <option key={a.code} value={a.code}>{a.code} {a.d}{a.q ? '' : ' · never qualifies'}</option>)}
             </select>
@@ -76,7 +76,7 @@ export default function NewCard() {
             <div className="f"><label htmlFor="cl">Total card limit *</label><div className="money"><input id="cl" inputMode="decimal" value={NC.limit} onChange={ev => set('limit', ev.target.value)} /></div><div className={e.limit ? 'err' : 'h'}>{e.limit || 'Lifetime limit · no automatic reset'}</div></div>
             <div className="f"><label htmlFor="cp">Per-purchase limit *</label><div className="money"><input id="cp" inputMode="decimal" value={NC.per} onChange={ev => set('per', ev.target.value)} /></div><div className={e.per ? 'err' : 'h'}>{e.per || 'Each purchase must stay within this limit.'}</div></div>
           </div>
-          <div className="box"><ul className="check" style={{ margin: 0 }}><li style={{ fontSize: 11 }}>Purchases stop at the card limit or the bucket’s available balance.</li><li style={{ fontSize: 11 }}>Nevada compliance checks apply to every purchase.</li></ul></div>
+          <div className="box"><ul className="check" style={{ margin: 0 }}><li style={{ fontSize: 11 }}>Purchases stop at the card limit or when the budget runs out.</li><li style={{ fontSize: 11 }}>Nevada’s rules check every purchase.</li></ul></div>
           <div className="actions"><Link className="btn" href="/cards">Cancel</Link><button className="btn pri" type="submit">Issue virtual card</button></div>
         </form>
         <div>
@@ -84,15 +84,15 @@ export default function NewCard() {
           <div className="panel">
             <h2 style={{ marginBottom: 12 }}>Review card setup</h2>
             <div className="kv"><span>Production</span><b>Desert Bloom</b></div>
-            <div className="kv"><span>Department bucket</span><b>{b.name}</b></div>
-            <div className="kv"><span>Nevada budget line</span><b>{acc ? `${NC.acct} ${acc.d}` : '—'}</b></div>
-            <div className="kv"><span>Nevada tag</span><b>{acc ? tagTxt(acc) : '—'}</b></div>
+            <div className="kv"><span>Department budget</span><b>{b.name}</b></div>
+            <div className="kv"><span>Budget code</span><b>{acc ? `${NC.acct} ${acc.d}` : '—'}</b></div>
+            <div className="kv"><span>Counts for Nevada?</span><b>{acc ? tagTxt(acc) : '—'}</b></div>
             <div className="kv"><span>Total card limit</span><b>{usd(+NC.limit || 0)}</b></div>
             <div className="kv"><span>Per purchase</span><b>{usd(+NC.per || 0)}</b></div>
-            <div className="kv"><span>Initial status</span><b>Pending activation</b></div>
+            <div className="kv"><span>Initial status</span><b>Not active yet</b></div>
             <div className="note ok" style={{ marginTop: 12, padding: 14 }}><b style={{ fontSize: 13 }}>Bucket balance stays at {usd(avail)}</b><p style={{ fontSize: 11, margin: 0 }}>Issuing a card does not move or reserve funds. Only completed spending reduces the available balance.</p></div>
           </div>
-          <div className="note"><b>Activation comes before spending.</b><p>The card starts as pending activation. The cardholder must complete activation before purchases are enabled.</p></div>
+          <div className="note"><b>Activation comes before spending.</b><p>The card isn’t active at first. The cardholder has to activate it before they can buy anything.</p></div>
         </div>
       </div>
       <Foot l="ILLUSTRATIVE WORKSPACE · PREFILLED CARD-ISSUING EXAMPLE" />

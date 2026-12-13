@@ -19,8 +19,8 @@ export const ICONS: Record<string, ReactNode> = {
 };
 
 export const NAV: [href: string, label: string, icon: string, section: string][] = [
-  ['/start', 'Start here', 'flag', 'start'], ['/', 'Overview', 'grid', 'overview'], ['/buckets', 'Department buckets', 'wallet', 'buckets'], ['/transactions', 'Transactions', 'swap', 'transactions'],
-  ['/cards', 'Department cards', 'card', 'cards'], ['/vendors', 'Vendors', 'people', 'vendors'], ['/tax', 'Tax compliance', 'shield', 'tax'], ['/reports', 'Reports & exports', 'doc', 'reports'],
+  ['/start', 'Start here', 'flag', 'start'], ['/', 'Overview', 'grid', 'overview'], ['/buckets', 'Department budgets', 'wallet', 'buckets'], ['/transactions', 'Purchases', 'swap', 'transactions'],
+  ['/cards', 'Department cards', 'card', 'cards'], ['/vendors', 'Vendors', 'people', 'vendors'], ['/tax', 'Nevada rules', 'shield', 'tax'], ['/reports', 'Reports', 'doc', 'reports'],
 ];
 
 /** The screen a path shows, used for flash banners and nav highlighting. */
@@ -79,8 +79,12 @@ export const VCard = ({ kind, name, num, right }: { kind: string; name: string; 
   </div>
 );
 
+/** Everyday words for each answer, with the official code (QE or NQ) for people who use it. */
+export const TAG_WORDS = { QE: ['Counts · 15%', 'QE'], NQ: ['Doesn’t count', 'NQ'], REVIEW: ['Needs review', ''] } as const;
+export const TagText = ({ tag }: { tag: Result['tag'] }) => <>{TAG_WORDS[tag][0]}{TAG_WORDS[tag][1] && <span className="code"> {TAG_WORDS[tag][1]}</span>}</>;
+
 export const TagChip = ({ r }: { r: Result }) =>
-  r.tag === 'QE' ? <span className="chip" title="Qualified: counts toward the Nevada credit">QE · 15%</span> : r.tag === 'NQ' ? <span className="chip grey" title="Not qualified: earns no Nevada credit">NQ · 0%</span> : <span className="chip warn" title="The app couldn’t decide; a person checks it">Needs review</span>;
+  <span className={'chip' + (r.tag === 'NQ' ? ' grey' : r.tag === 'REVIEW' ? ' warn' : '')}><TagText tag={r.tag} /></span>;
 
 export const RuleCards = ({ r }: { r: Result }) => (
   <>{r.ch.map((c, i) => (
@@ -95,7 +99,7 @@ export const RulesPanel = ({ r }: { r: Result }) => (
     <h2>Nevada rules applied</h2>
     <p className="lbl" style={{ margin: '4px 0 14px' }}>SCHEDULE OF QUALIFIED EXPENDITURES · REV. 2021</p>
     <RuleCards r={r} />
-    <p style={{ fontSize: 11, color: 'var(--muted)', margin: 0 }}>Checks follow the schedule you supplied. They are not legal or tax advice; final eligibility is decided at review.</p>
+    <p style={{ fontSize: 11, color: 'var(--muted)', margin: 0 }}>Checks follow the schedule you supplied. They are not legal or tax advice; Nevada decides in the end what counts.</p>
   </div>
 );
 
@@ -104,6 +108,6 @@ export const KV = ({ rows }: { rows: [string, ReactNode][] }) => (
 );
 
 export const detailRows = (x: Tx, r: Result, extra: [string, string][] = []): [string, string][] => [
-  ['Merchant', x.m], ['Amount', usd(x.amt, 2)], ['Merchant location', x.v.place || '—'], ['Cardholder', `${x.who} · •• ${x.last}`],
-  ['Department · card setup', x.dept], ['Budget line · card setup', `${r.a!.code} ${r.a!.d}`], ['Schedule tag', tagTxt(r.a!)], ...extra,
+  ['Seller', x.m], ['Amount', usd(x.amt, 2)], ['Seller location', x.v.place || '—'], ['Cardholder', `${x.who} · •• ${x.last}`],
+  ['Department · card setup', x.dept], ['Budget code · card setup', `${r.a!.code} ${r.a!.d}`], ['Nevada rule for this code', tagTxt(r.a!)], ...extra,
 ];
