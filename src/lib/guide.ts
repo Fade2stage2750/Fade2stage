@@ -7,7 +7,7 @@ export type GuideStep = { look?: boolean; href: string; views: string[]; title: 
 export const GUIDE: GuideStep[] = [
   {
     look: true, href: '/', views: ['overview'], title: 'See the big picture',
-    why: 'This is the production’s home screen: the budget, what has been spent, and how much money Nevada may give back.',
+    why: 'This is the production’s home screen: the budget, what has been spent, and how much money the state may give back.',
     todo: 'Look at the four boxes at the top, then the tax-credit outlook below them. Tap any dotted word to see what it means.',
     done: s => s.seen.includes('overview') && s.seen.length > 2, // looked at the overview, then moved on
   },
@@ -25,13 +25,13 @@ export const GUIDE: GuideStep[] = [
   },
   {
     href: '/transactions/dlr', views: ['tx-dlr'], title: 'Check a purchase the app wasn’t sure about',
-    why: 'Most purchases are sorted automatically. This one wasn’t, because nobody has confirmed the vendor is a Nevada business.',
+    why: 'Most purchases are sorted automatically. This one wasn’t, because nobody has confirmed the vendor is a local business, which Nevada requires.',
     todo: 'Tick what you know about the vendor, click “Use sample receipt”, then “Send for review”.',
     done: s => s.exc.queued,
   },
   {
     href: '/tax#tester', views: ['tax'], title: 'Try the rules yourself',
-    why: 'Nevada has rules about what counts. Trying a few purchases is the fastest way to learn them.',
+    why: 'Each state has rules about what counts, and this production uses Nevada’s. Trying a few purchases is the fastest way to learn them.',
     todo: 'Under “Test a purchase”, pick a scenario such as “Flight booked direct” and read why it does or doesn’t count.',
     done: s => s.triedTester,
   },

@@ -1,4 +1,5 @@
 'use client';
+import { PRODUCTION } from '@/lib/production';
 import Term from '@/components/Term';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -18,7 +19,7 @@ export default function Overview() {
       <div className="head">
         <div>
           <h1>Production overview</h1>
-          <p className="sub"><b style={{ color: 'var(--ink)', fontWeight: 500 }}>Desert Bloom</b> &nbsp;· Las Vegas, NV · Shoot day 18 of 30 &nbsp;<span className="chip">In production</span></p>
+          <p className="sub"><b style={{ color: 'var(--ink)', fontWeight: 500 }}>Desert Bloom</b> &nbsp;· {PRODUCTION.city}, {PRODUCTION.code} · Shoot day 18 of 30 &nbsp;<span className="chip">In production</span></p>
         </div>
         <div style={{ display: 'flex', gap: 10 }}>
           <button className="btn" onClick={() => toast('Exports aren’t connected in this prototype')}>⤓ Export report</button>
@@ -34,7 +35,7 @@ export default function Overview() {
       <div className="panel" style={{ marginBottom: 24 }}>
         <div className="ph">
           <div><h2>Your <Term k="credit">tax-credit</Term> outlook</h2><p style={{ fontSize: 13 }}>Approved amount and estimated credit based on spending to date.</p></div>
-          <Link className="chip vio" href="/tax">NV SCHEDULE · REV. 2021</Link>
+          <Link className="chip vio" href="/tax">{PRODUCTION.code} RULES · REV. 2021</Link>
         </div>
         <div className="tax">
           <div><small><Term k="cap">Approved tax-credit amount</Term></small><b>$360,000</b><span>Sample approved cap—not a payment.</span></div>
@@ -44,7 +45,7 @@ export default function Overview() {
         <div className="row"><span style={{ color: 'var(--vio)' }}>48.7% of the sample approval cap</span><span className="m">Estimate is capped at $360,000</span></div>
         <div className="bar dk" style={{ margin: '8px 0 18px', height: 6 }}><i style={{ width: '48.7%', background: '#8b78d8' }} /></div>
         <div className="box">
-          Calculation: $1,168,895 of spending that may count × 15% Nevada rate for purchases that count (QE) = $175,334.25 estimated credit.<br />
+          Calculation: $1,168,895 of spending that may count × {PRODUCTION.rate}% {PRODUCTION.state} rate for purchases that count (QE) = $175,334.25 estimated credit.<br />
           <span style={{ fontSize: 11 }}>Rate from the Nevada Schedule of Qualified Expenditures (Rev. 2021). Card purchases only: labor rules aren’t covered yet. The +5% rural county bonus isn’t met so far. The $360,000 approval is sample data. Flagged and NQ spend are excluded; final credit is subject to review. <Link href="/tax">See the rules →</Link></span>
         </div>
       </div>
@@ -67,7 +68,7 @@ export default function Overview() {
           <div className="box" style={{ display: 'flex', justifyContent: 'space-between', marginTop: 12 }}><span>{c.total} cards across {S.buckets.length} departments</span><Link href="/cards">View department cards →</Link></div>
         </div>
         <div className="panel">
-          <div className="ph"><div><h2>Nevada rules</h2><p style={{ marginTop: 8 }}>Checked when each purchase happens</p></div><span className="chip vio">NEVADA</span></div>
+          <div className="ph"><div><h2>Tax credit rules</h2><p style={{ marginTop: 8 }}>Checked when each purchase happens</p></div><span className="chip vio">{PRODUCTION.state.toUpperCase()}</span></div>
           <div style={{ display: 'flex', gap: 14, alignItems: 'center' }}><b style={{ fontSize: 38, fontWeight: 600 }}>91%</b><span style={{ color: 'var(--ok)', fontSize: 13 }}>May count<small style={{ display: 'block', color: 'var(--muted)', fontSize: 11 }}>of total production spend</small></span></div>
           <div className="stackbar"><i style={{ flex: 91, background: '#3f9a68' }} /><i style={{ flex: 6, background: '#e2b04a' }} /><i style={{ flex: 3, background: '#d9625f' }} /></div>
           {[['Counts', '', '$1,168,895', '91%'], ['Needs review', 'warn', '$77,070', '6%'], ['Doesn’t count', 'bad', '$38,535', '3%']].map(r => (
@@ -99,7 +100,7 @@ export default function Overview() {
         <div className="panel">
           <h2>Your paper trail for a stronger <Term k="claim">claim</Term></h2>
           <p style={{ fontSize: 12, color: 'var(--muted)', margin: '8px 0 16px' }}>Build your evidence as you shoot—not after wrap.</p>
-          <div className="box"><div className="row" style={{ margin: '0 0 8px' }}><b style={{ color: 'var(--ink)', fontWeight: 500 }}>Ready for Nevada’s check</b><span style={{ color: 'var(--vio)' }}>2 of 4 complete</span></div><div className="bar dk"><i style={{ width: '50%', background: '#8b78d8' }} /></div></div>
+          <div className="box"><div className="row" style={{ margin: '0 0 8px' }}><b style={{ color: 'var(--ink)', fontWeight: 500 }}>Ready for the state’s check</b><span style={{ color: 'var(--vio)' }}>2 of 4 complete</span></div><div className="bar dk"><i style={{ width: '50%', background: '#8b78d8' }} /></div></div>
           {[['ok', 'Production & department tags', 'Applied to all purchases'], ['ok', 'Vendor records', 'Local vendor details connected'], ['warn', 'Receipt collection', `${5 + missing} receipts still to collect`], ['warn', queued ? 'Unclear purchases · 1 sent for review' : 'Unclear purchases', '12 flagged expenses to resolve']].map(r => (
             <div className="step" style={{ margin: '14px 4px' }} key={r[1]}>
               <span className={'chip ' + r[0]} style={{ borderRadius: '50%', width: 20, height: 20, padding: 0, textAlign: 'center', lineHeight: '20px' }}>{r[0] === 'ok' ? '✓' : '!'}</span>
@@ -107,10 +108,10 @@ export default function Overview() {
             </div>
           ))}
           <button className="btn" style={{ width: '100%', justifyContent: 'center', background: 'var(--vio-bg)', borderColor: 'var(--vio-bg)', color: 'var(--vio)' }} onClick={() => toast('The checklist isn’t part of this prototype')}>View checklist →</button>
-          <p style={{ fontSize: 10, color: 'var(--muted)', margin: '10px 0 0' }}>Nevada makes the final decision on what counts and how much comes back.</p>
+          <p style={{ fontSize: 10, color: 'var(--muted)', margin: '10px 0 0' }}>The state makes the final decision on what counts and how much comes back.</p>
         </div>
       </div>
-      <Foot l="ILLUSTRATIVE WORKSPACE · SAMPLE PRODUCTION DATA" r="All amounts in USD · Nevada film tax credit program" />
+      <Foot l="ILLUSTRATIVE WORKSPACE · SAMPLE PRODUCTION DATA" r={`All amounts in USD · ${PRODUCTION.program}`} />
     </>
   );
 }

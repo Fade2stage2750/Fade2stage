@@ -19,7 +19,7 @@ export default function CameraCard() {
       <p className="sub">Alex Morgan · Virtual debit · Ending 4821 · Desert Bloom</p>
       {hasFlash ? <FlashBanner view="camera-card" /> : fz
         ? <div className="banner" style={{ background: 'var(--bad-bg)', color: 'var(--bad)' }}><div><b>Card frozen · purchases paused</b><p>New purchases are declined until you unfreeze it. Records, limits and the budget stay the same.</p></div></div>
-        : <div className="banner"><div><b>Card active · purchases enabled</b><p>Spending still stops at the card limit or when the budget runs out, and Nevada’s rules still apply.</p></div></div>}
+        : <div className="banner"><div><b>Card active · purchases enabled</b><p>Spending still stops at the card limit or when the budget runs out, and the state’s incentive rules still apply.</p></div></div>}
       <div className="two">
         <div className="panel">
           <h2 style={{ marginBottom: 16 }}>Spending allowance</h2>
@@ -52,7 +52,7 @@ export default function CameraCard() {
           <VCard kind="Camera · virtual debit" name="Alex Morgan" num="4821" right={fz ? 'Frozen' : 'Active'} />
           <div className="panel">
             <h2 style={{ fontSize: 16, marginBottom: 12 }}>Always-on safeguards</h2>
-            <p style={{ fontSize: 12, color: 'var(--muted)', margin: 0 }}>• Purchases cannot exceed remaining card allowance.<br />• The Camera budget must have enough money left.<br />• Nevada purchase checks stay on.<br />• Freezing blocks new purchases only.</p>
+            <p style={{ fontSize: 12, color: 'var(--muted)', margin: 0 }}>• Purchases cannot exceed remaining card allowance.<br />• The Camera budget must have enough money left.<br />• The state’s purchase checks stay on.<br />• Freezing blocks new purchases only.</p>
             <p style={{ fontSize: 11, color: 'var(--muted)', margin: '14px 0 0' }}>This workflow manages the existing Camera card. It does not change other department cards.</p>
           </div>
         </div>

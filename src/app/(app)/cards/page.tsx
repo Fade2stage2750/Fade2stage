@@ -78,7 +78,7 @@ export default function Cards() {
         </div>
         <div>{side}</div>
       </div>
-      <div className="note" style={{ marginTop: 24 }}><b>One card. A clear paper trail.</b><p style={{ margin: 0 }}>Every purchase keeps its production, department and budget code. Nevada’s rules check it automatically.</p></div>
+      <div className="note" style={{ marginTop: 24 }}><b>One card. A clear paper trail.</b><p style={{ margin: 0 }}>Every purchase keeps its production, department and budget code. The state’s incentive rules check it automatically.</p></div>
       <Foot l="ILLUSTRATIVE WORKSPACE · SAMPLE CARDS · NOT LIVE ISSUANCE" />
     </>
   );

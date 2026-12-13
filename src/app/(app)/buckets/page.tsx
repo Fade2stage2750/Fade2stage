@@ -1,4 +1,5 @@
 'use client';
+import { PRODUCTION } from '@/lib/production';
 import Term from '@/components/Term';
 import Link from 'next/link';
 import { useStore, cardCounts, pendingCards, ncDefault } from '@/components/Store';
@@ -16,7 +17,7 @@ export default function Buckets() {
       </div>
       <FlashBanner view="buckets" />
       <div className="kpis">
-        <Kpi l="Production budget" v="$2,400,000" s="Desert Bloom · Nevada" />
+        <Kpi l="Production budget" v="$2,400,000" s={`${PRODUCTION.name} · ${PRODUCTION.state}`} />
         <Kpi l={<><Term k="allocated">Shared out</Term> to departments</>} v="$2,400,000" s="100% of production budget" />
         <Kpi l="Not shared out yet" v="$0" s="Move money between departments" />
         {S.issued.length
@@ -52,10 +53,10 @@ export default function Buckets() {
         )}
       </div>
       <div className="note" style={{ display: 'flex', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap' }}>
-        <div><b style={{ fontSize: 13, marginBottom: 4 }}>Your budget stays in control</b><p style={{ margin: 0 }}>Each card spends from its department’s budget. Nevada’s rules still check every purchase.</p></div>
+        <div><b style={{ fontSize: 13, marginBottom: 4 }}>Your budget stays in control</b><p style={{ margin: 0 }}>Each card spends from its department’s budget. the state’s incentive rules still check every purchase.</p></div>
         <span style={{ fontSize: 12, color: 'var(--vio)' }}>Department budgets can’t add up to more than $2,400,000</span>
       </div>
-      <Foot l="ILLUSTRATIVE WORKSPACE · SAMPLE PRODUCTION DATA" r="All amounts in USD · Nevada film tax credit program" />
+      <Foot l="ILLUSTRATIVE WORKSPACE · SAMPLE PRODUCTION DATA" r={`All amounts in USD · ${PRODUCTION.program}`} />
     </>
   );
 }

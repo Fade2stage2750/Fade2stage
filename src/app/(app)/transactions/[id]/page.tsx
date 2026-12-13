@@ -20,8 +20,8 @@ export default function TransactionPage() {
 function TxDetail({ x }: { x: Tx }) {
   const r = check(x);
   const head = r.tag === 'QE'
-    ? ['', 'Counts for Nevada · 15% back (QE)', `Estimated credit ${usd(r.credit, 2)}. Every rule for ${r.a!.code} ${r.a!.d} passed.`]
-    : r.tag === 'NQ' ? ['bad', 'Doesn’t count for Nevada (NQ)', 'The purchase went through, but it earns no Nevada credit. ' + (r.ch.find(c => c.s === 'fail')?.d || '')]
+    ? ['', 'Counts for the credit · 15% back (QE)', `Estimated credit ${usd(r.credit, 2)}. Every rule for ${r.a!.code} ${r.a!.d} passed.`]
+    : r.tag === 'NQ' ? ['bad', 'Doesn’t count for the credit (NQ)', 'The purchase went through, but it earns no tax credit. ' + (r.ch.find(c => c.s === 'fail')?.d || '')]
       : ['warn', 'Needs review', ''];
   return (
     <>
@@ -31,7 +31,7 @@ function TxDetail({ x }: { x: Tx }) {
       <div className={'banner ' + (head[0] === 'bad' ? '' : head[0])} style={head[0] === 'bad' ? { background: 'var(--bad-bg)', color: 'var(--bad)' } : undefined}><div><b>{head[1]}</b><p>{head[2]}</p></div></div>
       <div className="two">
         <div>
-          <div className="panel"><h2 style={{ marginBottom: 12 }}>Purchase details</h2><KV rows={detailRows(x, r, [['Counts for Nevada?', r.tag === 'QE' ? 'Yes · 15% (QE)' : 'No (NQ)'], ['Estimated credit', r.tag === 'QE' ? usd(r.credit, 2) : '$0.00']])} /></div>
+          <div className="panel"><h2 style={{ marginBottom: 12 }}>Purchase details</h2><KV rows={detailRows(x, r, [['Counts for the credit?', r.tag === 'QE' ? 'Yes · 15% (QE)' : 'No (NQ)'], ['Estimated credit', r.tag === 'QE' ? usd(r.credit, 2) : '$0.00']])} /></div>
           <RcPanel x={x} />
         </div>
         <div><RulesPanel r={r} /></div>
@@ -117,7 +117,7 @@ function ExceptionQueued({ x }: { x: Tx }) {
     ['Seller', x.m], ['Amount', usd(x.amt, 2)], ['Cardholder', `${x.who} · •• ${x.last}`], ['Budget code', 'Grip & lighting / 2800-18 Electric Package'],
     ['Receipt', S.rc[x.id]?.name || '—'], ['Known about the vendor', kn || 'Nothing given · reviewer to assess'],
     ['Pass-through', e.pt === 'yes' ? (e.dealer ? 'Yes · vendor regularly deals in this property' : 'Yes · regular dealing not confirmed') : e.pt === 'no' ? 'No · vendor’s own Nevada stock' : e.pt === 'unsure' ? 'Not sure' : 'Not answered'],
-    ['Notes', e.note || '—'], ['Review status', 'Sent for review'], ['If it counts', '15% = ' + usd(pot, 2)], ['Counts for Nevada?', 'Not decided yet'],
+    ['Notes', e.note || '—'], ['Review status', 'Sent for review'], ['If it counts', '15% = ' + usd(pot, 2)], ['Counts for the credit?', 'Not decided yet'],
   ];
   return (
     <>

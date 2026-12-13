@@ -76,7 +76,7 @@ export default function NewCard() {
             <div className="f"><label htmlFor="cl">Total card limit *</label><div className="money"><input id="cl" inputMode="decimal" value={NC.limit} onChange={ev => set('limit', ev.target.value)} /></div><div className={e.limit ? 'err' : 'h'}>{e.limit || 'Lifetime limit · no automatic reset'}</div></div>
             <div className="f"><label htmlFor="cp">Per-purchase limit *</label><div className="money"><input id="cp" inputMode="decimal" value={NC.per} onChange={ev => set('per', ev.target.value)} /></div><div className={e.per ? 'err' : 'h'}>{e.per || 'Each purchase must stay within this limit.'}</div></div>
           </div>
-          <div className="box"><ul className="check" style={{ margin: 0 }}><li style={{ fontSize: 11 }}>Purchases stop at the card limit or when the budget runs out.</li><li style={{ fontSize: 11 }}>Nevada’s rules check every purchase.</li></ul></div>
+          <div className="box"><ul className="check" style={{ margin: 0 }}><li style={{ fontSize: 11 }}>Purchases stop at the card limit or when the budget runs out.</li><li style={{ fontSize: 11 }}>The state’s incentive rules check every purchase.</li></ul></div>
           <div className="actions"><Link className="btn" href="/cards">Cancel</Link><button className="btn pri" type="submit">Issue virtual card</button></div>
         </form>
         <div>
@@ -86,7 +86,7 @@ export default function NewCard() {
             <div className="kv"><span>Production</span><b>Desert Bloom</b></div>
             <div className="kv"><span>Department budget</span><b>{b.name}</b></div>
             <div className="kv"><span>Budget code</span><b>{acc ? `${NC.acct} ${acc.d}` : '—'}</b></div>
-            <div className="kv"><span>Counts for Nevada?</span><b>{acc ? tagTxt(acc) : '—'}</b></div>
+            <div className="kv"><span>Counts for the credit?</span><b>{acc ? tagTxt(acc) : '—'}</b></div>
             <div className="kv"><span>Total card limit</span><b>{usd(+NC.limit || 0)}</b></div>
             <div className="kv"><span>Per purchase</span><b>{usd(+NC.per || 0)}</b></div>
             <div className="kv"><span>Initial status</span><b>Not active yet</b></div>

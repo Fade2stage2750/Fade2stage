@@ -1,6 +1,6 @@
 # Fade2stage
 
-Fade2stage is a prototype of production spend cards that track the Nevada film tax credit as money is spent. It uses a sample film, *Desert Bloom*, shooting in Las Vegas.
+Fade2stage is a prototype of production spend cards that track state film incentives (Nevada first) as money is spent. It uses a sample film, *Desert Bloom*, shooting in Las Vegas.
 
 The prototype covers card purchases only. Payroll and labor are not included yet.
 

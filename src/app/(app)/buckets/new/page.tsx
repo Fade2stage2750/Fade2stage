@@ -1,4 +1,5 @@
 'use client';
+import { PRODUCTION } from '@/lib/production';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import type { FormEvent } from 'react';
@@ -42,7 +43,7 @@ export default function NewBucket() {
           <div className="ex">PROTOTYPE EXAMPLE · prefilled with Wardrobe / $50,000 / Travel &amp; other · edit anything</div>
           <h3 style={{ marginTop: 0 }}>01 &nbsp;Department details</h3>
           <div className="f"><label htmlFor="bn">Department name *</label><input id="bn" value={NB.name} onChange={ev => set('name', ev.target.value)} autoComplete="off" /><div className={e.name ? 'err' : 'h'}>{e.name || 'Use a department name your production team will recognize.'}</div></div>
-          <div className="f"><label htmlFor="bp">Production</label><input id="bp" value="Desert Bloom · Las Vegas, Nevada" disabled /></div>
+          <div className="f"><label htmlFor="bp">Production</label><input id="bp" value={`${PRODUCTION.name} · ${PRODUCTION.city}, ${PRODUCTION.state}`} disabled /></div>
           <h3>02 &nbsp;Fund this budget</h3>
           <div className="f"><label htmlFor="ba">Budget amount *</label><div className="money"><input id="ba" inputMode="decimal" value={NB.amt} onChange={ev => set('amt', ev.target.value)} /></div><div className={e.amt ? 'err' : 'h'}>{e.amt || 'USD · This is the maximum total spend available to this department.'}</div></div>
           <div className="f"><label htmlFor="bs">Funding source *</label>
@@ -57,7 +58,7 @@ export default function NewBucket() {
             <div className="kv"><span>New {NB.name || 'department'} budget</span><b>{usd(a)}</b></div>
           </div>
           <h3>03 &nbsp;Spending safeguards</h3>
-          <ul className="check"><li>Stop the card when the budget runs out</li><li>Check every purchase against Nevada’s rules</li></ul>
+          <ul className="check"><li>Stop the card when the budget runs out</li><li>Check every purchase against the state’s incentive rules</li></ul>
           <p style={{ fontSize: 11, color: 'var(--muted)', margin: 0 }}>Cards can be assigned after creation. No cards will be issued or moved by this transfer.</p>
           <div className="actions"><Link className="btn" href="/buckets">Cancel</Link><button className="btn pri" type="submit">Create budget</button></div>
         </form>

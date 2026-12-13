@@ -4,7 +4,7 @@ import './globals.css';
 
 export const metadata: Metadata = {
   title: 'Fade2stage',
-  description: 'Production spend cards that track the Nevada film tax credit as money is spent.',
+  description: 'Production spend cards that track state film incentives as money is spent.',
 };
 export const viewport: Viewport = { width: 'device-width', initialScale: 1 };
 

@@ -78,7 +78,7 @@ export default function Tester() {
   return (
     <div className="panel" id="tester" style={{ marginBottom: 24, borderColor: '#d8d1f3' }}>
       <div className="ph">
-        <div><h2>Test a purchase</h2><p>Describe any card purchase and see whether it counts for Nevada, and why. Uses the same checks as real purchases.</p></div>
+        <div><h2>Test a purchase</h2><p>Describe any card purchase and see whether it counts for the credit, and why. Uses the same checks as real purchases.</p></div>
         <button className="btn" onClick={() => update(s => { s.tt = ttFresh(); })}>Clear</button>
       </div>
       <div className="lbl" style={{ marginBottom: 8 }}>TRY A SCENARIO</div>

@@ -1,5 +1,6 @@
 'use client';
 // The frame around every screen: sidebar, top bar, mobile nav and the toast message.
+import { PRODUCTION } from '@/lib/production';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, type ReactNode } from 'react';
@@ -70,7 +71,7 @@ export default function Shell({ user, children }: { user: ShellUser; children: R
       <div className="app">
         <aside>
           <div className="logo">fade2stage</div>
-          <button className="prod" onClick={t('One production in this prototype')}><small>CURRENT PRODUCTION</small><b>Desert Bloom ⌄</b><span>Feature film · Nevada</span></button>
+          <button className="prod" onClick={t('One production in this prototype')}><small>CURRENT PRODUCTION</small><b>{PRODUCTION.name} ⌄</b><span>Feature film · {PRODUCTION.state}</span></button>
           <nav><Nav section={section} /></nav>
           <div className="side-foot">
             <div className="take"><b>Made for your next take.</b>One production.<br />One paper trail.</div>

@@ -1,4 +1,5 @@
 'use client';
+import { PRODUCTION } from '@/lib/production';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useStore } from '@/components/Store';
@@ -45,7 +46,7 @@ export default function Start() {
         </div>
       </div>
       <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 16 }}>Already know your way around? <Link href="/">Go to the overview →</Link></p>
-      <Foot l="ILLUSTRATIVE WORKSPACE · SAMPLE PRODUCTION DATA" r="Not legal or tax advice · Film Nevada decides every claim" />
+      <Foot l="ILLUSTRATIVE WORKSPACE · SAMPLE PRODUCTION DATA" r="Not legal or tax advice · The state film office decides every claim" />
     </>
   );
 }

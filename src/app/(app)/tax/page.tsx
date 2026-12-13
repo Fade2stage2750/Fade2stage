@@ -1,4 +1,5 @@
 'use client';
+import { PRODUCTION } from '@/lib/production';
 import Term from '@/components/Term';
 import { useStore, type State } from '@/components/Store';
 import { Foot, Kpi } from '@/components/ui';
@@ -33,8 +34,8 @@ export default function Tax() {
   const list = ALL.filter(a => inFilter(a, f) && (!q || `${a.code} ${a.d} ${a.sec} ${a.c}`.toLowerCase().includes(q)));
   return (
     <>
-      <h1>Nevada rules</h1>
-      <p className="sub">Nevada Transferable Tax Credit for Film · <Term k="schedule">Schedule of Qualified Expenditures</Term> (Rev. 2021). These rules are built into every Desert Bloom card.</p>
+      <h1>{PRODUCTION.state} tax credit rules</h1>
+      <p className="sub">Nevada Transferable Tax Credit for Film · <Term k="schedule">Schedule of Qualified Expenditures</Term> (Rev. 2021). These are the rules for {PRODUCTION.name}, because it films in {PRODUCTION.state}. Each state has its own.</p>
       <div className="kpis">
         <Kpi l={<Term k="eligible">May count</Term>} v="$1,168,895" s="91% of spend · subject to review" hl />
         <Kpi l={<Term k="review">Needs review</Term>} v="$77,070" s="12 expenses · 6% of spend" />
@@ -90,7 +91,7 @@ export default function Tax() {
         </tbody></table></div>
         <p style={{ fontSize: 11, color: 'var(--muted)', margin: '12px 0 0' }}>Showing {list.length} of {RULES.length}. Transcribed from the schedule you supplied; not legal or tax advice.</p>
       </div>
-      <Foot l="RULES FROM NEVADA SCHEDULE OF QUALIFIED EXPENDITURES · REV. 2021" r="All amounts in USD · Nevada film tax credit program" />
+      <Foot l="RULES FROM NEVADA SCHEDULE OF QUALIFIED EXPENDITURES · REV. 2021" r={`All amounts in USD · ${PRODUCTION.program}`} />
     </>
   );
 }

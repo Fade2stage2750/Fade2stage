@@ -1,5 +1,6 @@
 'use client';
 // Small building blocks shared by the screens.
+import { PRODUCTION } from '@/lib/production';
 import type { ReactNode } from 'react';
 import { useRouter } from 'next/navigation';
 import { useStore } from './Store';
@@ -20,7 +21,7 @@ export const ICONS: Record<string, ReactNode> = {
 
 export const NAV: [href: string, label: string, icon: string, section: string][] = [
   ['/start', 'Start here', 'flag', 'start'], ['/', 'Overview', 'grid', 'overview'], ['/buckets', 'Department budgets', 'wallet', 'buckets'], ['/transactions', 'Purchases', 'swap', 'transactions'],
-  ['/cards', 'Department cards', 'card', 'cards'], ['/vendors', 'Vendors', 'people', 'vendors'], ['/tax', 'Nevada rules', 'shield', 'tax'], ['/reports', 'Reports', 'doc', 'reports'],
+  ['/cards', 'Department cards', 'card', 'cards'], ['/vendors', 'Vendors', 'people', 'vendors'], ['/tax', 'Tax credit rules', 'shield', 'tax'], ['/reports', 'Reports', 'doc', 'reports'],
 ];
 
 /** The screen a path shows, used for flash banners and nav highlighting. */
@@ -96,10 +97,10 @@ export const RuleCards = ({ r }: { r: Result }) => (
 
 export const RulesPanel = ({ r }: { r: Result }) => (
   <div className="panel">
-    <h2>Nevada rules applied</h2>
+    <h2>{PRODUCTION.state} rules applied</h2>
     <p className="lbl" style={{ margin: '4px 0 14px' }}>SCHEDULE OF QUALIFIED EXPENDITURES · REV. 2021</p>
     <RuleCards r={r} />
-    <p style={{ fontSize: 11, color: 'var(--muted)', margin: 0 }}>Checks follow the schedule you supplied. They are not legal or tax advice; Nevada decides in the end what counts.</p>
+    <p style={{ fontSize: 11, color: 'var(--muted)', margin: 0 }}>Checks follow the schedule you supplied. They are not legal or tax advice; the state decides in the end what counts.</p>
   </div>
 );
 
@@ -109,5 +110,5 @@ export const KV = ({ rows }: { rows: [string, ReactNode][] }) => (
 
 export const detailRows = (x: Tx, r: Result, extra: [string, string][] = []): [string, string][] => [
   ['Seller', x.m], ['Amount', usd(x.amt, 2)], ['Seller location', x.v.place || '—'], ['Cardholder', `${x.who} · •• ${x.last}`],
-  ['Department · card setup', x.dept], ['Budget code · card setup', `${r.a!.code} ${r.a!.d}`], ['Nevada rule for this code', tagTxt(r.a!)], ...extra,
+  ['Department · card setup', x.dept], ['Budget code · card setup', `${r.a!.code} ${r.a!.d}`], ['State rule for this code', tagTxt(r.a!)], ...extra,
 ];
