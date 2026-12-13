@@ -26,7 +26,7 @@ Other commands:
 ## What it does
 
 - **Accounts:** sign up, log in, log out and reset a forgotten password. Every page needs a login or the demo.
-- **Start here:** a plain-language introduction and a five-step guide through the main job, for people new to production. Words with a dotted underline explain themselves when tapped (`src/lib/glossary.ts`). The demo and new accounts open here.
+- **Start here:** a five-step guide through the main job, for people new to production. Words with a dotted underline explain themselves when tapped (`src/lib/glossary.ts`). The demo and new accounts open here.
 - **Demo:** "View the demo" on the log in page opens the sample production without an account or a database.
 - **Overview:** shows the budget, spend so far and the estimated Nevada tax credit.
 - **Department buckets and cards:** create budget buckets, issue cards with limits, freeze cards and add funds.

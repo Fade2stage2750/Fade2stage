@@ -15,12 +15,7 @@ export default function Start() {
   return (
     <>
       <h1>Start here</h1>
-      <p className="sub">Fade2stage in one minute, then a short walk through the main job. No experience needed.</p>
-      <div className="three intro">
-        <div className="panel"><span className="lbl">THE PROBLEM</span><p>When a film shoots in Nevada, the state gives back part of what it spends there, but only for some purchases. Sorting out which ones usually happens months later, from piles of receipts.</p></div>
-        <div className="panel"><span className="lbl">WHAT FADE2STAGE DOES</span><p>Each department gets a budget and company cards. Every card purchase is checked against Nevada’s rules the moment it happens, so you always know what counts.</p></div>
-        <div className="panel"><span className="lbl">WHO IT’S FOR</span><p>Line producers and unit managers who run the money, and anyone new to production who is learning how it works.</p></div>
-      </div>
+      <p className="sub">A short walk through the main job. No experience needed.</p>
       <div className="two wide">
         <div className="panel">
           <div className="ph">
