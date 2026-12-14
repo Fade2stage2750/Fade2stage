@@ -8,7 +8,7 @@ export const GUIDE: GuideStep[] = [
   {
     look: true, href: '/', views: ['overview'], title: 'See the big picture',
     why: 'This is the production’s home screen: the budget, what has been spent, and how much money the state may give back.',
-    todo: 'Look at the four boxes at the top, then the tax-credit outlook below them. Tap any dotted word to see what it means.',
+    todo: 'Read the sentence at the top, then the three boxes under it. Tap any dotted word to see what it means.',
     done: s => s.seen.includes('overview') && s.seen.length > 2, // looked at the overview, then moved on
   },
   {
