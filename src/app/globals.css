@@ -159,14 +159,21 @@ main{padding:22px 16px}}
 .code{font-weight:400;opacity:.75;font-size:.9em}
 /* Overview: story first */
 .story{font-size:22px;line-height:1.5;margin:0 0 24px;max-width:780px;color:var(--ink)}.story b{font-weight:600}.story .good{color:var(--ok)}
-.big3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:16px}
-.big3 .panel{display:flex;flex-direction:column;text-decoration:none;color:inherit}.big3 small{color:var(--muted);font-size:13px}.big3 b{font-size:30px;font-weight:600;margin:6px 0 4px;letter-spacing:-.4px}.big3 span{font-size:12px;color:var(--muted)}
-.big3 .hl{background:var(--vio-bg);border-color:#d8d1f3}.big3 .hl b,.big3 .hl small,.big3 .hl span{color:var(--vio-ink)}
-.big3 .warn{background:var(--warn-bg);border-color:#efd9a8}.big3 .warn b{color:var(--warn)}.big3 .warn em{font-style:normal;font-size:13px;color:var(--warn);margin-top:10px;font-weight:500}.big3 .warn:hover{border-color:var(--warn)}
 .how{margin:0 0 24px;font-size:13px;color:var(--muted)}.how summary{cursor:pointer;color:var(--vio);font-size:13px}.how p{margin:8px 0 0;max-width:780px}
 .dept{margin:0 0 16px}.dept .row{display:flex;justify-content:space-between;gap:12px;font-size:13px;margin-bottom:6px}.dept .row b{font-weight:500}.dept .row span{color:var(--muted)}
 .buy{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--line);padding:12px 0;text-decoration:none;color:inherit}.buy:hover b{color:var(--vio)}
 .buy b{display:block;font-weight:500;font-size:13px}.buy small{color:var(--muted);font-size:12px}.buy .buy-r{display:flex;flex-direction:column;align-items:flex-end;gap:4px;font-size:13px}
-@media (max-width:760px){.story{font-size:18px}.big3{grid-template-columns:1fr}}
+@media (max-width:760px){.story{font-size:18px}}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}@media (max-width:900px){.pair{grid-template-columns:1fr}}
 @media (max-width:760px){.story{margin-top:16px}}
+/* Overview: numbers beside the live "Needs you" list */
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:16px;margin-bottom:16px;align-items:start}
+.nums{display:grid;gap:16px}.nums .panel{display:flex;flex-direction:column}.nums small{color:var(--muted);font-size:13px}.nums b{font-size:30px;font-weight:600;margin:6px 0 4px;letter-spacing:-.4px}.nums span{font-size:12px;color:var(--muted)}
+.nums .hl{background:var(--vio-bg);border-color:#d8d1f3}.nums .hl b,.nums .hl small,.nums .hl span{color:var(--vio-ink)}.nums .plus{margin-top:8px;font-weight:500}
+.todo .count{display:inline-block;min-width:22px;padding:0 7px;margin-left:6px;border-radius:11px;background:var(--warn-bg);color:var(--warn);font-size:13px;text-align:center;vertical-align:2px}
+.todo-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line);text-decoration:none;color:inherit}
+.todo-row b{display:block;font-weight:500;font-size:14px}.todo-row small{display:block;color:var(--muted);font-size:12px;margin-top:2px}.todo-row span{flex:1;min-width:0}
+.todo-row em{font-style:normal;font-size:13px;color:var(--vio);white-space:nowrap}.todo-row:hover b{color:var(--vio)}
+.dot{flex:none;width:8px;height:8px;border-radius:50%;background:#c4c7d0}.dot.warn{background:#e2b04a}.dot.vio{background:var(--vio)}
+.todo .older{font-size:12px;color:var(--muted);margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line)}.todo .done-all{color:var(--ok);font-size:14px;margin:4px 0 0}
+@media (max-width:900px){.top{grid-template-columns:1fr}}

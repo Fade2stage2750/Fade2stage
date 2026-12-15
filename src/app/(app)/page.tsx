@@ -7,8 +7,9 @@ import { Foot, TagChip, txHref } from '@/components/ui';
 import { TX } from '@/lib/data';
 import { check } from '@/lib/rules';
 import { pct, usd } from '@/lib/format';
+import { OLDER, todos } from '@/lib/todos';
 
-const BUDGET = 2400000, CREDIT = 175334.25, MAY_COUNT = 1168895, CAP = 360000, TO_CHECK = 12;
+const BUDGET = 2400000, CREDIT = 175334.25, MAY_COUNT = 1168895, CAP = 360000;
 
 /** $1,284,500 → $1.28M, $175,334 → $175K: round numbers for the plain-language sentence. */
 const short = (n: number) => n >= 1e6 ? '$' + (n / 1e6).toFixed(2).replace(/0$/, '') + 'M' : '$' + Math.round(n / 1000) + 'K';
@@ -17,7 +18,7 @@ const short = (n: number) => n >= 1e6 ? '$' + (n / 1e6).toFixed(2).replace(/0$/,
 export default function Overview() {
   const { S, toast } = useStore();
   const t = totals(S), queued = S.exc.queued;
-  const missing = 5 + TX.filter(x => !S.rc[x.id]).length;
+  const list = todos(S), dlr = TX.find(x => x.exc)!;
   const used = pct(t.spent, BUDGET);
   return (
     <>
@@ -37,21 +38,31 @@ export default function Overview() {
         About <b className="good">{short(CREDIT)}</b> of that may come back from {PRODUCTION.state} as a <Term k="credit">tax credit</Term>.
       </p>
 
-      <div className="big3">
-        <div className="panel">
-          <small>Left to spend</small><b>{usd(t.avail)}</b>
-          <div className="bar" style={{ margin: '10px 0 6px' }}><i style={{ width: used + '%' }} /></div>
-          <span>{Math.round(used)}% of the budget is spent</span>
+      <div className="top">
+        <div className="nums">
+          <div className="panel">
+            <small>Left to spend</small><b>{usd(t.avail)}</b>
+            <div className="bar" style={{ margin: '10px 0 6px' }}><i style={{ width: used + '%' }} /></div>
+            <span>{Math.round(used)}% of the budget is spent</span>
+          </div>
+          <div className="panel hl">
+            <small>May come back</small><b>{usd(Math.round(CREDIT))}</b>
+            <span>{PRODUCTION.rate}% of the {usd(MAY_COUNT)} spent on purchases that <Term k="eligible">may count</Term></span>
+            {queued && <span className="plus">+{usd(dlr.amt * PRODUCTION.rate / 100, 2)} more if {dlr.m} counts. It’s with a reviewer.</span>}
+          </div>
         </div>
-        <div className="panel hl">
-          <small>May come back</small><b>{usd(Math.round(CREDIT))}</b>
-          <span>{PRODUCTION.rate}% of the {usd(MAY_COUNT)} spent on purchases that <Term k="eligible">may count</Term></span>
+        <div className="panel todo" id="needs-you">
+          <div className="ph"><div><h2>Needs you <span className="count">{list.length}</span></h2><p>{list.length ? 'Start at the top. Each one takes a minute.' : 'You’re all caught up.'}</p></div></div>
+          {list.map(d => (
+            <Link className="todo-row" href={d.href} key={d.key}>
+              <i className={'dot ' + d.tone} />
+              <span><b>{d.text}</b><small>{d.why}</small></span>
+              <em>{d.btn} →</em>
+            </Link>
+          ))}
+          {!list.length && <p className="done-all">✓ Nothing is waiting on you right now.</p>}
+          <p className="older">Also waiting from earlier: {OLDER.checks} purchases with a reviewer and {OLDER.receipts} receipts. <Link href="/transactions">See all purchases →</Link></p>
         </div>
-        <Link className="panel warn" href="/transactions">
-          <small>Needs you</small><b>{TO_CHECK + missing}</b>
-          <span>{queued ? `${TO_CHECK} purchases to check (1 sent for review)` : `${TO_CHECK} purchases to check`} · {missing} receipts missing</span>
-          <em>Start checking →</em>
-        </Link>
       </div>
 
       <details className="how">
