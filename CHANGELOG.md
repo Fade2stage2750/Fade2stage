@@ -1,0 +1,68 @@
+# Changelog
+
+All notable changes to Fade2stage are listed here, newest first.
+
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html):
+
+- **MAJOR** (1.0.0 → 2.0.0): a change that breaks something people rely on.
+- **MINOR** (0.4.0 → 0.5.0): a new feature that keeps working the old way.
+- **PATCH** (0.5.0 → 0.5.1): a bug fix only.
+
+Fade2stage is a prototype, so it stays below 1.0.0 for now. Under Semantic Versioning, 0.x versions may still change in any way. Version 1.0.0 should mark the first release real productions rely on.
+
+## [Unreleased]
+
+## [0.5.0] - 2026-12-16
+
+### Added
+- Dark fintech design across every screen: Tailwind CSS, Shadcn UI pieces and Lucide icons, with emerald for spending that counts.
+- Overview: a featured virtual card with Freeze and Issue card buttons, and a purchase list with cardholders, department badges and a status for each purchase.
+- Team page listing everyone with a production card.
+- Overview boxes for the production budget, the approved tax credit amount (with how much is on track to come back) and receipts collected.
+- The version number in the sidebar.
+
+### Changed
+- New sidebar with a production switcher and a separate "Tax credit" group.
+- Numbers use fixed-width figures so amounts line up.
+
+### Removed
+- The "May come back" box, which repeated the approved tax credit box.
+
+## [0.4.0] - 2026-12-14
+
+### Added
+- A live "Needs you" list on the overview that updates as purchases are checked, receipts are added and cards are issued.
+
+### Changed
+- The overview leads with one plain sentence and the key numbers; the credit calculation moved into "How is it worked out?".
+
+## [0.3.0] - 2026-12-12
+
+### Added
+- Start here page with a five-step guide, a guide bar and tap-to-explain words.
+
+### Changed
+- Everyday words on every screen (department budgets, purchases, "Counts / Doesn't count"), with expert terms in small text.
+- Wording works for any state with film incentives; Nevada is the first state.
+
+### Removed
+- The intro boxes from Start here.
+
+## [0.2.0] - 2026-12-12
+
+### Added
+- Accounts: sign up, log in, log out and password reset.
+- Hosted Postgres support for Vercel, with Supabase as the planned database.
+- A demo that needs no account.
+
+## [0.1.0] - 2026-12-11
+
+### Added
+- The Fade2stage prototype, converted from one HTML file to Next.js: overview, department budgets, cards, purchases, vendors and the Nevada tax credit rules.
+
+[Unreleased]: https://github.com/Fade2stage2750/Fade2stage/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/Fade2stage2750/Fade2stage/compare/v0.4.0...v0.5.0
+[0.4.0]: https://github.com/Fade2stage2750/Fade2stage/compare/v0.3.0...v0.4.0
+[0.3.0]: https://github.com/Fade2stage2750/Fade2stage/compare/v0.2.0...v0.3.0
+[0.2.0]: https://github.com/Fade2stage2750/Fade2stage/compare/v0.1.0...v0.2.0
+[0.1.0]: https://github.com/Fade2stage2750/Fade2stage/releases/tag/v0.1.0

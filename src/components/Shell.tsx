@@ -89,6 +89,7 @@ export default function Shell({ user, children }: { user: ShellUser; children: R
           <div className="mt-auto border-t border-border pt-3">
             <button className={linkCls(false) + ' w-full cursor-pointer border-0 bg-transparent'} onClick={t('Help isn’t part of this prototype')}><CircleHelp className="size-4" strokeWidth={1.75} aria-hidden />Help and support</button>
             <button className={linkCls(false) + ' w-full cursor-pointer border-0 bg-transparent'} onClick={t('Settings aren’t part of this prototype')}><Settings className="size-4" strokeWidth={1.75} aria-hidden />Settings</button>
+            <a href="https://github.com/Fade2stage2750/Fade2stage/blob/main/CHANGELOG.md" target="_blank" rel="noreferrer" className="mt-2 block px-2.5 text-[11px] text-zinc-600 no-underline hover:text-zinc-400 hover:no-underline" title="What changed in each version">Version {process.env.NEXT_PUBLIC_APP_VERSION}</a>
           </div>
         </aside>
         <div>

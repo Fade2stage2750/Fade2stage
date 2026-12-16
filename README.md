@@ -57,6 +57,31 @@ Accounts are saved. The production data (budgets, cards, purchases) is still the
 
 **Before real users:** connect an email service, and add email confirmation and teams with roles.
 
+## Versions and releases
+
+Fade2stage uses [Semantic Versioning](https://semver.org): versions look like **MAJOR.MINOR.PATCH**, for example 0.5.0. The current version is in `package.json` and shows at the bottom of the sidebar. [CHANGELOG.md](CHANGELOG.md) lists what changed in each version.
+
+| Change | Bump | Example |
+|---|---|---|
+| A bug fix only | PATCH | 0.5.0 → 0.5.1 |
+| A new feature, nothing breaks | MINOR | 0.5.0 → 0.6.0 |
+| Something people rely on breaks | MAJOR | 0.5.0 → 1.0.0 |
+
+While the app is a prototype it stays below 1.0.0, and a version 0.x may change in any way. Make 1.0.0 the first release real productions rely on.
+
+To release a version:
+
+1. Under **Unreleased** in `CHANGELOG.md`, list what changed, then rename that heading to the new version and date and add a new empty **Unreleased** above it. Update the links at the bottom.
+2. Commit the changelog.
+3. Bump the version. This updates `package.json`, makes a commit and tags it, for example `v0.6.0`:
+   ```bash
+   npm version minor   # or: npm version patch, npm version major
+   ```
+4. Push the commit and its tag. Vercel deploys it as usual.
+   ```bash
+   git push --follow-tags
+   ```
+
 ## Put it online with Vercel
 
 1. In Vercel, choose **New Project**, pick this repository and click **Deploy**. Vercel recognizes Next.js by itself.
