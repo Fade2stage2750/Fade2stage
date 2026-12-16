@@ -191,7 +191,9 @@ function Departments() {
 
 export default function Overview() {
   const { S, toast } = useStore();
-  const t = totals(S), c = cardCounts(S), queued = S.exc.queued, dlr = TX.find(x => x.exc)!;
+  const t = totals(S), c = cardCounts(S);
+  // Receipts: this week's purchases plus the older sample ones still missing.
+  const allRc = TX.length + OLDER.receipts, got = TX.filter(x => S.rc[x.id]).length;
   const used = pct(t.spent, BUDGET);
   return (
     <div className="space-y-5">
@@ -219,8 +221,10 @@ export default function Overview() {
           note={<>The most {PRODUCTION.state} will give back. You’re on track for <b className="font-medium text-zinc-300">{usd(Math.round(CREDIT))}</b> so far; spending that counts could earn up to <b className="font-medium text-zinc-300">{usd(Math.round(CAP - CREDIT))}</b> more.</>}>
           <Progress className="mt-3" value={CREDIT / CAP * 100} label="Share of the approved tax credit earned so far" barClassName="bg-emerald-400" />
         </Kpi>
-        <Kpi label="May come back" value={usd(Math.round(CREDIT))}
-          note={queued ? <span className="text-sky-300">+{usd(dlr.amt * PRODUCTION.rate / 100, 2)} more if {dlr.m} counts</span> : `${PRODUCTION.rate}% of spending that counts · estimate`} />
+        <Kpi label={<Term k="receipt">Receipts collected</Term>} value={`${got} of ${allRc}`}
+          note={got === allRc ? 'Every purchase has its receipt.' : <>{allRc - got} still missing. The state checks receipts before paying the credit. <Link href="/transactions" className="text-zinc-300">Add them →</Link></>}>
+          <Progress className="mt-3" value={got / allRc * 100} label="Receipts collected" barClassName={got === allRc ? 'bg-emerald-400' : 'bg-amber-400'} />
+        </Kpi>
         <Kpi label="Active cards" value={String(c.active)} note={`${c.total} cards in all${c.pending ? ` · ${c.pending} not active yet` : ''}${c.frozen ? ' · 1 frozen' : ''}`} />
       </div>
 
