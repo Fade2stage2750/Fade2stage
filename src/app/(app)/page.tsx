@@ -21,7 +21,7 @@ import { OLDER, todos } from '@/lib/todos';
 import { cn } from '@/lib/utils';
 import type { State } from '@/components/Store';
 
-const BUDGET = 2400000, CREDIT = 175334.25, MAY_COUNT = 1168895, CAP = 360000, SPEND_TOTAL = 1284500;
+const BUDGET = 2400000, CREDIT = 175334.25, MAY_COUNT = 1168895, CAP = 360000;
 
 /** $1,284,500 → $1.28M, $175,334 → $175K: round numbers for the plain-language sentence. */
 const short = (n: number) => n >= 1e6 ? '$' + (n / 1e6).toFixed(2).replace(/0$/, '') + 'M' : '$' + Math.round(n / 1000) + 'K';
@@ -212,10 +212,13 @@ export default function Overview() {
       </p>
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        <Kpi label="Left to spend" value={usd(t.avail)} note={`${Math.round(used)}% of the ${usd(BUDGET)} budget is spent`}>
+        <Kpi label="Production budget" value={usd(BUDGET)} note={`${usd(t.avail)} left to spend · ${Math.round(used)}% spent`}>
           <Progress className="mt-3" value={used} label="Production budget spent" />
         </Kpi>
-        <Kpi label={<Term k="eligible">Spending that may count</Term>} value={usd(MAY_COUNT)} tone="good" note={`${Math.round(MAY_COUNT / SPEND_TOTAL * 100)}% of all spending · ${PRODUCTION.state}`} />
+        <Kpi label={<Term k="cap">Approved tax credit amount</Term>} value={usd(CAP)} tone="good"
+          note={<>The most {PRODUCTION.state} will give back. You’re on track for <b className="font-medium text-zinc-300">{usd(Math.round(CREDIT))}</b> so far; spending that counts could earn up to <b className="font-medium text-zinc-300">{usd(Math.round(CAP - CREDIT))}</b> more.</>}>
+          <Progress className="mt-3" value={CREDIT / CAP * 100} label="Share of the approved tax credit earned so far" barClassName="bg-emerald-400" />
+        </Kpi>
         <Kpi label="May come back" value={usd(Math.round(CREDIT))}
           note={queued ? <span className="text-sky-300">+{usd(dlr.amt * PRODUCTION.rate / 100, 2)} more if {dlr.m} counts</span> : `${PRODUCTION.rate}% of spending that counts · estimate`} />
         <Kpi label="Active cards" value={String(c.active)} note={`${c.total} cards in all${c.pending ? ` · ${c.pending} not active yet` : ''}${c.frozen ? ' · 1 frozen' : ''}`} />
