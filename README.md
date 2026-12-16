@@ -4,7 +4,7 @@ Fade2stage is a prototype of production spend cards that track state film incent
 
 The prototype covers card purchases only. Payroll and labor are not included yet.
 
-It is built with **Next.js** (React and TypeScript). The original one-file version is kept in `prototype/index.html`.
+It is built with **Next.js** (React and TypeScript), styled with **Tailwind CSS**, **Shadcn UI** pieces (`src/components/shadcn/`) and **Lucide** icons, in a dark theme. Older screens still use the app's own styles in `src/app/globals.css` (the `legacy` layer), recolored to match. The original one-file version is kept in `prototype/index.html`.
 
 ## Run it
 
@@ -28,7 +28,8 @@ Other commands:
 - **Accounts:** sign up, log in, log out and reset a forgotten password. Every page needs a login or the demo.
 - **Start here:** a five-step guide through the main job, for people new to production. Words with a dotted underline explain themselves when tapped (`src/lib/glossary.ts`). The demo and new accounts open here.
 - **Demo:** "View the demo" on the log in page opens the sample production without an account or a database.
-- **Overview:** shows the budget, spend so far and the estimated Nevada tax credit.
+- **Overview:** a one-line summary, four key numbers, the featured card (freeze or issue a card), a live **Needs you** list and the purchase list with a status for each.
+- **Team:** everyone with a production card, their department, card and spending.
 - **Department buckets and cards:** create budget buckets, issue cards with limits, freeze cards and add funds.
 - **Transactions:** every card purchase is tagged as one of three results:
   - **QE 15%:** a Nevada qualified expense.
