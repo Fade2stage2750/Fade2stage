@@ -2,26 +2,19 @@
 // Small building blocks shared by the screens.
 import { PRODUCTION } from '@/lib/production';
 import type { ReactNode } from 'react';
+import { ArrowLeftRight, CreditCard, FileText, Flag, LayoutDashboard, ShieldCheck, Store, Users, Wallet, type LucideIcon } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useStore } from './Store';
 import { tagTxt, type Result } from '@/lib/rules';
 import { usd } from '@/lib/format';
 import type { Tx } from '@/lib/data';
 
-export const ICONS: Record<string, ReactNode> = {
-  grid: <><rect x="4" y="4" width="6.5" height="6.5" rx="1" /><rect x="13.5" y="4" width="6.5" height="6.5" rx="1" /><rect x="4" y="13.5" width="6.5" height="6.5" rx="1" /><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1" /></>,
-  wallet: <><rect x="3.5" y="5" width="17" height="14" rx="2" /><path d="M3.5 9.5h17" /></>,
-  swap: <path d="M4 8h15l-3-3M20 16H5l3 3" />,
-  card: <><rect x="3" y="6" width="18" height="12" rx="2" /><path d="M3 10h18M7 15h3" /></>,
-  people: <><circle cx="9" cy="8" r="3" /><path d="M3.5 19a5.5 5.5 0 0 1 11 0M16 5a3 3 0 0 1 0 6M17.5 14a5 5 0 0 1 3 5" /></>,
-  shield: <><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z" /><path d="m9 12 2 2 4-4" /></>,
-  flag: <><path d="M5 21V4" /><path d="M5 4h11l-2 4 2 4H5" /></>,
-  doc: <><path d="M6 3h8l4 4v14H6z" /><path d="M14 3v4h4M9 12h6M9 16h6" /></>,
-};
-
-export const NAV: [href: string, label: string, icon: string, section: string][] = [
-  ['/start', 'Start here', 'flag', 'start'], ['/', 'Overview', 'grid', 'overview'], ['/buckets', 'Department budgets', 'wallet', 'buckets'], ['/transactions', 'Purchases', 'swap', 'transactions'],
-  ['/cards', 'Department cards', 'card', 'cards'], ['/vendors', 'Vendors', 'people', 'vendors'], ['/tax', 'Tax credit rules', 'shield', 'tax'], ['/reports', 'Reports', 'doc', 'reports'],
+/** Sidebar links: [address, label, icon, section, group]. Group "credit" sits under its own heading. */
+export const NAV: [href: string, label: string, icon: LucideIcon, section: string, group: 'main' | 'credit'][] = [
+  ['/start', 'Start here', Flag, 'start', 'main'], ['/', 'Overview', LayoutDashboard, 'overview', 'main'],
+  ['/transactions', 'Purchases', ArrowLeftRight, 'transactions', 'main'], ['/cards', 'Cards', CreditCard, 'cards', 'main'],
+  ['/team', 'Team', Users, 'team', 'main'], ['/buckets', 'Department budgets', Wallet, 'buckets', 'main'], ['/vendors', 'Vendors', Store, 'vendors', 'main'],
+  ['/tax', 'Tax credit rules', ShieldCheck, 'tax', 'credit'], ['/reports', 'Reports', FileText, 'reports', 'credit'],
 ];
 
 /** The screen a path shows, used for flash banners and nav highlighting. */
@@ -29,7 +22,7 @@ export function viewOf(path: string): string {
   const map: Record<string, string> = {
     '/start': 'start', '/': 'overview', '/buckets': 'buckets', '/buckets/new': 'new-bucket', '/cards': 'cards', '/cards/new': 'new-card',
     '/cards/camera': 'camera-card', '/cards/camera/add-funds': 'add-funds', '/transactions': 'transactions',
-    '/vendors': 'vendors', '/tax': 'tax', '/reports': 'reports',
+    '/vendors': 'vendors', '/team': 'team', '/tax': 'tax', '/reports': 'reports',
   };
   if (map[path]) return map[path];
   if (path.startsWith('/transactions/')) return 'tx-' + path.slice('/transactions/'.length);

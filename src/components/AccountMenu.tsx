@@ -1,6 +1,7 @@
 'use client';
 // The account button in the top bar, with Log out.
 import { useEffect, useRef, useState } from 'react';
+import { ChevronDown } from 'lucide-react';
 import { logoutAction } from '@/app/(auth)/actions';
 
 export type ShellUser = { name: string; email: string; demo: boolean };
@@ -24,7 +25,7 @@ export default function AccountMenu({ user }: { user: ShellUser }) {
     <div className="acct" ref={box}>
       <button className="who" ref={btn} aria-expanded={open} onClick={() => setOpen(!open)}>
         <span><span className="nm">{user.name}</span><small>Production workspace</small></span>
-        <svg className="ico" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5" /></svg>
+        <ChevronDown className="size-4 text-zinc-500" aria-hidden />
       </button>
       {open && <div className="acct-menu"><b>{user.name}</b><small>{user.email}</small><LogoutButton className="btn" demo={user.demo} /></div>}
     </div>

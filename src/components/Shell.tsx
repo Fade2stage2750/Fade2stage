@@ -5,16 +5,21 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, type ReactNode } from 'react';
 import { useStore, findBucket } from './Store';
-import { ICONS, NAV, sectionOf, viewOf } from './ui';
+import { NAV, sectionOf, viewOf } from './ui';
+import { Bell, ChevronsUpDown, CircleHelp, Search, Settings } from 'lucide-react';
+import { cn } from '@/lib/utils';
 import { usd } from '@/lib/format';
 import GuideBar from './GuideBar';
 import AccountMenu, { LogoutButton, type ShellUser } from './AccountMenu';
 
-function Nav({ section }: { section: string }) {
+const linkCls = (on: boolean) => cn('flex items-center gap-3 rounded-md px-2.5 py-2 mb-0.5 text-[13px] no-underline hover:no-underline transition-colors',
+  on ? 'bg-zinc-800/80 text-zinc-50 font-medium' : 'text-zinc-400 hover:bg-zinc-900 hover:text-zinc-100');
+
+function Links({ section, group }: { section: string; group?: 'main' | 'credit' }) {
   return (
-    <>{NAV.map(([href, label, icon, sec]) => (
-      <Link key={href} href={href} className={sec === section ? 'on' : ''} aria-current={sec === section ? 'page' : undefined}>
-        <svg viewBox="0 0 24 24">{ICONS[icon]}</svg>{label}
+    <>{NAV.filter(n => !group || n[4] === group).map(([href, label, Icon, sec]) => (
+      <Link key={href} href={href} className={linkCls(sec === section)} aria-current={sec === section ? 'page' : undefined}>
+        <Icon className="size-4 shrink-0" strokeWidth={1.75} aria-hidden />{label}
       </Link>
     ))}</>
   );
@@ -69,23 +74,29 @@ export default function Shell({ user, children }: { user: ShellUser; children: R
   return (
     <>
       <div className="app">
-        <aside>
-          <div className="logo">fade2stage</div>
-          <button className="prod" onClick={t('One production in this prototype')}><small>CURRENT PRODUCTION</small><b>{PRODUCTION.name} ⌄</b><span>Feature film · {PRODUCTION.state}</span></button>
-          <nav><Nav section={section} /></nav>
-          <div className="side-foot">
-            <div className="take"><b>Made for your next take.</b>One production.<br />One paper trail.</div>
-            <button className="side-btn" onClick={t('Help isn’t part of this prototype')}><svg className="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.5M12 16.5v.5" /></svg>Help &amp; support</button>
-            <button className="side-btn" onClick={t('Settings aren’t part of this prototype')}><svg className="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" /></svg>Settings</button>
-            <div className="tiny">FADE2STAGE · PRODUCTION SPEND</div>
+        <aside className="!bg-background !px-3 !pt-5 !pb-4 border-r border-border">
+          <div className="logo !text-[22px] !mb-5 !px-2">fade2stage</div>
+          <button className="mb-5 flex w-full cursor-pointer items-center gap-3 rounded-lg border border-border bg-card p-2.5 text-left hover:bg-zinc-800/60" onClick={t('One production in this prototype')} aria-label="Switch production">
+            <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-emerald-500/15 text-xs font-semibold text-emerald-400">{PRODUCTION.name.split(' ').map(w => w[0]).join('')}</span>
+            <span className="min-w-0 flex-1"><b className="block truncate text-[13px] font-medium text-zinc-50">{PRODUCTION.name}</b><span className="block truncate text-[11px] text-zinc-500">Production · {PRODUCTION.state}</span></span>
+            <ChevronsUpDown className="size-4 text-zinc-500" aria-hidden />
+          </button>
+          <nav aria-label="Main">
+            <Links section={section} group="main" />
+            <div className="mt-5 mb-1.5 px-2.5 text-[11px] font-medium text-zinc-500">Tax credit</div>
+            <Links section={section} group="credit" />
+          </nav>
+          <div className="mt-auto border-t border-border pt-3">
+            <button className={linkCls(false) + ' w-full cursor-pointer border-0 bg-transparent'} onClick={t('Help isn’t part of this prototype')}><CircleHelp className="size-4" strokeWidth={1.75} aria-hidden />Help and support</button>
+            <button className={linkCls(false) + ' w-full cursor-pointer border-0 bg-transparent'} onClick={t('Settings aren’t part of this prototype')}><Settings className="size-4" strokeWidth={1.75} aria-hidden />Settings</button>
           </div>
         </aside>
         <div>
-          <div className="mtop"><div className="mbar"><div className="logo">fade2stage</div><LogoutButton className="mout" demo={user.demo} /></div><nav><Nav section={section} /></nav></div>
-          <header className="top">
+          <div className="mtop"><div className="mbar"><div className="logo">fade2stage</div><LogoutButton className="mout" demo={user.demo} /></div><nav aria-label="Main"><Links section={section} /></nav></div>
+          <header className="top !border-border">
             <div className="crumb">Workspace<i>/</i><b>Desert Bloom</b></div>
-            <button className="search" onClick={t('Search isn’t connected in this prototype')}><svg className="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6" /><path d="m20 20-4.5-4.5" /></svg>Search anything…<kbd>⌘ K</kbd></button>
-            <button className="iconbtn" aria-label="Notifications" onClick={t('No new notifications')}><svg className="ico" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 21h4" /></svg></button>
+            <button className="search !bg-card !border !border-border !text-zinc-500" onClick={t('Search isn’t connected in this prototype')}><Search className="size-4" aria-hidden />Search…<kbd>⌘ K</kbd></button>
+            <button className="iconbtn" aria-label="Notifications" onClick={t('No new notifications')}><Bell className="size-4" aria-hidden /></button>
             <AccountMenu user={user} />
           </header>
           <main><div className="view" key={path}>{children}</div><GuideBar view={view} /></main>

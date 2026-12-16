@@ -60,7 +60,7 @@ export default function Tester() {
   const { S, update } = useStore();
   const t = S.tt, a = ACC[t.acct], r = check(ttX(t)), c = a ? a.c : '';
   const why = r.ch.find(x => x.s === 'fail') || r.ch.find(x => x.s === 'warn');
-  const big = r.tag === 'QE' ? ['Counts · 15%', 'var(--ok)', 'var(--ok-bg)'] : r.tag === 'NQ' ? ['Doesn’t count', 'var(--muted)', '#eef0f3'] : ['Needs review', 'var(--warn)', 'var(--warn-bg)'];
+  const big = r.tag === 'QE' ? ['Counts · 15%', 'var(--ok)', 'var(--ok-bg)'] : r.tag === 'NQ' ? ['Doesn’t count', 'var(--muted)', 'rgba(255,255,255,.06)'] : ['Needs review', 'var(--warn)', 'var(--warn-bg)'];
 
   const set = <K extends keyof TesterForm>(k: K, v: TesterForm[K]) => update(s => {
     const T = s.tt;
@@ -76,7 +76,7 @@ export default function Tester() {
   );
 
   return (
-    <div className="panel" id="tester" style={{ marginBottom: 24, borderColor: '#d8d1f3' }}>
+    <div className="panel" id="tester" style={{ marginBottom: 24, borderColor: 'rgba(129,140,248,.3)' }}>
       <div className="ph">
         <div><h2>Test a purchase</h2><p>Describe any card purchase and see whether it counts for the credit, and why. Uses the same checks as real purchases.</p></div>
         <button className="btn" onClick={() => update(s => { s.tt = ttFresh(); })}>Clear</button>
