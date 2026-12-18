@@ -12,8 +12,10 @@ Fade2stage is a prototype, so it stays below 1.0.0 for now. Under Semantic Versi
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-17
+
 ### Added
-- Import a budget: drop a Movie Magic Budgeting export (.csv, .xlsx or .xml) on Department budgets → Import from Movie Magic and see every line grouped into department buckets with totals. The file is read in the browser and not uploaded.
+- Upload your budget: on Department budgets, upload a production budget, for example a Movie Magic Budgeting export (.csv, .xlsx or .xml), and see every line grouped into department buckets with totals. The file is read in the browser and not uploaded.
 - A sample Movie Magic budget to test with, at /samples/movie-magic-sample-budget.csv.
 
 ### Removed
@@ -67,7 +69,8 @@ Fade2stage is a prototype, so it stays below 1.0.0 for now. Under Semantic Versi
 ### Added
 - The Fade2stage prototype, converted from one HTML file to Next.js: overview, department budgets, cards, purchases, vendors and the Nevada tax credit rules.
 
-[Unreleased]: https://github.com/Fade2stage2750/Fade2stage/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/Fade2stage2750/Fade2stage/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/Fade2stage2750/Fade2stage/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/Fade2stage2750/Fade2stage/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/Fade2stage2750/Fade2stage/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/Fade2stage2750/Fade2stage/compare/v0.2.0...v0.3.0
