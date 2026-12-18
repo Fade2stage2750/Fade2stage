@@ -12,6 +12,8 @@ Fade2stage is a prototype, so it stays below 1.0.0 for now. Under Semantic Versi
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-17
+
 ### Added
 - Crew hiring (preview): send new hires an online start packet instead of paperwork. Fade2stage picks the forms (W-4, I-9 and direct deposit for employees, a W-9 for contractors, residency proof, union details), shows what each person still owes with a Remind button, and counts local crew with proof for the tax credit. Forms with private details are left to a payroll partner, which isn’t connected yet; nothing is emailed.
 
@@ -72,7 +74,8 @@ Fade2stage is a prototype, so it stays below 1.0.0 for now. Under Semantic Versi
 ### Added
 - The Fade2stage prototype, converted from one HTML file to Next.js: overview, department budgets, cards, purchases, vendors and the Nevada tax credit rules.
 
-[Unreleased]: https://github.com/Fade2stage2750/Fade2stage/compare/v0.6.0...HEAD
+[Unreleased]: https://github.com/Fade2stage2750/Fade2stage/compare/v0.7.0...HEAD
+[0.7.0]: https://github.com/Fade2stage2750/Fade2stage/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/Fade2stage2750/Fade2stage/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/Fade2stage2750/Fade2stage/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/Fade2stage2750/Fade2stage/compare/v0.3.0...v0.4.0
