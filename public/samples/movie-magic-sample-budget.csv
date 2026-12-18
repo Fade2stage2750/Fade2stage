@@ -1,0 +1,44 @@
+Category_Code,Category_Name,Account_Code,Account_Name,Detail_Description,Amount,Units,X,Rate,Total
+2100,Production Staff,2101,Unit Production Manager,Prep,4,Weeks,1,4200.00,16800.00
+2100,Production Staff,2101,Unit Production Manager,Shoot,6,Weeks,1,4200.00,25200.00
+2100,Production Staff,2101,Unit Production Manager,Wrap,1,Weeks,1,4200.00,4200.00
+2100,Production Staff,2102,First Assistant Director,Prep,2,Weeks,1,4500.00,9000.00
+2100,Production Staff,2102,First Assistant Director,Shoot,6,Weeks,1,4500.00,27000.00
+2100,Production Staff,2104,Production Coordinator,Prep,4,Weeks,1,2200.00,8800.00
+2100,Production Staff,2104,Production Coordinator,Shoot,6,Weeks,1,2200.00,13200.00
+2100,Production Staff,2108,Production Assistants,Shoot,6,Weeks,4,950.00,22800.00
+2200,Art Department,2201,Production Designer,Prep,6,Weeks,1,4000.00,24000.00
+2200,Art Department,2201,Production Designer,Shoot,6,Weeks,1,4000.00,24000.00
+2200,Art Department,2203,Art Director,Prep,4,Weeks,1,3000.00,12000.00
+2200,Art Department,2203,Art Director,Shoot,6,Weeks,1,3000.00,18000.00
+2200,Art Department,2210,Art Supplies,"Drafting, printing & supplies",1,Allow,1,3500.00,3500.00
+2500,Property Department,2501,Property Master,Shoot,6,Weeks,1,2600.00,15600.00
+2500,Property Department,2505,Props Purchases,"Hero props, period pieces",1,Allow,1,12000.00,12000.00
+2500,Property Department,2506,Props Rentals,Desert prop package,6,Weeks,1,1800.00,10800.00
+2600,Camera,2601,Director of Photography,Prep,2,Weeks,1,7500.00,15000.00
+2600,Camera,2601,Director of Photography,Shoot,6,Weeks,1,7500.00,45000.00
+2600,Camera,2603,1st Assistant Camera,Shoot,6,Weeks,1,2400.00,14400.00
+2600,Camera,2610,Camera Package Rental,"ARRI Alexa 35 package, lenses & support",6,Weeks,1,9500.00,57000.00
+2600,Camera,2612,Camera Expendables,"Tape, batteries & cleaning supplies",1,Allow,1,2500.00,2500.00
+2700,Electric,2701,Gaffer,Shoot,6,Weeks,1,2600.00,15600.00
+2700,Electric,2710,Lighting Package Rental,LED and HMI package,6,Weeks,1,7800.00,46800.00
+2700,Electric,2712,Generator Rental,Tow plant with operator,30,Days,1,650.00,19500.00
+2700,Electric,2715,Electric Expendables,"Gels, diffusion & tape",1,Allow,1,3200.00,3200.00
+2800,Grip,2801,Key Grip,Shoot,6,Weeks,1,2550.00,15300.00
+2800,Grip,2810,Grip Package Rental,"Dolly, track & accessories",6,Weeks,1,5200.00,31200.00
+2800,Grip,2815,Grip Expendables,"Sandbags, apple boxes & tape",1,Allow,1,2800.00,2800.00
+3300,Wardrobe,3301,Costume Designer,Prep,4,Weeks,1,3200.00,12800.00
+3300,Wardrobe,3301,Costume Designer,Shoot,6,Weeks,1,3200.00,19200.00
+3300,Wardrobe,3305,Wardrobe Purchases,Principal and day player costumes,1,Allow,1,18000.00,18000.00
+3300,Wardrobe,3306,Wardrobe Rentals,Period western pieces,6,Weeks,1,2500.00,15000.00
+3300,Wardrobe,3308,Cleaning & Dyeing,Weekly cleaning,6,Weeks,1,400.00,2400.00
+3500,Locations,3501,Location Manager,Prep,4,Weeks,1,2800.00,11200.00
+3500,Locations,3501,Location Manager,Shoot,6,Weeks,1,2800.00,16800.00
+3500,Locations,3505,Location Fees,"Red Rock Canyon, Valley of Fire & downtown Las Vegas",18,Days,1,3500.00,63000.00
+3500,Locations,3507,Permits,City of Las Vegas & Clark County permits,1,Allow,1,6500.00,6500.00
+3500,Locations,3510,Catering,Crew meals (85 people),30,Days,85,28.00,71400.00
+3500,Locations,3512,Craft Service,Snacks and drinks on set,30,Days,1,450.00,13500.00
+3600,Transportation,3601,Transportation Coordinator,Shoot,6,Weeks,1,2600.00,15600.00
+3600,Transportation,3605,Drivers,Team drivers,6,Weeks,6,1800.00,64800.00
+3600,Transportation,3610,Vehicle Rentals,"Production trucks, vans & honeywagon",6,Weeks,1,14500.00,87000.00
+3600,Transportation,3615,Fuel,Fuel for all vehicles,30,Days,1,600.00,18000.00

@@ -12,6 +12,10 @@ Fade2stage is a prototype, so it stays below 1.0.0 for now. Under Semantic Versi
 
 ## [Unreleased]
 
+### Added
+- Import a budget: drop a Movie Magic Budgeting export (.csv, .xlsx or .xml) on Department budgets → Import from Movie Magic and see every line grouped into department buckets with totals. The file is read in the browser and not uploaded.
+- A sample Movie Magic budget to test with, at /samples/movie-magic-sample-budget.csv.
+
 ## [0.5.0] - 2026-12-16
 
 ### Added

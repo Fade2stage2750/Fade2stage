@@ -13,7 +13,7 @@ export default function Buckets() {
     <>
       <div className="head">
         <div><h1>Department <Term k="bucket">budgets</Term></h1><p className="sub">Split the production’s money between departments. Each one can only spend its share.</p></div>
-        {done || <Link className="btn pri" href="/buckets/new">+ Create budget</Link>}
+        <div style={{ display: 'flex', gap: 10 }}><Link className="btn" href="/buckets/import">⤒ Import from Movie Magic</Link>{done || <Link className="btn pri" href="/buckets/new">+ Create budget</Link>}</div>
       </div>
       <FlashBanner view="buckets" />
       <div className="kpis">

@@ -20,7 +20,7 @@ export const NAV: [href: string, label: string, icon: LucideIcon, section: strin
 /** The screen a path shows, used for flash banners and nav highlighting. */
 export function viewOf(path: string): string {
   const map: Record<string, string> = {
-    '/start': 'start', '/': 'overview', '/buckets': 'buckets', '/buckets/new': 'new-bucket', '/cards': 'cards', '/cards/new': 'new-card',
+    '/start': 'start', '/': 'overview', '/buckets': 'buckets', '/buckets/new': 'new-bucket', '/buckets/import': 'import-budget', '/cards': 'cards', '/cards/new': 'new-card',
     '/cards/camera': 'camera-card', '/cards/camera/add-funds': 'add-funds', '/transactions': 'transactions',
     '/vendors': 'vendors', '/team': 'team', '/tax': 'tax', '/reports': 'reports',
   };
@@ -29,7 +29,7 @@ export function viewOf(path: string): string {
   return 'overview';
 }
 export const sectionOf = (view: string) =>
-  view.startsWith('tx-') ? 'transactions' : view === 'new-bucket' ? 'buckets' : ['new-card', 'camera-card', 'add-funds'].includes(view) ? 'cards' : view;
+  view.startsWith('tx-') ? 'transactions' : ['new-bucket', 'import-budget'].includes(view) ? 'buckets' : ['new-card', 'camera-card', 'add-funds'].includes(view) ? 'cards' : view;
 
 export const txHref = (x: Tx) => '/transactions/' + x.id;
 
