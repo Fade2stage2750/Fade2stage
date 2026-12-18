@@ -40,7 +40,6 @@ Other commands:
   - the full Nevada Schedule of Qualified Expenditures, searchable;
   - **Test a purchase**, which checks any purchase against the rules;
   - **Paste a Stripe purchase**, which reads a Stripe Issuing test purchase and tags it.
-- **Vendors:** a preview of vendor verification, planned for a later version.
 
 Accounts are saved. The production data (budgets, cards, purchases) is still the same sample for everyone; it lives in the browser and resets on reload or log out.
 
