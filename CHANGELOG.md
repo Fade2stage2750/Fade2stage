@@ -12,6 +12,9 @@ Fade2stage is a prototype, so it stays below 1.0.0 for now. Under Semantic Versi
 
 ## [Unreleased]
 
+### Added
+- Crew hiring (preview): send new hires an online start packet instead of paperwork. Fade2stage picks the forms (W-4, I-9 and direct deposit for employees, a W-9 for contractors, residency proof, union details), shows what each person still owes with a Remind button, and counts local crew with proof for the tax credit. Forms with private details are left to a payroll partner, which isn’t connected yet; nothing is emailed.
+
 ## [0.6.0] - 2026-12-17
 
 ### Added

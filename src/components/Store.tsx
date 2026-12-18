@@ -4,6 +4,7 @@
 import { createContext, useCallback, useContext, useMemo, useRef, useState, type ReactNode } from 'react';
 import { freshBuckets, defaultLine, type Bucket } from '@/lib/data';
 import { ttFresh, type TesterForm } from '@/lib/tester';
+import { sampleHires, type Hire } from '@/lib/hiring';
 
 export type Receipt = { name: string; at: string; sample?: boolean; size?: number; img?: boolean; url?: string };
 export type Flash = { view: string; title: string; text: string; chip?: string };
@@ -23,6 +24,8 @@ export type State = {
   bucketFlash: { id: string; name: string } | null;
   /** Screens visited, and whether the Start here guide is on. */
   seen: string[]; guide: boolean; triedTester: boolean;
+  /** Crew start packets (hiring preview). */
+  hires: Hire[];
 };
 
 export const fresh = (): State => ({
@@ -38,6 +41,7 @@ export const fresh = (): State => ({
   },
   nb: { name: 'Wardrobe', amt: '50000', src: 'pay' }, nc: null,
   tt: ttFresh(), st: '', stErr: '', stOpen: false, bucketFlash: null, seen: [], guide: false, triedTester: false,
+  hires: sampleHires(),
 });
 
 export const ncDefault = (S: State, bucketId: string): NewCardForm => {

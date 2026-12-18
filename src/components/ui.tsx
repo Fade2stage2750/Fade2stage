@@ -2,7 +2,7 @@
 // Small building blocks shared by the screens.
 import { PRODUCTION } from '@/lib/production';
 import type { ReactNode } from 'react';
-import { ArrowLeftRight, CreditCard, FileText, Flag, LayoutDashboard, ShieldCheck, Users, Wallet, type LucideIcon } from 'lucide-react';
+import { ArrowLeftRight, CreditCard, FileText, Flag, LayoutDashboard, ShieldCheck, UserPlus, Users, Wallet, type LucideIcon } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useStore } from './Store';
 import { tagTxt, type Result } from '@/lib/rules';
@@ -13,7 +13,7 @@ import type { Tx } from '@/lib/data';
 export const NAV: [href: string, label: string, icon: LucideIcon, section: string, group: 'main' | 'credit'][] = [
   ['/start', 'Start here', Flag, 'start', 'main'], ['/', 'Overview', LayoutDashboard, 'overview', 'main'],
   ['/transactions', 'Purchases', ArrowLeftRight, 'transactions', 'main'], ['/cards', 'Cards', CreditCard, 'cards', 'main'],
-  ['/team', 'Team', Users, 'team', 'main'], ['/buckets', 'Department budgets', Wallet, 'buckets', 'main'],
+  ['/team', 'Team', Users, 'team', 'main'], ['/hiring', 'Crew hiring', UserPlus, 'hiring', 'main'], ['/buckets', 'Department budgets', Wallet, 'buckets', 'main'],
   ['/tax', 'Tax credit rules', ShieldCheck, 'tax', 'credit'], ['/reports', 'Reports', FileText, 'reports', 'credit'],
 ];
 
@@ -22,14 +22,15 @@ export function viewOf(path: string): string {
   const map: Record<string, string> = {
     '/start': 'start', '/': 'overview', '/buckets': 'buckets', '/buckets/new': 'new-bucket', '/buckets/import': 'import-budget', '/cards': 'cards', '/cards/new': 'new-card',
     '/cards/camera': 'camera-card', '/cards/camera/add-funds': 'add-funds', '/transactions': 'transactions',
-    '/team': 'team', '/tax': 'tax', '/reports': 'reports',
+    '/team': 'team', '/hiring': 'hiring', '/hiring/new': 'new-hire', '/tax': 'tax', '/reports': 'reports',
   };
   if (map[path]) return map[path];
   if (path.startsWith('/transactions/')) return 'tx-' + path.slice('/transactions/'.length);
+  if (path.startsWith('/hiring/')) return 'hire';
   return 'overview';
 }
 export const sectionOf = (view: string) =>
-  view.startsWith('tx-') ? 'transactions' : ['new-bucket', 'import-budget'].includes(view) ? 'buckets' : ['new-card', 'camera-card', 'add-funds'].includes(view) ? 'cards' : view;
+  view.startsWith('tx-') ? 'transactions' : ['new-bucket', 'import-budget'].includes(view) ? 'buckets' : ['new-hire', 'hire'].includes(view) ? 'hiring' : ['new-card', 'camera-card', 'add-funds'].includes(view) ? 'cards' : view;
 
 export const txHref = (x: Tx) => '/transactions/' + x.id;
 

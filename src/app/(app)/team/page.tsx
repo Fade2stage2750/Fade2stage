@@ -34,7 +34,7 @@ export default function TeamPage() {
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <h1 className="!mb-1 !text-2xl">Team</h1>
-          <p className="m-0 text-sm text-muted-foreground">Everyone on {PRODUCTION.name} who can buy with a production card. Crew pay isn’t part of Fade2stage yet.</p>
+          <p className="m-0 text-sm text-muted-foreground">Everyone on {PRODUCTION.name} who can buy with a production card. Hiring paperwork is in <Link href="/hiring" className="text-zinc-200">Crew hiring</Link>.</p>
         </div>
         <Button asChild><Link href="/cards/new"><Plus aria-hidden />Give someone a card</Link></Button>
       </div>

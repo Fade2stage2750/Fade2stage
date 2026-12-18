@@ -30,6 +30,7 @@ Other commands:
 - **Demo:** "View the demo" on the log in page opens the sample production without an account or a database.
 - **Overview:** a one-line summary, four key numbers, the featured card (freeze or issue a card), a live **Needs you** list and the purchase list with a status for each.
 - **Team:** everyone with a production card, their department, card and spending.
+- **Crew hiring (preview):** online start packets for new hires. The steps live in `src/lib/hiring.ts`; sensitive forms (W-4, I-9, direct deposit, W-9) go to a payroll partner through the `PayrollPartner` interface there. When a partner is chosen, implement that interface with their API and swap it in for `DEMO_PARTNER`.
 - **Department buckets and cards:** create budget buckets, issue cards with limits, freeze cards and add funds.
 - **Transactions:** every card purchase is tagged as one of three results:
   - **QE 15%:** a Nevada qualified expense.
