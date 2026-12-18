@@ -107,8 +107,8 @@ export default function ImportBudgetPage() {
       <Link href="/buckets" className="text-sm text-zinc-400 no-underline hover:text-zinc-100">← Department budgets</Link>
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="!mb-1 !text-2xl">Import a budget</h1>
-          <p className="m-0 max-w-2xl text-sm text-muted-foreground">Drop a budget exported from Movie Magic Budgeting. Fade2stage groups every line into department buckets so you can check them. The file stays in your browser.</p>
+          <h1 className="!mb-1 !text-2xl">Upload your budget</h1>
+          <p className="m-0 max-w-2xl text-sm text-muted-foreground">Drop in your production budget, for example one exported from Movie Magic Budgeting. Fade2stage groups every line into department buckets so you can check them. The file stays in your browser.</p>
         </div>
         <Button variant="outline" asChild><a href={SAMPLE} download><Download aria-hidden />Download sample file</a></Button>
       </div>
@@ -119,8 +119,8 @@ export default function ImportBudgetPage() {
           className={cn('flex cursor-pointer flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed px-6 py-14 text-center transition-colors',
             over ? 'border-emerald-400 bg-emerald-500/5' : 'border-zinc-700 bg-card hover:border-zinc-500')}>
           <span className="flex size-12 items-center justify-center rounded-full bg-zinc-800"><Upload className="size-5 text-zinc-300" aria-hidden /></span>
-          <span className="text-base font-medium text-zinc-100">{busy ? 'Reading your file…' : 'Drag a budget file here, or click to choose one'}</span>
-          <span className="text-sm text-zinc-500">Movie Magic export as .csv, .xlsx or .xml · up to 10 MB</span>
+          <span className="text-base font-medium text-zinc-100">{busy ? 'Reading your file…' : 'Drag your budget file here, or click to choose one'}</span>
+          <span className="text-sm text-zinc-500">For example, a Movie Magic export · .csv, .xlsx or .xml · up to 10 MB</span>
           <input ref={input} type="file" accept={ACCEPT} className="sr" onChange={e => load(e.target.files?.[0])} />
         </label>
       )}

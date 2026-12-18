@@ -13,9 +13,16 @@ export default function Buckets() {
     <>
       <div className="head">
         <div><h1>Department <Term k="bucket">budgets</Term></h1><p className="sub">Split the production’s money between departments. Each one can only spend its share.</p></div>
-        <div style={{ display: 'flex', gap: 10 }}><Link className="btn" href="/buckets/import">⤒ Import from Movie Magic</Link>{done || <Link className="btn pri" href="/buckets/new">+ Create budget</Link>}</div>
+        {done || <Link className="btn pri" href="/buckets/new">+ Create budget</Link>}
       </div>
       <FlashBanner view="buckets" />
+      <div className="panel" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap', padding: '16px 20px', margin: '16px 0 20px' }}>
+        <div>
+          <b style={{ display: 'block', fontSize: 15, marginBottom: 4 }}>Already have a budget? Upload it.</b>
+          <p style={{ margin: 0, color: 'var(--muted)', fontSize: 13 }}>Fade2stage sorts every line into department budgets for you. For example, a budget exported from Movie Magic Budgeting (.csv, .xlsx or .xml).</p>
+        </div>
+        <Link className="btn pri" href="/buckets/import">⤒ Upload your budget</Link>
+      </div>
       <div className="kpis">
         <Kpi l="Production budget" v="$2,400,000" s={`${PRODUCTION.name} · ${PRODUCTION.state}`} />
         <Kpi l={<><Term k="allocated">Shared out</Term> to departments</>} v="$2,400,000" s="100% of production budget" />
