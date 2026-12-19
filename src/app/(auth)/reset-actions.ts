@@ -1,23 +1,24 @@
 'use server';
 import { redirect } from 'next/navigation';
-import { getDb } from '@/lib/server/db';
-import { checkPassword, createReset, resetPassword, validEmail } from '@/lib/server/accounts';
-import { emailReady, isTestMode, resetEmail, type Email } from '@/lib/server/email';
-import { stopSession } from '@/lib/server/session';
+import { NO_AUTH, authMessage, checkPassword, validEmail } from '@/lib/server/accounts';
+import { currentUser, stopSession } from '@/lib/server/session';
+import { siteUrl, supabase } from '@/lib/server/supabase';
 
-export type ForgotState = { err?: string; email?: string; sent?: boolean; test?: Email | null };
+export type ForgotState = { err?: string; email?: string; sent?: boolean };
 export type ResetState = { err?: string; expired?: boolean };
 const text = (f: FormData, k: string) => { const v = f.get(k); return typeof v === 'string' ? v : ''; };
 
+/** Supabase emails a link. It opens /auth/callback, which logs them in just long enough to choose a new password. */
 export async function forgotAction(_: ForgotState, form: FormData): Promise<ForgotState> {
-  const email = text(form, 'email');
+  const email = text(form, 'email').trim();
   if (!validEmail(email)) return { err: 'Enter a valid email address.', email };
-  if (!emailReady()) return { err: 'Password reset emails aren’t set up yet. Contact the Fade2stage team for help.', email };
-  const r = await createReset(await getDb(), email);
-  const mail = r && resetEmail(r.user.email, r.user.name, r.token);
-  // When an email service is added, send `mail` with after() from next/server, so a slow send doesn't reveal which emails have accounts.
-  // The answer is the same whether or not the account exists. Only test mode shows more.
-  return { sent: true, email: email.trim(), ...(isTestMode() ? { test: mail } : {}) };
+  const sb = await supabase();
+  if (!sb) return { err: NO_AUTH, email };
+  const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: `${await siteUrl()}/auth/callback?next=/reset-password` });
+  if (error?.code?.startsWith('over_')) return { err: authMessage(error.code), email };
+  if (error) console.error('Password reset:', error.code, error.message);
+  // The same answer whether or not the account exists.
+  return { sent: true, email };
 }
 
 export async function resetAction(_: ResetState, form: FormData): Promise<ResetState> {
@@ -25,7 +26,10 @@ export async function resetAction(_: ResetState, form: FormData): Promise<ResetS
   const err = checkPassword(password);
   if (err) return { err };
   if (password !== text(form, 'confirm')) return { err: 'The two passwords don’t match.' };
-  if (!await resetPassword(await getDb(), text(form, 'token'), password)) return { expired: true };
-  await stopSession();
+  const sb = await supabase();
+  if (!sb || !await currentUser()) return { expired: true };
+  const { error } = await sb.auth.updateUser({ password });
+  if (error) return { err: authMessage(error.code) };
+  await stopSession('global'); // logs out every device, including this one
   redirect('/login?reset=done');
 }

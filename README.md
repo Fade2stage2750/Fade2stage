@@ -42,20 +42,28 @@ Other commands:
   - **Test a purchase**, which checks any purchase against the rules;
   - **Paste a Stripe purchase**, which reads a Stripe Issuing test purchase and tags it.
 
-Accounts are saved. The production data (budgets, cards, purchases) is still the same sample for everyone; it lives in the browser and resets on reload or log out.
+Accounts are saved in Supabase. The production data (budgets, cards, purchases) is still the same sample for everyone; it lives in the browser and resets on reload or log out.
 
 ## Accounts
 
-- Accounts are kept in Postgres. With `DATABASE_URL` or `POSTGRES_URL` set, the app uses that hosted database (Supabase). Without them, the app runs its own small Postgres (PGlite) and saves to `data/pg`, which git ignores, so each computer has its own accounts. The tables are created automatically.
-- Supabase can open tables to the web through its Data API. The app turns on row level security for every table, with no policies, so only the app can read them. Do the same for any new table.
-- Passwords are stored only as salted scrypt hashes.
-- A login lasts 7 days. Logging out ends it on the server too.
-- After 10 wrong passwords in 15 minutes, that email has to wait.
-- Password reset links work once, for 1 hour. Using one logs the person out everywhere. An account can have 3 unused links at a time.
-- **No email service is connected yet.** With `npm run dev`, the reset email is shown on the page as a test. In a production build it is never shown, and the page says reset emails aren't set up. To connect a service, change `src/lib/server/email.ts`, send the email from `forgotAction` in `src/app/(auth)/reset-actions.ts`, and set `APP_URL` to the site's address.
-- `src/proxy.ts` guards the pages. It does not guard `/api` routes: a new route that handles private data must check the login itself.
+Accounts use **Supabase Auth**: Supabase stores the accounts and passwords and sends the emails. Fade2stage keeps only the login cookies.
 
-**Before real users:** connect an email service, and add email confirmation and teams with roles.
+- **Ways to sign in:** email and password, and **Continue with Google** once Google is turned on in Supabase. Phone numbers can be added the same way later (Supabase → Authentication → Sign In / Providers → Phone, with a texting service such as Twilio).
+- **Email confirmation and password reset** emails come from Supabase. Their links open `/auth/callback`, which logs the person in. A reset link leads to `/reset-password`; saving a new password logs out every device.
+- **Errors** are shown in plain words (`authMessage` in `src/lib/server/accounts.ts`); Supabase's raw messages go to the server log only.
+- **Without Supabase settings** (for example `npm run dev` with no `.env.local`), log in and sign up say accounts aren't connected, and "View the demo" still works.
+- `src/proxy.ts` guards the pages and keeps the login cookies fresh. It does not guard `/api` routes: a new route that handles private data must check the login itself, with `requireUser()`.
+- Use only Supabase's **publishable (anon) key** in this app. Never put the **service_role / secret** key in the code or in a `NEXT_PUBLIC_` setting.
+
+### Set up Supabase Auth
+
+1. In Supabase, open **Project Settings → API Keys** (or the **Connect** button) and copy the **Project URL** and the **publishable** key (older projects call it the **anon** key).
+2. In Vercel → the project → **Settings → Environment Variables**, add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` for Production and Preview. For local use, put the same two lines in `.env.local`.
+3. In Supabase → **Authentication → URL Configuration**, set **Site URL** to the site's address (for example https://fade2stage-seven.vercel.app) and add these **Redirect URLs**: `https://fade2stage-seven.vercel.app/auth/callback` and `http://localhost:3000/auth/callback`.
+4. **Google:** in Google Cloud Console, create an OAuth client (type: Web application) with the redirect URL Supabase shows under **Authentication → Sign In / Providers → Google**. Paste its client ID and secret into that Supabase page and turn Google on.
+5. Redeploy in Vercel.
+
+**Before real users:** Supabase's built-in email sender only allows a few emails an hour. Connect your own email service in Supabase → **Authentication → Emails → SMTP Settings**. Teams with roles are still to come.
 
 ## Versions and releases
 
@@ -85,12 +93,9 @@ To release a version:
 ## Put it online with Vercel
 
 1. In Vercel, choose **New Project**, pick this repository and click **Deploy**. Vercel recognizes Next.js by itself.
-2. In the project, open **Storage**, add a **Supabase** database and connect it to the project. This sets `POSTGRES_URL`. Don't use a custom prefix, because that changes the name.
-3. Open **Deployments** and redeploy, so the site picks up the database.
+2. Set up Supabase Auth as described under **Accounts** above, then redeploy.
 
-After that, every push to `main` updates the site. Until step 3 is done, visitors can view the demo but not log in.
-
-By default, preview sites for other branches use the same database as the real site.
+After that, every push to `main` updates the site. Until Supabase is set up, visitors can view the demo but not log in.
 
 ## The rules
 

@@ -9,14 +9,7 @@ export default function ForgotForm() {
   if (st.sent) return (
     <div className="panel auth-form" role="status">
       <h1>Check your email</h1>
-      <p className="sub">If {st.email} has an account, we’ve sent a link to reset the password. It works once, for 1 hour.</p>
-      {st.test !== undefined && (
-        <div className="note testmail">
-          <b>Test mode: no email was sent</b>
-          {st.test ? <><p>This is the email they would get:</p><div className="mail"><small>To: {st.test.to}</small><strong>{st.test.subject}</strong><p>{st.test.text}</p><a href={st.test.link}>Reset password</a></div></>
-            : <p>No email would go out. Either this email has no account, or it already has 3 unused links from the last hour.</p>}
-        </div>
-      )}
+      <p className="sub">If {st.email} has an account, we’ve sent a link to reset the password. It works once. No email after a few minutes? Check your spam folder.</p>
       {back}
     </div>
   );

@@ -3,13 +3,13 @@ import Link from 'next/link';
 import { useActionState, useState } from 'react';
 import { resetAction, type ResetState } from '@/app/(auth)/reset-actions';
 
-export default function ResetForm({ token, valid }: { token: string; valid: boolean }) {
+export default function ResetForm({ valid }: { valid: boolean }) {
   const [st, action, busy] = useActionState<ResetState, FormData>(resetAction, {});
   const [show, setShow] = useState(false);
   if (!valid || st.expired) return (
     <div className="panel auth-form">
       <h1>This link doesn’t work</h1>
-      <p className="sub">Reset links work once, for 1 hour. Ask for a new one and use the latest email.</p>
+      <p className="sub">Reset links work once and expire after a while. Ask for a new one and use the latest email.</p>
       <Link className="btn pri" href="/forgot-password">Get a new link</Link>
       <p className="auth-alt"><Link href="/login">Back to log in</Link></p>
     </div>
@@ -20,7 +20,6 @@ export default function ResetForm({ token, valid }: { token: string; valid: bool
     <form className="panel auth-form" action={action} noValidate>
       <h1>Choose a new password</h1>
       <p className="sub">This logs you out on every device.</p>
-      <input type="hidden" name="token" value={token} />
       <div className="f"><label htmlFor="password">New password</label>
         <input id="password" name="password" type={type} autoComplete="new-password" {...bad} /><div className="h">At least 8 characters.</div></div>
       <div className="f"><label htmlFor="confirm">New password again</label>

@@ -12,6 +12,15 @@ Fade2stage is a prototype, so it stays below 1.0.0 for now. Under Semantic Versi
 
 ## [Unreleased]
 
+### Changed
+- Accounts now use Supabase Auth. Sign up, log in, log out and password reset work through Supabase, which sends the confirmation and reset emails.
+
+### Added
+- Continue with Google on the log in and sign up pages (turned on in Supabase).
+
+### Removed
+- Fade2stage’s own password storage and its built-in local database (PGlite). The `DATABASE_URL` / `POSTGRES_URL` settings are no longer used.
+
 ## [0.7.0] - 2026-12-17
 
 ### Added

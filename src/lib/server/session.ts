@@ -1,48 +1,47 @@
-// Connects accounts to the browser's session cookie.
+// Who is looking at the page. Logged-in users come from Supabase Auth; demo visitors carry a cookie and have no account.
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
-import { getDb } from './db';
-import { createSession, endSession, sessionUser, type User } from './accounts';
+import { supabase } from './supabase';
+import { toUser, type User } from './accounts';
 
-export const SESSION_COOKIE = 'f2s_session';
 export const DEMO_COOKIE = 'f2s_demo';
 
-/** Who is looking at the page: a logged-in user, or a demo visitor with no account. Only for pages that show sample data. */
+/** The logged-in user, or null. getUser() asks Supabase, so a forged or logged-out cookie doesn't count. */
+export async function currentUser(): Promise<User | null> {
+  const sb = await supabase();
+  if (!sb) return null;
+  const { data, error } = await sb.auth.getUser();
+  return error || !data.user ? null : toUser(data.user);
+}
+
+/** A logged-in user or a demo visitor. Only for pages that show sample data. */
 export async function requireViewer(): Promise<User & { demo: boolean }> {
   if ((await cookies()).has(DEMO_COOKIE)) return { id: 'demo', name: 'Demo visitor', email: 'Sample data, nothing is saved', demo: true };
   return { ...await requireUser(), demo: false };
 }
 
-/** Opens the demo. Needs no database. */
-export async function startDemo() {
-  const jar = await cookies();
-  jar.delete(SESSION_COOKIE);
-  jar.set(DEMO_COOKIE, '1', { httpOnly: true, sameSite: 'lax', secure: process.env.NODE_ENV === 'production', path: '/' });
-}
-
-/** The logged-in user, never a demo visitor. Sends visitors who aren't logged in to the login page. Call this before reading or changing private data. */
+/** The logged-in user, never a demo visitor. Sends everyone else to the login page. Call this before reading or changing private data. */
 export async function requireUser(): Promise<User> {
-  const token = (await cookies()).get(SESSION_COOKIE)?.value; // read first, so a build never opens the database
-  const user = await sessionUser(await getDb(), token);
+  const user = await currentUser();
   if (!user) redirect('/login');
   return user;
 }
 
-export async function startSession(userId: string) {
-  const jar = await cookies();
-  const db = await getDb();
-  await endSession(db, jar.get(SESSION_COOKIE)?.value);
-  const { token, expires } = await createSession(db, userId);
-  jar.delete(DEMO_COOKIE);
-  jar.set(SESSION_COOKIE, token, {
-    httpOnly: true, sameSite: 'lax', secure: process.env.NODE_ENV === 'production', path: '/', expires: new Date(expires),
-  });
+const demoCookie = { httpOnly: true, sameSite: 'lax' as const, secure: process.env.NODE_ENV === 'production', path: '/' };
+
+/** Opens the demo. Logs out of any account first, so the two never mix. */
+export async function startDemo() {
+  const sb = await supabase();
+  if (sb) await sb.auth.signOut({ scope: 'local' }).catch(() => {});
+  (await cookies()).set(DEMO_COOKIE, '1', demoCookie);
 }
 
-export async function stopSession() {
-  const jar = await cookies();
-  const token = jar.get(SESSION_COOKIE)?.value;
-  jar.delete(DEMO_COOKIE);
-  jar.delete(SESSION_COOKIE);
-  if (token) await endSession(await getDb(), token);
+/** Leaves the demo, e.g. once someone logs in for real. */
+export async function endDemo() { (await cookies()).delete(DEMO_COOKIE); }
+
+/** Logs out on this device (or every device) and leaves the demo. */
+export async function stopSession(scope: 'local' | 'global' = 'local') {
+  await endDemo();
+  const sb = await supabase();
+  if (sb) await sb.auth.signOut({ scope }).catch(e => console.error('Log out failed:', e));
 }

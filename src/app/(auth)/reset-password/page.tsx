@@ -1,13 +1,10 @@
 import type { Metadata } from 'next';
 import ResetForm from '@/components/ResetForm';
-import { getDb } from '@/lib/server/db';
-import { resetIsValid } from '@/lib/server/accounts';
+import { currentUser } from '@/lib/server/session';
 
-// The link in the address bar is a secret, so it is never passed on to other sites.
 export const metadata: Metadata = { title: 'Choose a new password · Fade2stage', referrer: 'no-referrer' };
 
-export default async function Page({ searchParams }: { searchParams: Promise<{ token?: string | string[] }> }) {
-  const { token } = await searchParams;
-  const t = typeof token === 'string' ? token : '';
-  return <ResetForm token={t} valid={!!t && await resetIsValid(await getDb(), t)} />;
+// The reset email's link goes through /auth/callback, which logs them in; without that, the link has expired or was used.
+export default async function Page() {
+  return <ResetForm valid={!!await currentUser()} />;
 }
