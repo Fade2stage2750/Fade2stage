@@ -3,6 +3,7 @@ import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { supabase } from './supabase';
 import { toUser, type User } from './accounts';
+import { STATE_COOKIE } from '../states';
 
 export const DEMO_COOKIE = 'f2s_demo';
 
@@ -33,8 +34,13 @@ const demoCookie = { httpOnly: true, sameSite: 'lax' as const, secure: process.e
 export async function startDemo() {
   const sb = await supabase();
   if (sb) await sb.auth.signOut({ scope: 'local' }).catch(() => {});
-  (await cookies()).set(DEMO_COOKIE, '1', demoCookie);
+  const jar = await cookies();
+  jar.delete(STATE_COOKIE);
+  jar.set(DEMO_COOKIE, '1', demoCookie);
 }
+
+/** Forgets the chosen state on this browser, so the next person picks their own. A logged-in user's choice stays on their account. */
+export async function forgetFilmState() { (await cookies()).delete(STATE_COOKIE); }
 
 /** Leaves the demo, e.g. once someone logs in for real. */
 export async function endDemo() { (await cookies()).delete(DEMO_COOKIE); }
@@ -42,6 +48,7 @@ export async function endDemo() { (await cookies()).delete(DEMO_COOKIE); }
 /** Logs out on this device (or every device) and leaves the demo. */
 export async function stopSession(scope: 'local' | 'global' = 'local') {
   await endDemo();
+  await forgetFilmState();
   const sb = await supabase();
   if (sb) await sb.auth.signOut({ scope }).catch(e => console.error('Log out failed:', e));
 }

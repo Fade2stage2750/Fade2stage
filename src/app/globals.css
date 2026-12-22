@@ -160,6 +160,9 @@ main{padding:22px 16px}}
 .testmail .mail{background:var(--panel2);color:var(--ink);border-radius:6px;padding:14px;margin-top:10px;overflow-wrap:anywhere}.mail small,.mail strong{display:block}.mail small{color:var(--muted);font-size:12px;margin-bottom:4px}.mail strong{font-weight:600}.testmail .mail p{margin:6px 0 10px}
 .auth-form .btn.demo{margin-top:12px}
 .auth-form .btn.google{background:#fff;color:#1f1f1f;border-color:#dadce0;gap:10px}.auth-form .btn.google:hover{background:#f2f2f2}.auth-form .btn.google:disabled{opacity:.5;cursor:not-allowed}
+.auth-form .state-pick{border:0;margin:20px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.state-opt{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:14px 16px;background:var(--panel);cursor:pointer}.state-opt:hover{background:var(--panel2)}.state-opt:has(input:checked){border-color:var(--vio);background:var(--vio-bg)}.state-opt input{margin:3px 0 0;accent-color:var(--vio)}
+.state-opt b{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600}.state-opt small{display:block;margin-top:4px;color:var(--muted);font-size:12px;line-height:1.5}.state-more{margin:12px 0 20px;font-size:12px;color:var(--faint)}
 .auth-form .or{display:flex;align-items:center;gap:12px;margin:18px 0 6px;color:var(--faint);font-size:12px}.auth-form .or::before,.auth-form .or::after{content:"";flex:1;height:1px;background:var(--line)}
 
 /* Plain-language help: dotted words, the Start here page and the guide bar. */

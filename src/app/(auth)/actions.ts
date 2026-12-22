@@ -1,7 +1,7 @@
 'use server';
 import { redirect } from 'next/navigation';
 import { NO_AUTH, authMessage, checkSignup, safeNext, type FormErrors } from '@/lib/server/accounts';
-import { endDemo, startDemo, stopSession } from '@/lib/server/session';
+import { endDemo, forgetFilmState, startDemo, stopSession } from '@/lib/server/session';
 import { siteUrl, supabase } from '@/lib/server/supabase';
 
 export type AuthState = { err: FormErrors; name?: string; email?: string; confirm?: boolean };
@@ -34,6 +34,7 @@ export async function signupAction(_: AuthState, form: FormData): Promise<AuthSt
   // whether or not the email already had an account, so the form doesn't reveal who has signed up.
   if (!data.session) return { err: {}, confirm: true, ...back };
   await endDemo();
+  await forgetFilmState();
   redirect(next);
 }
 
@@ -45,6 +46,7 @@ export async function loginAction(_: AuthState, form: FormData): Promise<AuthSta
   const { error } = await sb.auth.signInWithPassword({ email, password });
   if (error) return { err: { form: explain('Log in', error) }, email };
   await endDemo();
+  await forgetFilmState();
   redirect(safeNext(form.get('next')));
 }
 

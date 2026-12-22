@@ -17,6 +17,7 @@ Fade2stage is a prototype, so it stays below 1.0.0 for now. Under Semantic Versi
 
 ### Added
 - Continue with Google on the log in and sign up pages (turned on in Supabase).
+- “Where are you filming?”: after logging in or opening the demo, people pick their state (Nevada or Texas) before the app opens. The sidebar shows the state and links back to the picker to change it. Logged-in users keep their choice on their account. Texas is an option only: its rules aren’t added yet, so a banner explains that the sample still uses Nevada’s rules.
 
 ### Removed
 - Fade2stage’s own password storage and its built-in local database (PGlite). The `DATABASE_URL` / `POSTGRES_URL` settings are no longer used.

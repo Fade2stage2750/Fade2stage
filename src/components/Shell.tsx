@@ -11,6 +11,7 @@ import { cn } from '@/lib/utils';
 import { usd } from '@/lib/format';
 import GuideBar from './GuideBar';
 import AccountMenu, { LogoutButton, type ShellUser } from './AccountMenu';
+import { STATES, type StateCode } from '@/lib/states';
 
 const linkCls = (on: boolean) => cn('flex items-center gap-3 rounded-md px-2.5 py-2 mb-0.5 text-[13px] no-underline hover:no-underline transition-colors',
   on ? 'bg-zinc-800/80 text-zinc-50 font-medium' : 'text-zinc-400 hover:bg-zinc-900 hover:text-zinc-100');
@@ -25,7 +26,8 @@ function Links({ section, group }: { section: string; group?: 'main' | 'credit' 
   );
 }
 
-export default function Shell({ user, children }: { user: ShellUser; children: ReactNode }) {
+export default function Shell({ user, state, children }: { user: ShellUser; state: StateCode; children: ReactNode }) {
+  const filming = STATES[state];
   const { update, toast, toastText, toastOn } = useStore();
   const path = usePathname();
   const view = viewOf(path);
@@ -76,11 +78,11 @@ export default function Shell({ user, children }: { user: ShellUser; children: R
       <div className="app">
         <aside className="!bg-background !px-3 !pt-5 !pb-4 border-r border-border">
           <div className="logo !text-[22px] !mb-5 !px-2">fade2stage</div>
-          <button className="mb-5 flex w-full cursor-pointer items-center gap-3 rounded-lg border border-border bg-card p-2.5 text-left hover:bg-zinc-800/60" onClick={t('One production in this prototype')} aria-label="Switch production">
+          <Link href={`/choose-state?next=${encodeURIComponent(path)}`} className="mb-5 flex w-full items-center gap-3 rounded-lg border border-border bg-card p-2.5 text-left no-underline hover:bg-zinc-800/60 hover:no-underline" title="Change the state you’re filming in">
             <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-emerald-500/15 text-xs font-semibold text-emerald-400">{PRODUCTION.name.split(' ').map(w => w[0]).join('')}</span>
-            <span className="min-w-0 flex-1"><b className="block truncate text-[13px] font-medium text-zinc-50">{PRODUCTION.name}</b><span className="block truncate text-[11px] text-zinc-500">Production · {PRODUCTION.state}</span></span>
+            <span className="min-w-0 flex-1"><b className="block truncate text-[13px] font-medium text-zinc-50">{PRODUCTION.name}</b><span className="block truncate text-[11px] text-zinc-500">Filming in {filming.name}<span className="sr"> · change state</span></span></span>
             <ChevronsUpDown className="size-4 text-zinc-500" aria-hidden />
-          </button>
+          </Link>
           <nav aria-label="Main">
             <Links section={section} group="main" />
             <div className="mt-5 mb-1.5 px-2.5 text-[11px] font-medium text-zinc-500">Tax credit</div>
@@ -93,14 +95,21 @@ export default function Shell({ user, children }: { user: ShellUser; children: R
           </div>
         </aside>
         <div>
-          <div className="mtop"><div className="mbar"><div className="logo">fade2stage</div><LogoutButton className="mout" demo={user.demo} /></div><nav aria-label="Main"><Links section={section} /></nav></div>
+          <div className="mtop"><div className="mbar"><div className="logo">fade2stage</div><div className="flex items-center gap-4"><Link className="mout no-underline hover:no-underline" href={`/choose-state?next=${encodeURIComponent(path)}`} aria-label={`Filming in ${filming.name}. Change state`}>{filming.name} ▾</Link><LogoutButton className="mout" demo={user.demo} /></div></div><nav aria-label="Main"><Links section={section} /></nav></div>
           <header className="top !border-border">
             <div className="crumb">Workspace<i>/</i><b>Desert Bloom</b></div>
             <button className="search !bg-card !border !border-border !text-zinc-500" onClick={t('Search isn’t connected in this prototype')}><Search className="size-4" aria-hidden />Search…<kbd>⌘ K</kbd></button>
             <button className="iconbtn" aria-label="Notifications" onClick={t('No new notifications')}><Bell className="size-4" aria-hidden /></button>
             <AccountMenu user={user} />
           </header>
-          <main><div className="view" key={path}>{children}</div><GuideBar view={view} /></main>
+          <main>
+            {!filming.rulesReady && (
+              <div className="banner vio" role="note"><div>
+                <b>{filming.name} rules are coming soon</b>
+                <p>Until they’re added, the sample production below uses Nevada’s rules so you can see how Fade2stage works. <Link href={`/choose-state?next=${encodeURIComponent(path)}`}>Change state</Link></p>
+              </div></div>
+            )}
+            <div className="view" key={path}>{children}</div><GuideBar view={view} /></main>
         </div>
       </div>
       <div className={'toast' + (toastOn ? ' show' : '')} role="status">{toastText}</div>
