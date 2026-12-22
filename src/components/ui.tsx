@@ -79,7 +79,7 @@ export const TAG_WORDS = { QE: ['Counts · 15%', 'QE'], NQ: ['Doesn’t count', 
 export const TagText = ({ tag }: { tag: Result['tag'] }) => <>{TAG_WORDS[tag][0]}{TAG_WORDS[tag][1] && <span className="code"> {TAG_WORDS[tag][1]}</span>}</>;
 
 export const TagChip = ({ r }: { r: Result }) =>
-  <span className={'chip' + (r.tag === 'NQ' ? ' grey' : r.tag === 'REVIEW' ? ' warn' : '')}><TagText tag={r.tag} /></span>;
+  <span className={'chip' + (r.tag === 'NQ' ? ' bad' : r.tag === 'REVIEW' ? ' warn' : '')}><TagText tag={r.tag} /></span>;
 
 export const RuleCards = ({ r }: { r: Result }) => (
   <>{r.ch.map((c, i) => (

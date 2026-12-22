@@ -83,7 +83,7 @@ export default function Tax() {
             <tr key={a.code}>
               <td style={{ whiteSpace: 'nowrap', fontVariantNumeric: 'tabular-nums' }}>{a.code}</td><td>{a.d}</td>
               <td style={{ color: 'var(--muted)', fontSize: 12 }}>{a.sec}</td>
-              <td>{a.q ? <span className="chip">Yes</span> : <span className="chip grey">No</span>}</td>
+              <td>{a.q ? <span className="chip">Yes</span> : <span className="chip bad">No</span>}</td>
               <td style={{ whiteSpace: 'nowrap' }}>{tagTxt(a)}</td>
               <td style={{ color: 'var(--muted)', fontSize: 12 }}>{a.c}</td>
             </tr>

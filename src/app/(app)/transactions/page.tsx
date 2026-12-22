@@ -50,7 +50,7 @@ export default function Transactions() {
             );
           }) : <tr><td colSpan={7} style={{ color: 'var(--muted)', padding: '24px 12px' }}>No purchases in this view.</td></tr>}
         </tbody></table></div>
-        <div className="legend">COUNTS FOR NEVADA? <span className="chip">Counts · 15%<span className="code"> QE</span></span><span className="chip warn">Needs review</span><span className="chip grey">Doesn’t count<span className="code"> NQ</span></span></div>
+        <div className="legend">COUNTS FOR NEVADA? <span className="chip">Counts · 15%<span className="code"> QE</span></span><span className="chip warn">Needs review</span><span className="chip bad">Doesn’t count<span className="code"> NQ</span></span></div>
         <p style={{ fontSize: 11, color: 'var(--muted)', margin: 0 }}>Counts (QE): the purchase qualifies and came from a Nevada business. Doesn’t count (NQ): the purchase still goes through, but nothing comes back for it. The state makes the final decision.</p>
       </div>
       <div className="three" style={{ marginTop: 24 }}>

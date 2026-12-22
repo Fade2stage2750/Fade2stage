@@ -26,7 +26,7 @@ const PHASES: Phase[] = [
     key: 'production', badge: 'PRODUCTION', chip: '',
     subtitle: 'Stay on top of your budget in real time while cameras are rolling.',
     steps: [
-      { title: 'Track Your Budget Live on Set', text: 'Monitor real-time department balances, reallocate funds between buckets on the fly, and catch non-qualifying purchases during principal photography—eliminating daily spreadsheet guesswork.', href: '/buckets', link: 'See department budgets' },
+      { title: 'Track Your Budget Live on Set', text: 'Monitor real-time department balances, reallocate funds between buckets on the fly, and catch non-qualifying purchases during principal photography—eliminating daily spreadsheet guesswork. Every purchase is color-coded the moment it posts: green qualifies for your tax credit, yellow needs review, and red does not qualify.',href: '/buckets', link: 'See department budgets' },
     ],
   },
   {
