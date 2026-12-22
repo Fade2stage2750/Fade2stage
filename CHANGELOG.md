@@ -14,6 +14,7 @@ Fade2stage is a prototype, so it stays below 1.0.0 for now. Under Semantic Versi
 
 ### Changed
 - Accounts now use Supabase Auth. Sign up, log in, log out and password reset work through Supabase, which sends the confirmation and reset emails.
+- Start here is now “Welcome to Fade2stage”: six steps across the production lifecycle in three phases (Prep, Production, Wrap), each with a link to where it happens. The hands-on sample tour and the word list are still there, below the phases.
 
 ### Added
 - Continue with Google on the log in and sign up pages (turned on in Supabase).
