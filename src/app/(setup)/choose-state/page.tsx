@@ -1,6 +1,5 @@
 import { cookies } from 'next/headers';
 import { STATE_COOKIE, STATE_LIST, toStateCode } from '@/lib/states';
-import { chooseStateAction } from './actions';
 
 export const metadata = { title: 'Where are you filming? · Fade2stage' };
 
@@ -8,7 +7,7 @@ export default async function ChooseState({ searchParams }: { searchParams: Prom
   const { next, error } = await searchParams;
   const current = toStateCode((await cookies()).get(STATE_COOKIE)?.value);
   return (
-    <form className="auth-form" action={chooseStateAction}>
+    <form className="auth-form" action="/api/film-state" method="post">
       <h1>Where are you filming?</h1>
       <p className="sub">Each state has its own film incentive. Pick the state for this production. You can change it later.</p>
       {error === 'pick' && <div className="banner warn" role="alert"><div><b>Pick a state to continue.</b></div></div>}
