@@ -67,7 +67,7 @@ function CardModule() {
         <div className={cn('vcard relative !block aspect-[1.586] w-full !p-6', c.frozen && 'grayscale')}
           role="img" aria-label={`Virtual Visa card for Alex Morgan ending 4821${c.frozen ? ', frozen' : ''}`}>
           <div className="flex items-start justify-between">
-            <span className="w"><LogoMark />fade2stage</span>
+            <span className="w"><LogoMark />Fade2stage</span>
             <Nfc className="size-5 text-foreground" aria-hidden />
           </div>
           <div className="mt-4 h-7 w-9 rounded-md bg-[#eab04a]" aria-hidden />

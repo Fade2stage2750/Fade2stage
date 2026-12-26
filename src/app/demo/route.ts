@@ -1,4 +1,4 @@
-// fade2stage.../demo: a link anyone can share that opens the Desert Bloom sample film.
+// /demo: a link anyone can share that opens the Desert Bloom sample film.
 import { cookies } from 'next/headers';
 import { currentUser, DEMO_COOKIE, startDemo } from '@/lib/server/session';
 

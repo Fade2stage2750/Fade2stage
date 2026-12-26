@@ -69,7 +69,7 @@ export function useDone(view: string) {
 
 export const VCard = ({ kind, name, num, right }: { kind: string; name: string; num?: string; right: string }) => (
   <div className="vcard">
-    <div className="w"><LogoMark />fade2stage</div><div className="k">{kind}</div>
+    <div className="w"><LogoMark />Fade2stage</div><div className="k">{kind}</div>
     <div className="n">••••&nbsp; ••••&nbsp; •••• {num ? <em>{num}</em> : <>&nbsp;••••</>}</div>
     <div className="b"><span>{name}</span><span>{right}</span></div>
   </div>

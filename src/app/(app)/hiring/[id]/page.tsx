@@ -125,7 +125,7 @@ export default function HirePage() {
           <div className="mb-2 text-xs text-muted-foreground">What {h.name.split(' ')[0]} sees on their phone</div>
           <div className="mx-auto w-full max-w-[320px] rounded-[2rem] border border-foreground bg-foreground p-4 shadow-2xl">
             <div className="rounded-[1.5rem] bg-card p-4">
-              <div className="mb-4 flex items-center justify-between"><span className="text-xs font-semibold text-foreground">fade2stage</span><span className="text-xs text-muted-foreground">{PRODUCTION.name}</span></div>
+              <div className="mb-4 flex items-center justify-between"><span className="text-xs font-semibold text-foreground">Fade2stage</span><span className="text-xs text-muted-foreground">{PRODUCTION.name}</span></div>
               <div className="mb-4 flex gap-1" aria-hidden>
                 {docs.map(d => <span key={d} className={cn('h-1 flex-1 rounded-full', h.done.includes(d) ? 'bg-good-fill' : d === current ? 'bg-foreground' : 'bg-muted')} />)}
               </div>
