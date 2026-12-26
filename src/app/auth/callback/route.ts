@@ -10,7 +10,7 @@ const TYPES: EmailOtpType[] = ['signup', 'invite', 'magiclink', 'recovery', 'ema
 
 export async function GET(req: NextRequest) {
   const p = req.nextUrl.searchParams;
-  const next = safeNext(p.get('next'));
+  const wanted = safeNext(p.get('next')), next = wanted === '/' ? '/start' : wanted;
   const fail = (why: string) => NextResponse.redirect(new URL(`/login?error=${why}`, req.url));
   if (p.get('error')) return fail(p.get('error') === 'access_denied' ? 'cancelled' : 'link');
   const sb = await supabase();

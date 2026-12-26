@@ -19,7 +19,7 @@ Fade2stage is a prototype, so it stays below 1.0.0 for now. Under Semantic Versi
 - Purchases that don’t qualify, and rules that never qualify, now show in red everywhere (the Purchases list and the rulebook used grey).
 
 ### Added
-- A public website: home page, How it works, Incentives, About and a blog with three illustrated posts, with a shared menu and footer. The home page opens with a split screen: the pitch on the left, and on the right a drawn desert film set with a debit card and three sample purchases to try. New visitors see the home page at the main address; people who are logged in or in the demo still get the app there. Also adds a tab icon, a sitemap and a robots file.
+- A public website: home page, How it works, Incentives, About and a blog with three illustrated posts, with a shared menu and footer. The home page opens with a split screen: the pitch on the left, and on the right a drawn desert film set with a debit card and three sample purchases to try. The main address always opens the home page; the app’s dashboard is at /overview. Also adds a tab icon, a sitemap and a robots file.
 - Incentives map at /incentives: click any state. Nevada opens the sign-up page with Nevada already chosen, states with an incentive have a waitlist, and grey states have no program open. Waitlist emails are saved to a Supabase table that the website can add to but not read (supabase/state_waitlist.sql).
 - /demo: a link that opens the sample film.
 - Referral page at /referrals for line producers and UPMs: payout tiers, a budget slider, a partner application form and questions. Applications are saved to a Supabase table that the website can add to but not read (supabase/referral_applications.sql).

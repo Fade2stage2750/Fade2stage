@@ -7,8 +7,8 @@ import { STATE_SHAPES } from '../src/lib/usMap';
 
 describe('public website', () => {
   it('opens website pages to everyone and keeps the app closed', () => {
-    for (const p of ['/home', '/blog/anything', ...SITE_PAGES, ...SITE_NAV.map(([href]) => href)]) expect(isPublicPage(p)).toBe(true);
-    for (const p of ['/', '/start', '/cards', '/hiring/new', '/reports', '/blogs', '/home/x']) expect(isPublicPage(p)).toBe(false);
+    for (const p of ['/', '/blog/anything', ...SITE_PAGES, ...SITE_NAV.map(([href]) => href)]) expect(isPublicPage(p)).toBe(true);
+    for (const p of ['/overview', '/start', '/cards', '/hiring/new', '/reports', '/blogs', '/home/x', '/demo/x']) expect(isPublicPage(p)).toBe(false);
   });
   it('gives every post its own address', () => expect(new Set(POSTS.map((p) => p.slug)).size).toBe(POSTS.length));
   it('works out the credit on each home page purchase', () => {

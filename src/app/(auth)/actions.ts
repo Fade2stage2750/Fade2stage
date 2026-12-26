@@ -50,7 +50,8 @@ export async function loginAction(_: AuthState, form: FormData): Promise<AuthSta
   if (error) return { err: { form: explain('Log in', error) }, email };
   await endDemo();
   await forgetFilmState();
-  redirect(safeNext(form.get('next')));
+  const next = safeNext(form.get('next'));
+  redirect(next === '/' ? '/overview' : next);
 }
 
 /** "Continue with Google": Supabase sends them to Google, then back to /auth/callback. */

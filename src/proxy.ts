@@ -3,7 +3,7 @@
 // After logging in (or opening the demo), everyone picks the state they're filming in before they see the app.
 import { NextResponse, type NextRequest } from 'next/server';
 import { DEMO_COOKIE } from '@/lib/server/session';
-import { HOME, isPublicPage } from '@/lib/site';
+import { isPublicPage } from '@/lib/site';
 import { supabaseForProxy } from '@/lib/server/supabase';
 import { STATE_COOKIE, STATE_COOKIE_OPTIONS, toStateCode } from '@/lib/states';
 
@@ -14,7 +14,7 @@ const PICKER = '/choose-state';
 const toPicker = (req: NextRequest) => {
   const { pathname, search } = req.nextUrl;
   const to = new URL(PICKER, req.url);
-  if (pathname !== '/') to.searchParams.set('next', pathname + search);
+  to.searchParams.set('next', pathname + search);
   return NextResponse.redirect(to);
 };
 
@@ -43,9 +43,7 @@ export async function proxy(req: NextRequest) {
   }
   const keep = (res: NextResponse) => { if (sb) for (const c of sb.response().cookies.getAll()) res.cookies.set(c); return res; };
 
-  if (loggedIn && authPage) return keep(NextResponse.redirect(new URL('/', req.url)));
-  // New visitors get the website's home page at "/"; the app's overview is there once they log in or open the demo.
-  if (!loggedIn && pathname === '/') return keep(NextResponse.rewrite(new URL(HOME, req.url)));
+  if (loggedIn && authPage) return keep(NextResponse.redirect(new URL('/overview', req.url)));
   if (!loggedIn && !authPage) {
     const to = new URL('/login', req.url);
     to.searchParams.set('next', pathname + search);

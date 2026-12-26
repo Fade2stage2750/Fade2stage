@@ -4,8 +4,8 @@ export const FOOT_NAV: [href: string, label: string][] = [['/how-it-works', 'How
 /** Pages search engines should list. /demo isn't one: it opens the app. */
 export const SITE_PAGES = [...SITE_NAV, ...FOOT_NAV].map(([href]) => href).filter((href) => href !== '/demo');
 
-/** The home page's own address. Visitors who aren't logged in also see it at "/", which is the app's overview for everyone else. */
-export const HOME = '/home';
+/** The main address is always the home page, for everyone. The app's dashboard is at /overview. */
+export const HOME = '/';
 
 const PUBLIC = [HOME, '/demo', ...SITE_PAGES, '/sitemap.xml', '/robots.txt', '/icon.svg'];
 export const isPublicPage = (path: string) => PUBLIC.includes(path) || path.startsWith('/blog/');

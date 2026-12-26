@@ -12,7 +12,7 @@ import type { Tx } from '@/lib/data';
 
 /** Sidebar links: [address, label, icon, section, group]. Group "credit" sits under its own heading. */
 export const NAV: [href: string, label: string, icon: LucideIcon, section: string, group: 'main' | 'credit'][] = [
-  ['/start', 'Start here', Flag, 'start', 'main'], ['/', 'Overview', LayoutDashboard, 'overview', 'main'],
+  ['/start', 'Start here', Flag, 'start', 'main'], ['/overview', 'Overview', LayoutDashboard, 'overview', 'main'],
   ['/transactions', 'Purchases', ArrowLeftRight, 'transactions', 'main'], ['/cards', 'Cards', CreditCard, 'cards', 'main'],
   ['/team', 'Team', Users, 'team', 'main'], ['/hiring', 'Crew hiring', UserPlus, 'hiring', 'main'], ['/buckets', 'Department budgets', Wallet, 'buckets', 'main'],
   ['/tax', 'Tax credit rules', ShieldCheck, 'tax', 'credit'], ['/reports', 'Reports', FileText, 'reports', 'credit'],
@@ -21,7 +21,7 @@ export const NAV: [href: string, label: string, icon: LucideIcon, section: strin
 /** The screen a path shows, used for flash banners and nav highlighting. */
 export function viewOf(path: string): string {
   const map: Record<string, string> = {
-    '/start': 'start', '/': 'overview', '/buckets': 'buckets', '/buckets/new': 'new-bucket', '/buckets/import': 'import-budget', '/cards': 'cards', '/cards/new': 'new-card',
+    '/start': 'start', '/overview': 'overview', '/buckets': 'buckets', '/buckets/new': 'new-bucket', '/buckets/import': 'import-budget', '/cards': 'cards', '/cards/new': 'new-card',
     '/cards/camera': 'camera-card', '/cards/camera/add-funds': 'add-funds', '/transactions': 'transactions',
     '/team': 'team', '/hiring': 'hiring', '/hiring/new': 'new-hire', '/tax': 'tax', '/reports': 'reports',
   };
@@ -44,7 +44,7 @@ export function Foot({ l, r = 'All amounts in USD' }: { l: string; r?: string })
   const router = useRouter();
   return (
     <div className="foot">
-      <span>{l} · <button onClick={() => { reset(); toast('Demo reset to the starting data'); router.push('/'); }}>Reset demo</button></span>
+      <span>{l} · <button onClick={() => { reset(); toast('Demo reset to the starting data'); router.push('/overview'); }}>Reset demo</button></span>
       <span>{r}</span>
     </div>
   );

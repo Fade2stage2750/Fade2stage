@@ -16,7 +16,7 @@ const PHASES: Phase[] = [
     key: 'prep', badge: 'PREP', chip: 'vio',
     subtitle: 'Set up your show, allocate department budgets, and get your crew ready to roll.',
     steps: [
-      { title: 'Fund Your Production', text: 'Deposit your production budget and upload your state tax credit approval letter (if you have one) to set up your show.', href: '/', link: 'See your production' },
+      { title: 'Fund Your Production', text: 'Deposit your production budget and upload your state tax credit approval letter (if you have one) to set up your show.', href: '/overview', link: 'See your production' },
       { title: 'Upload or Build Your Budget', text: 'Import your budget from Movie Magic (or any budgeting software) or build one directly on the platform. Your department buckets are created automatically so you can push funds to each department.', href: '/buckets/import', link: 'Upload your budget' },
       { title: 'Hire & Onboard Your Crew', text: 'Once your funds are settled, head to the Crews tab to send digital start paperwork and deal memos to your team.', href: '/hiring', link: 'Open crew hiring' },
       { title: 'Issue Production Cards', text: 'Once start paperwork is complete, issue Fade2stage cards to your department heads and key crew. Every swipe automatically flags which expenses qualify—and which don’t—for your tax credit, and cardholders can scan and upload receipts right after purchase.', href: '/cards/new', link: 'Issue a card' },
@@ -95,7 +95,7 @@ export default function Start() {
         <dl className="words words-grid">{Object.values(GLOSSARY).map(([w, d]) => <div key={w}><dt>{w}</dt><dd>{d}</dd></div>)}</dl>
       </div>
 
-      <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 16 }}>Already know your way around? <Link href="/">Go to the overview →</Link></p>
+      <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 16 }}>Already know your way around? <Link href="/overview">Go to the overview →</Link></p>
       <Foot l="ILLUSTRATIVE WORKSPACE · SAMPLE PRODUCTION DATA" r="Not legal or tax advice · The state film office decides every claim" />
     </>
   );
