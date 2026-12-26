@@ -5,6 +5,7 @@ import type { ReactNode } from 'react';
 import { ArrowLeftRight, CreditCard, FileText, Flag, LayoutDashboard, ShieldCheck, UserPlus, Users, Wallet, type LucideIcon } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useStore } from './Store';
+import { LogoMark } from './Logo';
 import { tagTxt, type Result } from '@/lib/rules';
 import { usd } from '@/lib/format';
 import type { Tx } from '@/lib/data';
@@ -68,7 +69,7 @@ export function useDone(view: string) {
 
 export const VCard = ({ kind, name, num, right }: { kind: string; name: string; num?: string; right: string }) => (
   <div className="vcard">
-    <div className="w">fade2stage</div><div className="k">{kind}</div>
+    <div className="w"><LogoMark />fade2stage</div><div className="k">{kind}</div>
     <div className="n">••••&nbsp; ••••&nbsp; •••• {num ? <em>{num}</em> : <>&nbsp;••••</>}</div>
     <div className="b"><span>{name}</span><span>{right}</span></div>
   </div>

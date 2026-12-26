@@ -3,7 +3,7 @@ import * as React from 'react';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
 
-export const badgeVariants = cva('inline-flex items-center gap-1.5 border px-2 pt-1 pb-0.5 font-mono text-[13px] leading-tight whitespace-nowrap', {
+export const badgeVariants = cva('inline-flex items-center gap-2 rounded-full border px-2 py-1 font-mono text-xs leading-none font-medium whitespace-nowrap', {
   variants: {
     variant: {
       default: 'border-transparent bg-primary text-primary-foreground',

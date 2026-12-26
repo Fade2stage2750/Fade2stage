@@ -59,4 +59,4 @@ export async function proxy(req: NextRequest) {
   return sb ? sb.response() : NextResponse.next();
 }
 
-export const config = { matcher: ['/((?!api/|_next/|favicon.ico|samples/).*)'] };
+export const config = { matcher: ['/((?!api/|_next/|favicon.ico|samples/|site/).*)'] };

@@ -1,34 +1,35 @@
 // Pieces shared by the public pages.
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { demoAction } from '@/app/(auth)/actions';
-import { HOME, SITE_NAV } from '@/lib/site';
+import { FOOT_NAV, HOME, SITE_NAV } from '@/lib/site';
+import Logo from './Logo';
 
-export const DemoLink = ({ children = 'View the demo, no account needed' }: { children?: ReactNode }) =>
-  <form action={demoAction}><button className="ref-link">{children}</button></form>;
+/** A plain link on purpose: /demo sets a cookie and opens the app, so it must not be loaded ahead of time. */
+export const DemoLink = ({ children = 'View the demo, no account needed', className = 'btn' }: { children?: ReactNode; className?: string }) =>
+  // eslint-disable-next-line @next/next/no-html-link-for-pages
+  <a href="/demo" className={className}>{children}</a>;
 
-/** Each page prints on its own paper colour, like call sheet revisions (see site.css). */
-export const PageHead = ({ title, paper, children }: { title: string; paper: 'blue' | 'green' | 'gold'; children: ReactNode }) =>
-  <section className="page-head" data-paper={paper}><h1>{title}</h1><p>{children}</p></section>;
+export const PageHead = ({ title, tag, children }: { title: string; tag?: string; children: ReactNode }) =>
+  <section className="page-head">{tag && <span className="chip">{tag}</span>}<h1>{title}</h1><p>{children}</p></section>;
 
 export const TryIt = ({ title }: { title: string }) => (
-  <section className="site-try">
-    <h2 className="big">{title}</h2>
-    <div className="ref-cta"><Link href="/signup" className="btn pri">Get started</Link><DemoLink>View the demo</DemoLink></div>
-  </section>
+  <section className="site-try"><div>
+    <h2>{title}</h2>
+    <div className="cta-row"><Link href="/signup" className="btn pri">Create Free Account →</Link><DemoLink>View the demo</DemoLink></div>
+  </div></section>
 );
 
 export const Questions = ({ items }: { items: { q: string; a: string }[] }) => (
   <section aria-labelledby="faq" className="ref-faq">
     <h2 id="faq">Questions</h2>
-    {items.map((f) => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}
+    <div className="panel">{items.map((f) => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
   </section>
 );
 
 export const SiteFooter = () => (
-  <footer className="site-foot">
-    <div><Link href={HOME} className="logo">fade2stage</Link><p>Production spend cards that track state film incentives as money is spent.</p></div>
-    <nav aria-label="Footer">{SITE_NAV.map(([href, label]) => <Link key={href} href={href}>{label}</Link>)}<Link href="/login">Log in</Link><DemoLink>View the demo</DemoLink></nav>
+  <footer className="site-foot"><div className="wrap">
+    <div><Logo href={HOME} /><p>Production spend cards that track state film incentives as money is spent.</p></div>
+    <nav aria-label="Footer">{[...SITE_NAV, ...FOOT_NAV].map(([href, label]) => href === '/demo' ? <DemoLink key={href} className="">{label}</DemoLink> : <Link key={href} href={href}>{label}</Link>)}<Link href="/login">Log in</Link></nav>
     <small>Fade2stage is in early access. Nothing here is legal or tax advice; the state film office decides every claim.</small>
-  </footer>
+  </div></footer>
 );

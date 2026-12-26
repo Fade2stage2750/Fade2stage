@@ -24,9 +24,9 @@ export default function CameraCard() {
         <div className="panel">
           <h2 style={{ marginBottom: 16 }}>Spending allowance</h2>
           <div className="three">
-            <div><small className="lbl">Remaining allowance</small><b style={{ display: 'block', fontSize: 26, fontFamily: 'var(--serif)', color: fz ? 'var(--faint)' : undefined, fontWeight: 500 }}>{usd(rem)}</b></div>
-            <div><small className="lbl">Total card limit</small><b style={{ display: 'block', fontSize: 26, fontFamily: 'var(--serif)', fontWeight: 500 }}>{usd(c.limit)}</b></div>
-            <div><small className="lbl">Spent on this card</small><b style={{ display: 'block', fontSize: 26, fontFamily: 'var(--serif)', fontWeight: 500 }}>{usd(c.spent)}</b></div>
+            <div><small className="lbl">Remaining allowance</small><b style={{ display: 'block', fontSize: 26, fontFamily: 'var(--mono)', letterSpacing: '-.04em', color: fz ? 'var(--faint)' : undefined, fontWeight: 500 }}>{usd(rem)}</b></div>
+            <div><small className="lbl">Total card limit</small><b style={{ display: 'block', fontSize: 26, fontFamily: 'var(--mono)', letterSpacing: '-.04em', fontWeight: 500 }}>{usd(c.limit)}</b></div>
+            <div><small className="lbl">Spent on this card</small><b style={{ display: 'block', fontSize: 26, fontFamily: 'var(--mono)', letterSpacing: '-.04em', fontWeight: 500 }}>{usd(c.spent)}</b></div>
           </div>
           <p style={{ fontSize: 13, color: 'var(--muted)', margin: '12px 0' }}>Remaining allowance is the card limit minus recorded spend. A frozen card cannot use this allowance.</p>
           <div style={{ display: 'flex', gap: 12, margin: '16px 0 20px', flexWrap: 'wrap' }}>

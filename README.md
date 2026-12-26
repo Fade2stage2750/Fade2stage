@@ -4,7 +4,7 @@ Fade2stage is a prototype of production spend cards that track state film incent
 
 The prototype covers card purchases only. Payroll and labor are not included yet.
 
-It is built with **Next.js** (React and TypeScript), styled with **Tailwind CSS**, **Shadcn UI** pieces (`src/components/shadcn/`) and **Lucide** icons. The website and the app share one look, a film call sheet: its colors and shared styles are in `src/app/globals.css`, and the website's own layout is in `src/app/(site)/site.css`. The original one-file version is kept in `prototype/index.html`.
+It is built with **Next.js** (React and TypeScript), styled with **Tailwind CSS**, **Shadcn UI** pieces (`src/components/shadcn/`) and **Lucide** icons. The website and the app share one look, Warm Studio Editorial: its colors and shared styles are in `src/app/globals.css`, and the website's own layout is in `src/app/(site)/site.css`. The original one-file version is kept in `prototype/index.html`.
 
 ## Run it
 
@@ -26,9 +26,12 @@ Other commands:
 ## What it does
 
 - **Accounts:** sign up, log in, log out and reset a forgotten password. Every page of the app needs a login or the demo.
-- **Website:** the public pages (home, how it works, film incentives, referrals, blog, about) live in `src/app/(site)/`; the menu is in `src/lib/site.ts` and blog posts are in `src/lib/posts.ts`.
+- **Website:** the public pages (home, how it works, incentives, referrals, blog, about) live in `src/app/(site)/`; the menu is in `src/lib/site.ts` and blog posts are in `src/lib/posts.ts`.
 - **Start here:** a five-step guide through the main job, for people new to production. Words with a dotted underline explain themselves when tapped (`src/lib/glossary.ts`). The demo and new accounts open here.
-- **Demo:** "View the demo" on the log in page opens the sample production without an account or a database.
+- **Incentives map:** which states have a program is listed in `src/lib/incentives.ts`; check it about twice a year. The waitlist needs `supabase/state_waitlist.sql` run once in Supabase.
+- **Blog pictures:** drawn in `src/components/PostCover.tsx`. To use a real photo, save it as `public/site/blog/<post address>.jpg` and rebuild.
+- **Hero photo:** the desert set is drawn in `src/components/HeroScene.tsx`. To use a real photo, save it as `public/site/hero.jpg` and rebuild.
+- **Demo:** `/demo`, or "View the demo" on the log in page, opens the sample production without an account or a database.
 - **Overview:** a one-line summary, four key numbers, the featured card (freeze or issue a card), a live **Needs you** list and the purchase list with a status for each.
 - **Team:** everyone with a production card, their department, card and spending.
 - **Crew hiring (preview):** online start packets for new hires. The steps live in `src/lib/hiring.ts`; sensitive forms (W-4, I-9, direct deposit, W-9) go to a payroll partner through the `PayrollPartner` interface there. When a partner is chosen, implement that interface with their API and swap it in for `DEMO_PARTNER`.

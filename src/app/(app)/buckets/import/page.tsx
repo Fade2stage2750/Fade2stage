@@ -31,26 +31,26 @@ function DepartmentCard({ d, grand }: { d: Department; grand: number }) {
   const items = open ? d.items : d.items.slice(0, SHOWN);
   return (
     <Card className="flex flex-col">
-      <CardHeader className="pb-3">
-        <div className="flex items-start justify-between gap-3">
+      <CardHeader className="pb-4">
+        <div className="flex items-start justify-between gap-4">
           <div className="min-w-0">
             <Badge variant="outline" className="mb-2 font-mono font-normal">{d.code}</Badge>
             <CardTitle>{d.name}</CardTitle>
           </div>
           <div className="text-right">
-            <div className="text-xl font-semibold tabular-nums">{usd(d.total)}</div>
+            <div className="text-xl font-mono font-medium tracking-tight">{usd(d.total)}</div>
             <div className="text-xs text-muted-foreground tabular-nums">{grand ? Math.round(d.total / grand * 100) : 0}% of budget</div>
           </div>
         </div>
-        <Progress className="mt-3" value={grand ? d.total / grand * 100 : 0} label={`${d.name} share of the budget`} barClassName="bg-foreground" />
+        <Progress className="mt-4" value={grand ? d.total / grand * 100 : 0} label={`${d.name} share of the budget`} barClassName="bg-foreground" />
       </CardHeader>
       <CardContent className="flex-1 pb-4">
         <ul className="m-0 list-none p-0 text-sm">
           {items.map((it, i) => (
-            <li key={i} className="flex items-baseline gap-3 border-t border-border py-2">
+            <li key={i} className="flex items-baseline gap-4 border-t border-border py-2">
               <span className="w-11 shrink-0 font-mono text-xs text-muted-foreground">{it.account}</span>
               <span className="min-w-0 flex-1 break-words text-foreground">{it.description}</span>
-              <span className="shrink-0 tabular-nums text-foreground">{usd(it.total)}</span>
+              <span className="shrink-0 font-mono text-xs text-foreground">{usd(it.total)}</span>
             </li>
           ))}
         </ul>
@@ -103,7 +103,7 @@ export default function ImportBudgetPage() {
   const drop = (e: DragEvent) => { e.preventDefault(); setOver(false); load(e.dataTransfer.files[0]); };
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       <Link href="/buckets" className="text-sm text-muted-foreground no-underline hover:text-foreground">← Department budgets</Link>
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
@@ -116,8 +116,8 @@ export default function ImportBudgetPage() {
       {!result && (
         <label
           onDragOver={e => { e.preventDefault(); setOver(true); }} onDragLeave={() => setOver(false)} onDrop={drop}
-          className={cn('flex cursor-pointer flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed px-6 py-14 text-center transition-colors',
-            over ? 'border-foreground bg-good-fill' : 'border-foreground bg-card hover:border-foreground')}>
+          className={cn('flex cursor-pointer flex-col items-center justify-center gap-4 rounded-xl border-2 border-dashed px-6 py-14 text-center transition-colors',
+            over ? 'border-teal bg-good-fill' : 'border-foreground bg-card hover:border-teal')}>
           <span className="flex size-12 items-center justify-center rounded-full bg-muted"><Upload className="size-5 text-foreground" aria-hidden /></span>
           <span className="text-base font-medium text-foreground">{busy ? 'Reading your file…' : 'Drag your budget file here, or click to choose one'}</span>
           <span className="text-sm text-muted-foreground">For example, a Movie Magic export · .csv, .xlsx or .xml · up to 10 MB</span>
@@ -127,13 +127,13 @@ export default function ImportBudgetPage() {
       {!result && (
         <p className="m-0 text-sm text-muted-foreground">No file handy? <button className="cursor-pointer border-0 bg-transparent p-0 text-foreground underline underline-offset-2" onClick={trySample}>Try the sample budget</button>, a Desert Bloom budget with standard 4-digit codes.</p>
       )}
-      {error && <div role="alert" className="rounded-lg border border-foreground bg-bad-fill px-4 py-3 text-sm text-bad">{error}</div>}
+      {error && <div role="alert" className="rounded-lg border border-transparent bg-bad-fill px-4 py-4 text-sm text-bad">{error}</div>}
 
       {result && (
         <>
           <Card className="p-4">
             <div className="flex flex-wrap items-center justify-between gap-4">
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-4">
                 <span className="flex size-10 items-center justify-center rounded-lg bg-good-fill"><FileSpreadsheet className="size-5 text-good" aria-hidden /></span>
                 <div>
                   <div className="text-sm font-medium text-foreground">{result.file}</div>
@@ -141,7 +141,7 @@ export default function ImportBudgetPage() {
                 </div>
               </div>
               <div className="flex items-center gap-6">
-                <div className="text-right"><div className="text-xs text-muted-foreground">Total budget</div><div className="font-serif text-[34px] leading-none font-medium">{usd(result.total)}</div></div>
+                <div className="text-right"><div className="text-xs text-muted-foreground">Total budget</div><div className="font-mono text-[28px] leading-tight font-medium tracking-[-0.04em]">{usd(result.total)}</div></div>
                 <Button variant="outline" onClick={() => { setResult(null); setError(''); }}><RotateCcw aria-hidden />Import another file</Button>
               </div>
             </div>

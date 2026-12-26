@@ -1,11 +1,13 @@
 // Blog posts, newest first. To add one, add it to the top of this list; its page and the sitemap update on their own.
 export type Block = { h: string } | { p: string } | { list: string[] };
-export type Post = { slug: string; title: string; summary: string; date: string; body: Block[] };
+export type Post = { slug: string; title: string; summary: string; date: string; topic: string; art: 'credit' | 'purchase' | 'wrap'; featured?: boolean; body: Block[] };
 
 export const POSTS: Post[] = [
   {
     slug: 'why-a-las-vegas-purchase-might-not-count',
     title: 'Why a Las Vegas purchase might not count',
+    topic: 'Nevada',
+    art: 'purchase',
     summary: 'You bought it in Nevada, for a film shooting in Nevada. It can still earn nothing back. Here’s why.',
     date: '2026-12-25',
     body: [
@@ -24,6 +26,9 @@ export const POSTS: Post[] = [
   {
     slug: 'what-is-a-film-tax-credit',
     title: 'What is a film tax credit?',
+    topic: 'Start here',
+    art: 'credit',
+    featured: true, // the large post at the top of the blog
     summary: 'A plain-language guide for anyone new to production, with a simple example.',
     date: '2026-12-25',
     body: [
@@ -41,6 +46,8 @@ export const POSTS: Post[] = [
   {
     slug: 'five-habits-for-an-easier-wrap',
     title: 'Five habits for an easier wrap',
+    topic: 'On set',
+    art: 'wrap',
     summary: 'Small things to do during prep and production, so wrap isn’t spent chasing receipts.',
     date: '2026-12-25',
     body: [
@@ -60,4 +67,6 @@ export const POSTS: Post[] = [
 ];
 
 export const postBySlug = (slug: string) => POSTS.find((p) => p.slug === slug);
+/** Reading time at about 200 words a minute. */
+export const minutes = ({ body }: Post) => Math.max(1, Math.round(body.map((b) => ('h' in b ? b.h : 'p' in b ? b.p : b.list.join(' '))).join(' ').split(/\s+/).length / 200));
 export const postDate = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });

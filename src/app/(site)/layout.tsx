@@ -4,5 +4,5 @@ import SiteHeader from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteParts';
 
 export default function SiteLayout({ children }: { children: ReactNode }) {
-  return <div className="site"><SiteHeader /><div className="sheet"><main>{children}</main><SiteFooter /></div></div>;
+  return <div className="site"><SiteHeader /><main>{children}</main><SiteFooter /></div>;
 }

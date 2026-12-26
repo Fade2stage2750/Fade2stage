@@ -1,8 +1,10 @@
 'use server';
+import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { NO_AUTH, authMessage, checkSignup, safeNext, type FormErrors } from '@/lib/server/accounts';
 import { endDemo, forgetFilmState, startDemo, stopSession } from '@/lib/server/session';
 import { siteUrl, supabase } from '@/lib/server/supabase';
+import { STATE_COOKIE, STATE_COOKIE_OPTIONS, toStateCode } from '@/lib/states';
 
 export type AuthState = { err: FormErrors; name?: string; email?: string; confirm?: boolean };
 const text = (f: FormData, k: string) => { const v = f.get(k); return typeof v === 'string' ? v : ''; };
@@ -27,8 +29,9 @@ export async function signupAction(_: AuthState, form: FormData): Promise<AuthSt
   if (Object.keys(err).length) return { err, ...back };
   const sb = await supabase();
   if (!sb) return { err: { form: NO_AUTH }, ...back };
-  const next = landing(form);
-  const { data, error } = await sb.auth.signUp({ email: f.email, password: f.password, options: { data: { name: f.name }, emailRedirectTo: await callback(next) } });
+  const next = landing(form), state = toStateCode(form.get('state'));
+  // Someone who came from the incentives map already picked their state. It's kept on the account, so they aren't asked again.
+  const { data, error } = await sb.auth.signUp({ email: f.email, password: f.password, options: { data: { name: f.name, ...(state && { film_state: state }) }, emailRedirectTo: await callback(next) } });
   if (error) return { err: error.code === 'weak_password' ? { password: explain('Sign up', error) } : { form: explain('Sign up', error) }, ...back };
   // With "Confirm email" on in Supabase, there's no session until they open the email. The answer is the same
   // whether or not the email already had an account, so the form doesn't reveal who has signed up.
@@ -59,6 +62,8 @@ export async function googleAction(form: FormData) {
     if (error) explain('Google sign-in', error);
     redirect('/login?error=google');
   }
+  const state = toStateCode(form.get('state'));
+  if (state) (await cookies()).set(STATE_COOKIE, state, STATE_COOKIE_OPTIONS);
   redirect(data.url);
 }
 

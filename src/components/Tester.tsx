@@ -119,7 +119,7 @@ export default function Tester() {
         <div>
           <div style={{ border: 'var(--rule)', padding: 20, background: big[2], marginBottom: 14 }} aria-live="polite">
             <div className="lbl">RESULT</div>
-            <b style={{ display: 'block', fontSize: 30, fontFamily: 'var(--serif)', fontWeight: 500, color: big[1], margin: '4px 0' }}>{big[0]}{r.tag !== 'REVIEW' && <span className="code" style={{ fontSize: 16 }}> {r.tag}</span>}</b>
+            <b style={{ display: 'block', fontSize: 30, fontFamily: 'var(--mono)', letterSpacing: '-.04em', fontWeight: 500, color: big[1], margin: '4px 0' }}>{big[0]}{r.tag !== 'REVIEW' && <span className="code" style={{ fontSize: 16 }}> {r.tag}</span>}</b>
             <div style={{ fontSize: 13 }}>{r.tag === 'QE' ? <>Estimated credit <b>{usd(r.credit, 2)}</b> on {usd(+t.amt || 0, 2)}</> : r.tag === 'NQ' ? `No credit on ${usd(+t.amt || 0, 2)}` : 'No credit until a reviewer resolves it'}</div>
             <p style={{ fontSize: 13, margin: '10px 0 0', color: 'var(--ink)' }}><b style={{ fontWeight: 600 }}>Why:</b> {why ? why.d : 'every rule for this budget code passed.'}</p>
           </div>

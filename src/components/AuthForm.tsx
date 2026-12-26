@@ -2,6 +2,7 @@
 // The sign up and log in form. The server does the checking; this shows the result.
 import Link from 'next/link';
 import { useActionState, useState } from 'react';
+import type { FilmState } from '@/lib/states';
 import { demoAction, googleAction, loginAction, signupAction, type AuthState } from '@/app/(auth)/actions';
 
 /** Google's "G" mark, as Google's sign-in button guidelines ask. */
@@ -14,7 +15,7 @@ const GoogleMark = () => (
   </svg>
 );
 
-export default function AuthForm({ mode, next, notice, error, ready }: { mode: 'login' | 'signup'; next: string; notice?: string; error?: string; ready: boolean }) {
+export default function AuthForm({ mode, next, notice, error, ready, state }: { mode: 'login' | 'signup'; next: string; state?: FilmState; notice?: string; error?: string; ready: boolean }) {
   const signup = mode === 'signup';
   const [st, action, busy] = useActionState<AuthState, FormData>(signup ? signupAction : loginAction, { err: {} });
   const [show, setShow] = useState(false);
@@ -39,6 +40,7 @@ export default function AuthForm({ mode, next, notice, error, ready }: { mode: '
       {notice && !formError && <div className="banner" role="status">{notice}</div>}
       {formError && <div className="banner bad" role="alert">{formError}</div>}
       <input type="hidden" name="next" value={next} />
+      {state && <><input type="hidden" name="state" value={state.code} /><span className="chip auth-state">Filming in {state.name}</span></>}
       <button className="btn google" formAction={googleAction} formNoValidate disabled={!ready}><GoogleMark />Continue with Google</button>
       <div className="or" aria-hidden="true"><span>or with your email</span></div>
       {signup && (

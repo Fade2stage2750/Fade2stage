@@ -66,7 +66,7 @@ export default function NewBucket() {
           <div className="panel">
             <h2 style={{ marginBottom: 16 }}>Budget preview</h2>
             <div className="lbl" style={{ color: 'var(--vio)', textTransform: 'uppercase' }}>{NB.name || 'New budget'}</div>
-            <b style={{ display: 'block', fontSize: 34, fontFamily: 'var(--serif)', fontWeight: 500 }}>{usd(a)}</b>
+            <b style={{ display: 'block', fontSize: 34, fontFamily: 'var(--mono)', letterSpacing: '-.04em', fontWeight: 500 }}>{usd(a)}</b>
             <p style={{ fontSize: 13, color: 'var(--muted)', margin: '0 0 12px' }}>Available immediately after creation</p>
             <div className="kv"><span>Cards assigned</span><b>0</b></div>
             <div className="kv"><span>Spent so far</span><b>$0</b></div>
