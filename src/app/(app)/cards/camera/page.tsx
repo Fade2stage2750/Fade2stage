@@ -24,11 +24,11 @@ export default function CameraCard() {
         <div className="panel">
           <h2 style={{ marginBottom: 16 }}>Spending allowance</h2>
           <div className="three">
-            <div><small className="lbl">Remaining allowance</small><b style={{ display: 'block', fontSize: 26, color: fz ? 'var(--faint)' : 'var(--vio)', fontWeight: 600 }}>{usd(rem)}</b></div>
-            <div><small className="lbl">Total card limit</small><b style={{ display: 'block', fontSize: 26, fontWeight: 600 }}>{usd(c.limit)}</b></div>
-            <div><small className="lbl">Spent on this card</small><b style={{ display: 'block', fontSize: 26, fontWeight: 600 }}>{usd(c.spent)}</b></div>
+            <div><small className="lbl">Remaining allowance</small><b style={{ display: 'block', fontSize: 26, fontFamily: 'var(--serif)', color: fz ? 'var(--faint)' : undefined, fontWeight: 500 }}>{usd(rem)}</b></div>
+            <div><small className="lbl">Total card limit</small><b style={{ display: 'block', fontSize: 26, fontFamily: 'var(--serif)', fontWeight: 500 }}>{usd(c.limit)}</b></div>
+            <div><small className="lbl">Spent on this card</small><b style={{ display: 'block', fontSize: 26, fontFamily: 'var(--serif)', fontWeight: 500 }}>{usd(c.spent)}</b></div>
           </div>
-          <p style={{ fontSize: 11, color: 'var(--muted)', margin: '12px 0' }}>Remaining allowance is the card limit minus recorded spend. A frozen card cannot use this allowance.</p>
+          <p style={{ fontSize: 13, color: 'var(--muted)', margin: '12px 0' }}>Remaining allowance is the card limit minus recorded spend. A frozen card cannot use this allowance.</p>
           <div style={{ display: 'flex', gap: 12, margin: '16px 0 20px', flexWrap: 'wrap' }}>
             <button className="btn" onClick={freeze}>{fz ? 'Unfreeze card' : 'Freeze card'}</button>
             <Link className="btn pri" href="/cards/camera/add-funds">+ Add funds</Link>
@@ -39,21 +39,21 @@ export default function CameraCard() {
             <div className="kv"><span>Department budget</span><b>{usd(b.alloc)}</b></div>
             <div className="kv"><span>Spent from the budget</span><b>{usd(b.spent)}</b></div>
             <div className="kv"><span>Left in budget</span><b>{usd(b.alloc - b.spent)}</b></div>
-            <p style={{ margin: '6px 0 0', fontSize: 11 }}>A card allowance isn’t separate money. Only real purchases reduce the budget.</p>
+            <p style={{ margin: '6px 0 0', fontSize: 13 }}>A card allowance isn’t separate money. Only real purchases reduce the budget.</p>
           </div>
           <h3>Recent card activity</h3>
           <div className="kv" style={{ alignItems: 'center' }}>
-            <span style={{ color: 'var(--ink)' }}>Vegas Film Gear<small style={{ display: 'block', color: 'var(--muted)', fontSize: 11 }}>Today, 10:42 AM · Camera / 2700-18 Camera Rentals</small></span>
+            <span style={{ color: 'var(--ink)' }}>Vegas Film Gear<small style={{ display: 'block', color: 'var(--muted)', fontSize: 13 }}>Today, 10:42 AM · Camera / 2700-18 Camera Rentals</small></span>
             <b>$4,850.00 &nbsp;<Link className="chip" href="/transactions/vfg">Counts · 15%<span className="code"> QE</span></Link></b>
           </div>
-          <div className="note" style={{ marginTop: 14, padding: '14px 16px' }}><b style={{ fontSize: 13 }}>Freeze is reversible. Your records stay intact.</b><p style={{ fontSize: 11, margin: 0 }}>Use Unfreeze card to allow spending again. The card number, budget and limits stay the same.</p></div>
+          <div className="note" style={{ marginTop: 14, padding: '14px 16px' }}><b style={{ fontSize: 13 }}>Freeze is reversible. Your records stay intact.</b><p style={{ fontSize: 13, margin: 0 }}>Use Unfreeze card to allow spending again. The card number, budget and limits stay the same.</p></div>
         </div>
         <div>
           <VCard kind="Camera · virtual debit" name="Alex Morgan" num="4821" right={fz ? 'Frozen' : 'Active'} />
           <div className="panel">
-            <h2 style={{ fontSize: 16, marginBottom: 12 }}>Always-on safeguards</h2>
-            <p style={{ fontSize: 12, color: 'var(--muted)', margin: 0 }}>• Purchases cannot exceed remaining card allowance.<br />• The Camera budget must have enough money left.<br />• The state’s purchase checks stay on.<br />• Freezing blocks new purchases only.</p>
-            <p style={{ fontSize: 11, color: 'var(--muted)', margin: '14px 0 0' }}>This workflow manages the existing Camera card. It does not change other department cards.</p>
+            <h2 style={{ fontSize: 21, marginBottom: 12 }}>Always-on safeguards</h2>
+            <p style={{ fontSize: 13, color: 'var(--muted)', margin: 0 }}>• Purchases cannot exceed remaining card allowance.<br />• The Camera budget must have enough money left.<br />• The state’s purchase checks stay on.<br />• Freezing blocks new purchases only.</p>
+            <p style={{ fontSize: 13, color: 'var(--muted)', margin: '14px 0 0' }}>This workflow manages the existing Camera card. It does not change other department cards.</p>
           </div>
         </div>
       </div>

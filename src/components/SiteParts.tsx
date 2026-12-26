@@ -7,11 +7,12 @@ import { HOME, SITE_NAV } from '@/lib/site';
 export const DemoLink = ({ children = 'View the demo, no account needed' }: { children?: ReactNode }) =>
   <form action={demoAction}><button className="ref-link">{children}</button></form>;
 
-export const PageHead = ({ title, children }: { title: string; children: ReactNode }) =>
-  <section className="scene page-head"><h1>{title}</h1><p>{children}</p></section>;
+/** Each page prints on its own paper colour, like call sheet revisions (see site.css). */
+export const PageHead = ({ title, paper, children }: { title: string; paper: 'blue' | 'green' | 'gold'; children: ReactNode }) =>
+  <section className="page-head" data-paper={paper}><h1>{title}</h1><p>{children}</p></section>;
 
 export const TryIt = ({ title }: { title: string }) => (
-  <section className="scene site-try">
+  <section className="site-try">
     <h2 className="big">{title}</h2>
     <div className="ref-cta"><Link href="/signup" className="btn pri">Get started</Link><DemoLink>View the demo</DemoLink></div>
   </section>

@@ -61,7 +61,7 @@ export default function Buckets() {
       </div>
       <div className="note" style={{ display: 'flex', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap' }}>
         <div><b style={{ fontSize: 13, marginBottom: 4 }}>Your budget stays in control</b><p style={{ margin: 0 }}>Each card spends from its department’s budget. the state’s incentive rules still check every purchase.</p></div>
-        <span style={{ fontSize: 12, color: 'var(--vio)' }}>Department budgets can’t add up to more than $2,400,000</span>
+        <span style={{ fontSize: 13, color: 'var(--vio)' }}>Department budgets can’t add up to more than $2,400,000</span>
       </div>
       <Foot l="ILLUSTRATIVE WORKSPACE · SAMPLE PRODUCTION DATA" r={`All amounts in USD · ${PRODUCTION.program}`} />
     </>

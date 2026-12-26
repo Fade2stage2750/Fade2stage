@@ -21,18 +21,18 @@ export default function Cards() {
     side = <>
       <VCard kind={`${b.name} · not active yet`} name={last.name} right="Debit" />
       <div className="note"><b style={{ fontSize: 17 }}>{first}’s card isn’t active yet.</b><p style={{ margin: 0 }}>{b.name} · {usd(last.limit)} total limit<br />{usd(last.per)} maximum per purchase<br />Left in budget: {usd(b.alloc - b.spent)}</p><Link className="btn pri" href="/buckets" style={{ marginTop: 14 }}>View {b.name} bucket →</Link></div>
-      <div className="panel"><h2 style={{ fontSize: 15 }}>The card is not ready to spend yet.</h2><p style={{ fontSize: 11, color: 'var(--muted)', margin: '10px 0 0' }}>Card access remains pending until {first} completes activation. This prototype simulates the creation state; no real card or email is sent.</p></div>
+      <div className="panel"><h2 style={{ fontSize: 21 }}>The card is not ready to spend yet.</h2><p style={{ fontSize: 13, color: 'var(--muted)', margin: '10px 0 0' }}>Card access remains pending until {first} completes activation. This prototype simulates the creation state; no real card or email is sent.</p></div>
     </>;
   } else if (ready && nb) {
     side = <>
       <VCard kind="Production spend" name="Desert Bloom" right="Debit" />
       <div className="note"><b style={{ fontSize: 17 }}>{nb.name} is ready for its first card.</b><p>The new budget has {usd(nb.alloc)} available and no cards assigned. Give someone a card to spend it.</p><Link className="btn pri" href="/cards/new" onClick={() => update(s => { s.nc = ncDefault(s, nb.id); })} style={{ marginTop: 8 }}>Issue {nb.name} card</Link></div>
-      <div className="panel"><h2 style={{ fontSize: 15 }}>From issue to first purchase</h2><p style={{ fontSize: 11, color: 'var(--muted)', margin: '10px 0 0' }}>1. Choose a cardholder and budget.<br />2. Set total and per-purchase limits.<br />3. Review the setup and issue the card.<br /><br />New cards remain pending until the cardholder completes activation.</p></div>
+      <div className="panel"><h2 style={{ fontSize: 21 }}>From issue to first purchase</h2><p style={{ fontSize: 13, color: 'var(--muted)', margin: '10px 0 0' }}>1. Choose a cardholder and budget.<br />2. Set total and per-purchase limits.<br />3. Review the setup and issue the card.<br /><br />New cards remain pending until the cardholder completes activation.</p></div>
     </>;
   } else {
     side = <>
       <VCard kind="Camera · virtual debit" name="Alex Morgan" num="4821" right={S.cam.frozen ? 'Frozen' : 'Active'} />
-      <div className="panel"><h2 style={{ fontSize: 16 }}>Camera purchases, under control.</h2><p style={{ fontSize: 12, color: 'var(--muted)', margin: '10px 0 16px' }}>Pause purchases instantly, reopen spending, or increase the card allowance without changing your production budget.</p><Link className="btn pri" href="/cards/camera">Open Camera card</Link></div>
+      <div className="panel"><h2 style={{ fontSize: 21 }}>Camera purchases, under control.</h2><p style={{ fontSize: 13, color: 'var(--muted)', margin: '10px 0 16px' }}>Pause purchases instantly, reopen spending, or increase the card allowance without changing your production budget.</p><Link className="btn pri" href="/cards/camera">Open Camera card</Link></div>
     </>;
   }
 
@@ -52,7 +52,7 @@ export default function Cards() {
       <div className="two wide">
         <div className="panel">
           <div className="ph"><h2>Production cards</h2><span className="lbl">DESERT BLOOM · USD</span></div>
-          <p style={{ fontSize: 12, color: 'var(--muted)', margin: '-4px 0 16px' }}>Cards spend from their department’s budget. Card limits don’t add money to the production.</p>
+          <p style={{ fontSize: 13, color: 'var(--muted)', margin: '-4px 0 16px' }}>Cards spend from their department’s budget. Card limits don’t add money to the production.</p>
           <div className="scroll"><table className="stack"><thead><tr><th>CARDHOLDER / CARD</th><th><Term k="bucket">BUCKET</Term></th><th>TOTAL CARD LIMIT</th><th>STATUS</th></tr></thead><tbody>
             {S.issued.map((ic, i) => (
               <tr key={'i' + i} className={sel && i === 0 ? 'sel' : undefined}>
@@ -74,7 +74,7 @@ export default function Cards() {
               );
             })}
           </tbody></table></div>
-          <div className="row" style={{ marginTop: 14, fontSize: 11 }}><span className="m">Showing {5 + S.issued.length} of {c.total} production cards</span><span className="m">Sample card register</span></div>
+          <div className="row" style={{ marginTop: 14, fontSize: 13 }}><span className="m">Showing {5 + S.issued.length} of {c.total} production cards</span><span className="m">Sample card register</span></div>
         </div>
         <div>{side}</div>
       </div>

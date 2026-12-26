@@ -13,12 +13,13 @@ Fade2stage is a prototype, so it stays below 1.0.0 for now. Under Semantic Versi
 ## [Unreleased]
 
 ### Changed
+- The app, log in, sign up and the state picker now share the website’s film call sheet look instead of the dark theme. Each part of the app has its own paper color: Start here and Overview lavender, purchases yellow, cards gold, people green, budgets blue and tax credit pink.
 - Accounts now use Supabase Auth. Sign up, log in, log out and password reset work through Supabase, which sends the confirmation and reset emails.
 - Start here is now “Welcome to Fade2stage”: six steps across the production lifecycle in three phases (Prep, Production, Wrap), each with a link to where it happens. The hands-on sample tour and the word list are still there, below the phases. Step 5 explains the colors: green qualifies, yellow needs review, red does not qualify.
 - Purchases that don’t qualify, and rules that never qualify, now show in red everywhere (the Purchases list and the rulebook used grey).
 
 ### Added
-- A public website: home page, How it works, Film incentives, About and a blog with three posts, with a shared menu and footer and a desert film-set scene (public/site). New visitors see the home page at the main address; people who are logged in or in the demo still get the app there. Also adds a tab icon, a sitemap and a robots file.
+- A public website: home page, How it works, Film incentives, About and a blog with three posts, with a shared menu and footer, designed like a film call sheet (src/app/(site)/site.css). Film incentives opens with a US map; clicking Nevada, in green, opens the sign-up page. New visitors see the home page at the main address; people who are logged in or in the demo still get the app there. Also adds a tab icon, a sitemap and a robots file.
 - Referral page at /referrals for line producers and UPMs: payout tiers, a budget slider, a partner application form and questions. Applications are saved to a Supabase table that the website can add to but not read (supabase/referral_applications.sql).
 - Continue with Google on the log in and sign up pages (turned on in Supabase).
 - “Where are you filming?”: after logging in or opening the demo, people pick their state (Nevada or Texas) before the app opens. The sidebar shows the state and links back to the picker to change it. Logged-in users keep their choice on their account. Texas is an option only: its rules aren’t added yet, so a banner explains that the sample still uses Nevada’s rules.

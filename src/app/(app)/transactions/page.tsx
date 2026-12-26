@@ -33,7 +33,7 @@ export default function Transactions() {
         <div className="filters" style={{ flexWrap: 'wrap' }}>
           {filters.map(([k, label]) => <button key={k} className={f === k ? 'on' : ''} onClick={() => update(s => { s.txf = k; })}>{label}</button>)}
         </div>
-        <p style={{ fontSize: 12, color: 'var(--muted)', margin: '0 0 14px' }}>Open any purchase to attach its receipt and see which of the state’s rules it passed. {q ? 'Desert Light Rentals has been sent for review.' : 'Desert Light Rentals needs a receipt so a reviewer can assess it.'}</p>
+        <p style={{ fontSize: 13, color: 'var(--muted)', margin: '0 0 14px' }}>Open any purchase to attach its receipt and see which of the state’s rules it passed. {q ? 'Desert Light Rentals has been sent for review.' : 'Desert Light Rentals needs a receipt so a reviewer can assess it.'}</p>
         <div className="scroll"><table className="stack"><thead><tr><th>SELLER / DATE</th><th>DEPARTMENT / <Term k="budget-line">BUDGET CODE</Term></th><th className="num">AMOUNT</th><th><Term k="tag">COUNTS FOR NEVADA?</Term></th><th className="num"><Term k="credit">EST. CREDIT</Term></th><th><Term k="receipt">RECEIPT</Term></th><th>REVIEW STATUS</th></tr></thead><tbody>
           {rows.length ? rows.map(({ x, r }) => {
             const st = x.exc ? (q ? ['Sent for review', 'var(--vio)'] : ['Action needed', 'var(--warn)']) : r.tag === 'NQ' ? ['Not required · NQ', 'var(--muted)'] : ['Not required', 'var(--muted)'];
@@ -51,7 +51,7 @@ export default function Transactions() {
           }) : <tr><td colSpan={7} style={{ color: 'var(--muted)', padding: '24px 12px' }}>No purchases in this view.</td></tr>}
         </tbody></table></div>
         <div className="legend">COUNTS FOR NEVADA? <span className="chip">Counts · 15%<span className="code"> QE</span></span><span className="chip warn">Needs review</span><span className="chip bad">Doesn’t count<span className="code"> NQ</span></span></div>
-        <p style={{ fontSize: 11, color: 'var(--muted)', margin: 0 }}>Counts (QE): the purchase qualifies and came from a Nevada business. Doesn’t count (NQ): the purchase still goes through, but nothing comes back for it. The state makes the final decision.</p>
+        <p style={{ fontSize: 13, color: 'var(--muted)', margin: 0 }}>Counts (QE): the purchase qualifies and came from a Nevada business. Doesn’t count (NQ): the purchase still goes through, but nothing comes back for it. The state makes the final decision.</p>
       </div>
       <div className="three" style={{ marginTop: 24 }}>
         {[['01  Capture the purchase', 'The card purchase gives the seller and amount; the card’s setup adds the production, department and budget code.'],

@@ -63,6 +63,6 @@ export const RcPanel = ({ x }: { x: Tx }) => (
   <div className="panel">
     <div className="ph"><h2>Receipt</h2><RcChip x={x} /></div>
     <RcBox x={x} />
-    <p style={{ fontSize: 11, color: 'var(--muted)', margin: '12px 0 0' }}>The receipt is the evidence a reviewer uses for this purchase: vendor name and address, what was bought, and the total. In this prototype it stays in your browser window only.</p>
+    <p style={{ fontSize: 13, color: 'var(--muted)', margin: '12px 0 0' }}>The receipt is the evidence a reviewer uses for this purchase: vendor name and address, what was bought, and the total. In this prototype it stays in your browser window only.</p>
   </div>
 );

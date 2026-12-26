@@ -25,7 +25,7 @@ export default function AccountMenu({ user }: { user: ShellUser }) {
     <div className="acct" ref={box}>
       <button className="who" ref={btn} aria-expanded={open} onClick={() => setOpen(!open)}>
         <span><span className="nm">{user.name}</span><small>Production workspace</small></span>
-        <ChevronDown className="size-4 text-zinc-500" aria-hidden />
+        <ChevronDown className="size-4 text-muted-foreground" aria-hidden />
       </button>
       {open && <div className="acct-menu"><b>{user.name}</b><small>{user.email}</small><LogoutButton className="btn" demo={user.demo} /></div>}
     </div>

@@ -91,11 +91,11 @@ export default function Start() {
 
       <div className="panel">
         <h2>Words to know</h2>
-        <p style={{ fontSize: 12, color: 'var(--muted)', margin: '4px 0 12px' }}>Anywhere in the app, a word with a dotted underline explains itself when you tap it.</p>
+        <p style={{ fontSize: 13, color: 'var(--muted)', margin: '4px 0 12px' }}>Anywhere in the app, a word with a dotted underline explains itself when you tap it.</p>
         <dl className="words words-grid">{Object.values(GLOSSARY).map(([w, d]) => <div key={w}><dt>{w}</dt><dd>{d}</dd></div>)}</dl>
       </div>
 
-      <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 16 }}>Already know your way around? <Link href="/">Go to the overview →</Link></p>
+      <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 16 }}>Already know your way around? <Link href="/">Go to the overview →</Link></p>
       <Foot l="ILLUSTRATIVE WORKSPACE · SAMPLE PRODUCTION DATA" r="Not legal or tax advice · The state film office decides every claim" />
     </>
   );

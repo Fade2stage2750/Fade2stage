@@ -59,19 +59,19 @@ export default function NewBucket() {
           </div>
           <h3>03 &nbsp;Spending safeguards</h3>
           <ul className="check"><li>Stop the card when the budget runs out</li><li>Check every purchase against the state’s incentive rules</li></ul>
-          <p style={{ fontSize: 11, color: 'var(--muted)', margin: 0 }}>Cards can be assigned after creation. No cards will be issued or moved by this transfer.</p>
+          <p style={{ fontSize: 13, color: 'var(--muted)', margin: 0 }}>Cards can be assigned after creation. No cards will be issued or moved by this transfer.</p>
           <div className="actions"><Link className="btn" href="/buckets">Cancel</Link><button className="btn pri" type="submit">Create budget</button></div>
         </form>
         <div>
           <div className="panel">
             <h2 style={{ marginBottom: 16 }}>Budget preview</h2>
             <div className="lbl" style={{ color: 'var(--vio)', textTransform: 'uppercase' }}>{NB.name || 'New budget'}</div>
-            <b style={{ display: 'block', fontSize: 34, fontWeight: 600 }}>{usd(a)}</b>
-            <p style={{ fontSize: 11, color: 'var(--muted)', margin: '0 0 12px' }}>Available immediately after creation</p>
+            <b style={{ display: 'block', fontSize: 34, fontFamily: 'var(--serif)', fontWeight: 500 }}>{usd(a)}</b>
+            <p style={{ fontSize: 13, color: 'var(--muted)', margin: '0 0 12px' }}>Available immediately after creation</p>
             <div className="kv"><span>Cards assigned</span><b>0</b></div>
             <div className="kv"><span>Spent so far</span><b>$0</b></div>
             <div className="kv"><span>Transferred from</span><b>{s.name}</b></div>
-            <div className="note ok" style={{ marginTop: 12, padding: 14 }}><b style={{ fontSize: 13 }}>Production budget stays at $2,400,000</b><p style={{ fontSize: 11, margin: 0 }}>No new money is added. Past spending and cards stay where they are.</p></div>
+            <div className="note ok" style={{ marginTop: 12, padding: 14 }}><b style={{ fontSize: 13 }}>Production budget stays at $2,400,000</b><p style={{ fontSize: 13, margin: 0 }}>No new money is added. Past spending and cards stay where they are.</p></div>
           </div>
           <div className="note"><b>Ready for the department’s first take.</b><p>After creating this budget, give the {NB.name || 'new'} team cards so they can spend it.</p></div>
         </div>

@@ -78,7 +78,7 @@ export default function Referrals() {
 
   return (
     <>
-        <section className="scene page-head">
+        <section className="page-head" data-paper="yellow">
           <span className="chip vio">Founding Production Partner</span>
           <h1>Earn a $1,000 Base Payout + 3% Profit Bonus for Every Production You Bring to Fade2stage.</h1>
           <p>Built for Line Producers and UPMs who track state film incentives as money is spent. Introduce peer productions that run on Fade2stage from prep through wrap and earn a guaranteed base payout plus 3% of net platform profit—with custom executive terms for $20M+ shoots.</p>

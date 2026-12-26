@@ -35,27 +35,27 @@ function DepartmentCard({ d, grand }: { d: Department; grand: number }) {
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
             <Badge variant="outline" className="mb-2 font-mono font-normal">{d.code}</Badge>
-            <CardTitle className="text-base">{d.name}</CardTitle>
+            <CardTitle>{d.name}</CardTitle>
           </div>
           <div className="text-right">
             <div className="text-xl font-semibold tabular-nums">{usd(d.total)}</div>
-            <div className="text-xs text-zinc-500 tabular-nums">{grand ? Math.round(d.total / grand * 100) : 0}% of budget</div>
+            <div className="text-xs text-muted-foreground tabular-nums">{grand ? Math.round(d.total / grand * 100) : 0}% of budget</div>
           </div>
         </div>
-        <Progress className="mt-3" value={grand ? d.total / grand * 100 : 0} label={`${d.name} share of the budget`} barClassName="bg-zinc-300" />
+        <Progress className="mt-3" value={grand ? d.total / grand * 100 : 0} label={`${d.name} share of the budget`} barClassName="bg-foreground" />
       </CardHeader>
       <CardContent className="flex-1 pb-4">
         <ul className="m-0 list-none p-0 text-sm">
           {items.map((it, i) => (
             <li key={i} className="flex items-baseline gap-3 border-t border-border py-2">
-              <span className="w-11 shrink-0 font-mono text-xs text-zinc-500">{it.account}</span>
-              <span className="min-w-0 flex-1 break-words text-zinc-300">{it.description}</span>
-              <span className="shrink-0 tabular-nums text-zinc-100">{usd(it.total)}</span>
+              <span className="w-11 shrink-0 font-mono text-xs text-muted-foreground">{it.account}</span>
+              <span className="min-w-0 flex-1 break-words text-foreground">{it.description}</span>
+              <span className="shrink-0 tabular-nums text-foreground">{usd(it.total)}</span>
             </li>
           ))}
         </ul>
         {d.items.length > SHOWN && (
-          <button className="mt-1 inline-flex cursor-pointer items-center gap-1 border-0 bg-transparent p-0 text-xs text-zinc-400 hover:text-zinc-100" onClick={() => setOpen(!open)} aria-expanded={open}>
+          <button className="mt-1 inline-flex cursor-pointer items-center gap-1 border-0 bg-transparent p-0 text-xs text-muted-foreground hover:text-foreground" onClick={() => setOpen(!open)} aria-expanded={open}>
             {open ? <><ChevronUp className="size-3.5" aria-hidden />Show fewer</> : <><ChevronDown className="size-3.5" aria-hidden />Show all {d.items.length} line items</>}
           </button>
         )}
@@ -104,10 +104,10 @@ export default function ImportBudgetPage() {
 
   return (
     <div className="space-y-5">
-      <Link href="/buckets" className="text-sm text-zinc-400 no-underline hover:text-zinc-100">← Department budgets</Link>
+      <Link href="/buckets" className="text-sm text-muted-foreground no-underline hover:text-foreground">← Department budgets</Link>
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="!mb-1 !text-2xl">Upload your budget</h1>
+          <h1 className="!mb-1">Upload your budget</h1>
           <p className="m-0 max-w-2xl text-sm text-muted-foreground">Drop in your production budget, for example one exported from Movie Magic Budgeting. Fade2stage groups every line into department buckets so you can check them. The file stays in your browser.</p>
         </div>
         <Button variant="outline" asChild><a href={SAMPLE} download><Download aria-hidden />Download sample file</a></Button>
@@ -117,31 +117,31 @@ export default function ImportBudgetPage() {
         <label
           onDragOver={e => { e.preventDefault(); setOver(true); }} onDragLeave={() => setOver(false)} onDrop={drop}
           className={cn('flex cursor-pointer flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed px-6 py-14 text-center transition-colors',
-            over ? 'border-emerald-400 bg-emerald-500/5' : 'border-zinc-700 bg-card hover:border-zinc-500')}>
-          <span className="flex size-12 items-center justify-center rounded-full bg-zinc-800"><Upload className="size-5 text-zinc-300" aria-hidden /></span>
-          <span className="text-base font-medium text-zinc-100">{busy ? 'Reading your file…' : 'Drag your budget file here, or click to choose one'}</span>
-          <span className="text-sm text-zinc-500">For example, a Movie Magic export · .csv, .xlsx or .xml · up to 10 MB</span>
+            over ? 'border-foreground bg-good-fill' : 'border-foreground bg-card hover:border-foreground')}>
+          <span className="flex size-12 items-center justify-center rounded-full bg-muted"><Upload className="size-5 text-foreground" aria-hidden /></span>
+          <span className="text-base font-medium text-foreground">{busy ? 'Reading your file…' : 'Drag your budget file here, or click to choose one'}</span>
+          <span className="text-sm text-muted-foreground">For example, a Movie Magic export · .csv, .xlsx or .xml · up to 10 MB</span>
           <input ref={input} type="file" accept={ACCEPT} className="sr" onChange={e => load(e.target.files?.[0])} />
         </label>
       )}
       {!result && (
-        <p className="m-0 text-sm text-zinc-500">No file handy? <button className="cursor-pointer border-0 bg-transparent p-0 text-zinc-200 underline underline-offset-2" onClick={trySample}>Try the sample budget</button>, a Desert Bloom budget with standard 4-digit codes.</p>
+        <p className="m-0 text-sm text-muted-foreground">No file handy? <button className="cursor-pointer border-0 bg-transparent p-0 text-foreground underline underline-offset-2" onClick={trySample}>Try the sample budget</button>, a Desert Bloom budget with standard 4-digit codes.</p>
       )}
-      {error && <div role="alert" className="rounded-lg border border-red-500/25 bg-red-500/10 px-4 py-3 text-sm text-red-300">{error}</div>}
+      {error && <div role="alert" className="rounded-lg border border-foreground bg-bad-fill px-4 py-3 text-sm text-bad">{error}</div>}
 
       {result && (
         <>
           <Card className="p-4">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div className="flex items-center gap-3">
-                <span className="flex size-10 items-center justify-center rounded-lg bg-emerald-500/15"><FileSpreadsheet className="size-5 text-emerald-400" aria-hidden /></span>
+                <span className="flex size-10 items-center justify-center rounded-lg bg-good-fill"><FileSpreadsheet className="size-5 text-good" aria-hidden /></span>
                 <div>
-                  <div className="text-sm font-medium text-zinc-100">{result.file}</div>
-                  <div className="text-xs text-zinc-500">{result.departments.length} departments · {result.lines} line items{result.skipped ? ` · ${result.skipped} rows skipped (no code or total)` : ''}</div>
+                  <div className="text-sm font-medium text-foreground">{result.file}</div>
+                  <div className="text-xs text-muted-foreground">{result.departments.length} departments · {result.lines} line items{result.skipped ? ` · ${result.skipped} rows skipped (no code or total)` : ''}</div>
                 </div>
               </div>
               <div className="flex items-center gap-6">
-                <div className="text-right"><div className="text-xs text-muted-foreground">Total budget</div><div className="text-2xl font-semibold tabular-nums">{usd(result.total)}</div></div>
+                <div className="text-right"><div className="text-xs text-muted-foreground">Total budget</div><div className="font-serif text-[34px] leading-none font-medium">{usd(result.total)}</div></div>
                 <Button variant="outline" onClick={() => { setResult(null); setError(''); }}><RotateCcw aria-hidden />Import another file</Button>
               </div>
             </div>
@@ -149,7 +149,7 @@ export default function ImportBudgetPage() {
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
             {result.departments.map(d => <DepartmentCard key={d.code} d={d} grand={result.total} />)}
           </div>
-          <p className="m-0 text-xs text-zinc-500">This is a preview. The imported buckets aren’t saved to the production yet.</p>
+          <p className="m-0 text-xs text-muted-foreground">This is a preview. The imported buckets aren’t saved to the production yet.</p>
         </>
       )}
     </div>

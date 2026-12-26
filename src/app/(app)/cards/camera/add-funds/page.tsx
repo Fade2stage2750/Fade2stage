@@ -22,7 +22,7 @@ export default function AddFunds() {
       <Link className="back" href="/cards/camera">← Camera card</Link>
       <h1>Add funds to card</h1>
       <p className="sub">Let Alex Morgan spend more from the Camera budget.</p>
-      <div className="banner vio"><div><b style={{ fontSize: 13 }}>Interactive sample · choose an amount below</b><p style={{ fontSize: 11 }}>This increases the total card limit. It is not a bank transfer, new deposit, or separate card balance.</p></div></div>
+      <div className="banner vio"><div><b style={{ fontSize: 13 }}>Interactive sample · choose an amount below</b><p style={{ fontSize: 13 }}>This increases the total card limit. It is not a bank transfer, new deposit, or separate card balance.</p></div></div>
       <div className="two">
         <div className="panel">
           <h3 style={{ marginTop: 0 }}>01 &nbsp;Choose an allowance increase</h3>
@@ -30,7 +30,7 @@ export default function AddFunds() {
             {[1000, 2500, 5000].map(v => <button key={v} className={v === a ? 'on' : ''} aria-pressed={v === a} onClick={() => update(s => { s.addAmt = v; })}>+ {usd(v)}</button>)}
           </div>
           <div className="amt"><small>AMOUNT TO ADD · USD</small><b>{usd(a)}</b></div>
-          <p style={{ fontSize: 11, color: 'var(--muted)', margin: '12px 0' }}>Preset amounts let you test the workflow. Typed amounts would be part of the app implementation.</p>
+          <p style={{ fontSize: 13, color: 'var(--muted)', margin: '12px 0' }}>Preset amounts let you test the workflow. Typed amounts would be part of the app implementation.</p>
           <h3>02 &nbsp;Review the new limit</h3>
           <div className="kv"><span>Current card limit</span><b>{usd(c.limit)}</b></div>
           <div className="kv"><span>Allowance to add</span><b>{usd(a)}</b></div>
@@ -40,7 +40,7 @@ export default function AddFunds() {
           <div className="box" style={{ marginTop: 12 }}>
             <b style={{ color: 'var(--ink)', fontSize: 13, fontWeight: 600 }}>Budget source · Camera</b>
             <div className="kv"><span>Left in the budget</span><b>{usd(avail)}</b></div>
-            <p style={{ margin: 0, fontSize: 11 }}>A card can’t be allowed more than is left in its budget. Card allowances don’t set money aside, so every purchase still checks what’s left.</p>
+            <p style={{ margin: 0, fontSize: 13 }}>A card can’t be allowed more than is left in its budget. Card allowances don’t set money aside, so every purchase still checks what’s left.</p>
           </div>
           {over && <p className="f"><span className="err">That’s more than is left in the Camera budget.</span></p>}
           <div className="actions"><Link className="btn" href="/cards/camera">Cancel</Link><button className="btn pri" onClick={confirm} disabled={over}>Confirm addition</button></div>
@@ -48,12 +48,12 @@ export default function AddFunds() {
         <div>
           <div className="panel">
             <h2 style={{ marginBottom: 12 }}>Camera purchases</h2>
-            <p style={{ fontSize: 12, color: 'var(--muted)', margin: '0 0 8px' }}>Alex Morgan · Virtual debit · •• 4821</p>
+            <p style={{ fontSize: 13, color: 'var(--muted)', margin: '0 0 8px' }}>Alex Morgan · Virtual debit · •• 4821</p>
             <div className="kv"><span>Card status</span><b>{c.frozen ? 'Frozen' : 'Active'}</b></div>
             <div className="kv"><span>Department</span><b>Camera</b></div>
             <div className="kv"><span>Production</span><b>Desert Bloom</b></div>
           </div>
-          <div className="note ok"><b style={{ fontSize: 16 }}>Your production budget stays the same.</b><p>The Camera budget stays at {usd(b.alloc)}, with {usd(avail)} left until more is spent.</p><p style={{ fontSize: 11 }}>This action only changes the selected card’s spending allowance. Other cards are unchanged.</p></div>
+          <div className="note ok"><b style={{ fontSize: 16 }}>Your production budget stays the same.</b><p>The Camera budget stays at {usd(b.alloc)}, with {usd(avail)} left until more is spent.</p><p style={{ fontSize: 13 }}>This action only changes the selected card’s spending allowance. Other cards are unchanged.</p></div>
         </div>
       </div>
       <Foot l="INTERACTIVE SAMPLE · NO REAL FUNDS MOVE" />

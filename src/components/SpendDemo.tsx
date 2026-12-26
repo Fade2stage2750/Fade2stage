@@ -18,7 +18,7 @@ export default function SpendDemo({ rows }: { rows: SpendRow[] }) {
           </button>
         ))}
       </div>
-      <div className={`spend-why ${row.tone}`} aria-live="polite"><b>{row.back}</b><p>{row.why}</p></div>
+      <div className={`spend-why ${row.tone}`} aria-live="polite"><b>{row.back}</b><p>{row.why}</p><span key={row.id} className="stamp" aria-hidden="true">{row.answer}</span></div>
     </div>
   );
 }

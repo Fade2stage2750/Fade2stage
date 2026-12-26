@@ -61,11 +61,11 @@ export default function Tax() {
         </div>
         <div className="panel">
           <h2 style={{ marginBottom: 6 }}>Production-level rules</h2>
-          <p style={{ fontSize: 12, color: 'var(--muted)', margin: '0 0 12px' }}>Rates, bonuses and caps that apply across Desert Bloom.</p>
+          <p style={{ fontSize: 13, color: 'var(--muted)', margin: '0 0 12px' }}>Rates, bonuses and caps that apply across Desert Bloom.</p>
           {PROD.map((p, i) => (
             <div className="step" key={i} style={{ margin: '12px 0' }}><b style={{ flex: 'none', width: 72, fontSize: 15, fontWeight: 600 }}>{p[0]}</b><div style={{ flex: 1 }}><b style={{ fontWeight: 400 }}>{p[1]}</b><p>{p[2]}</p></div></div>
           ))}
-          <div className="note" style={{ marginTop: 8, padding: 14 }}><b style={{ fontSize: 13 }}>Card purchases only, for now</b><p style={{ fontSize: 11, margin: 0 }}>Fade2stage checks expense accounts (QE/NQ) on every card. Labor rules (residency forms, labor rates, the crew bonus and compensation caps) aren’t covered yet.</p></div>
+          <div className="note" style={{ marginTop: 8, padding: 14 }}><b style={{ fontSize: 13 }}>Card purchases only, for now</b><p style={{ fontSize: 13, margin: 0 }}>Fade2stage checks expense accounts (QE/NQ) on every card. Labor rules (residency forms, labor rates, the crew bonus and compensation caps) aren’t covered yet.</p></div>
         </div>
       </div>
       <div className="panel" id="rulebook">
@@ -82,14 +82,14 @@ export default function Tax() {
           {list.length ? list.map(a => (
             <tr key={a.code}>
               <td style={{ whiteSpace: 'nowrap', fontVariantNumeric: 'tabular-nums' }}>{a.code}</td><td>{a.d}</td>
-              <td style={{ color: 'var(--muted)', fontSize: 12 }}>{a.sec}</td>
+              <td style={{ color: 'var(--muted)', fontSize: 13 }}>{a.sec}</td>
               <td>{a.q ? <span className="chip">Yes</span> : <span className="chip bad">No</span>}</td>
               <td style={{ whiteSpace: 'nowrap' }}>{tagTxt(a)}</td>
-              <td style={{ color: 'var(--muted)', fontSize: 12 }}>{a.c}</td>
+              <td style={{ color: 'var(--muted)', fontSize: 13 }}>{a.c}</td>
             </tr>
           )) : <tr><td colSpan={6} style={{ color: 'var(--muted)', padding: '24px 12px' }}>No accounts match that search.</td></tr>}
         </tbody></table></div>
-        <p style={{ fontSize: 11, color: 'var(--muted)', margin: '12px 0 0' }}>Showing {list.length} of {RULES.length}. Transcribed from the schedule you supplied; not legal or tax advice.</p>
+        <p style={{ fontSize: 13, color: 'var(--muted)', margin: '12px 0 0' }}>Showing {list.length} of {RULES.length}. Transcribed from the schedule you supplied; not legal or tax advice.</p>
       </div>
       <Foot l="RULES FROM NEVADA SCHEDULE OF QUALIFIED EXPENDITURES · REV. 2021" r={`All amounts in USD · ${PRODUCTION.program}`} />
     </>

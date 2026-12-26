@@ -70,13 +70,13 @@ export default function NewCard() {
             </select>
             <div className="h">{lineHint(acc)} Every purchase on this card is checked against this line.</div>
           </div>
-          <div className="box" style={{ marginBottom: 8 }}><b style={{ color: 'var(--vio)', fontSize: 10, marginRight: 8 }}>VIRTUAL CARD</b>Digital card access after cardholder activation. No physical card will be ordered.</div>
+          <div className="box" style={{ marginBottom: 8 }}><b style={{ color: 'var(--vio)', fontSize: 13, marginRight: 8 }}>VIRTUAL CARD</b>Digital card access after cardholder activation. No physical card will be ordered.</div>
           <h3>03 &nbsp;Set spending limits</h3>
           <div className="g2">
             <div className="f"><label htmlFor="cl">Total card limit *</label><div className="money"><input id="cl" inputMode="decimal" value={NC.limit} onChange={ev => set('limit', ev.target.value)} /></div><div className={e.limit ? 'err' : 'h'}>{e.limit || 'Lifetime limit · no automatic reset'}</div></div>
             <div className="f"><label htmlFor="cp">Per-purchase limit *</label><div className="money"><input id="cp" inputMode="decimal" value={NC.per} onChange={ev => set('per', ev.target.value)} /></div><div className={e.per ? 'err' : 'h'}>{e.per || 'Each purchase must stay within this limit.'}</div></div>
           </div>
-          <div className="box"><ul className="check" style={{ margin: 0 }}><li style={{ fontSize: 11 }}>Purchases stop at the card limit or when the budget runs out.</li><li style={{ fontSize: 11 }}>The state’s incentive rules check every purchase.</li></ul></div>
+          <div className="box"><ul className="check" style={{ margin: 0 }}><li style={{ fontSize: 13 }}>Purchases stop at the card limit or when the budget runs out.</li><li style={{ fontSize: 13 }}>The state’s incentive rules check every purchase.</li></ul></div>
           <div className="actions"><Link className="btn" href="/cards">Cancel</Link><button className="btn pri" type="submit">Issue virtual card</button></div>
         </form>
         <div>
@@ -90,7 +90,7 @@ export default function NewCard() {
             <div className="kv"><span>Total card limit</span><b>{usd(+NC.limit || 0)}</b></div>
             <div className="kv"><span>Per purchase</span><b>{usd(+NC.per || 0)}</b></div>
             <div className="kv"><span>Initial status</span><b>Not active yet</b></div>
-            <div className="note ok" style={{ marginTop: 12, padding: 14 }}><b style={{ fontSize: 13 }}>Bucket balance stays at {usd(avail)}</b><p style={{ fontSize: 11, margin: 0 }}>Issuing a card does not move or reserve funds. Only completed spending reduces the available balance.</p></div>
+            <div className="note ok" style={{ marginTop: 12, padding: 14 }}><b style={{ fontSize: 13 }}>Bucket balance stays at {usd(avail)}</b><p style={{ fontSize: 13, margin: 0 }}>Issuing a card does not move or reserve funds. Only completed spending reduces the available balance.</p></div>
           </div>
           <div className="note"><b>Activation comes before spending.</b><p>The card isn’t active at first. The cardholder has to activate it before they can buy anything.</p></div>
         </div>

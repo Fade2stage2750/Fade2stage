@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { PageHead, TryIt } from '@/components/SiteParts';
+import { TryIt } from '@/components/SiteParts';
+import StateMap from '@/components/StateMap';
 import { RULES, TAGS } from '@/lib/rules';
+import { STATE_LIST } from '@/lib/states';
 
 export const metadata: Metadata = { title: 'Film incentives by state · Fade2stage', description: 'What counts toward Nevada’s film tax credit, in plain words, and which states are coming next.' };
 
@@ -14,7 +16,17 @@ const WHAT: Record<string, string> = {
 export default function Page() {
   return (
     <>
-      <PageHead title="Film incentives, one state at a time">A film incentive is money a state gives back to productions that film there. Each state decides what counts, so Fade2stage adds each state’s rules separately.</PageHead>
+      <section className="page-head map-head" data-paper="pink">
+        <h1>Film incentives, one state at a time</h1>
+        <div>
+          <p>A film incentive is money a state gives back to productions that film there. Nevada is ready now. Click it on the map to open your account.</p>
+          <ul className="map-key">
+            {STATE_LIST.map((s) => <li key={s.code}>{s.name}<span className={`chip ${s.rulesReady ? '' : 'grey'}`}>{s.rulesReady ? 'Ready now' : 'Coming soon'}</span></li>)}
+          </ul>
+          <Link href="/signup" className="btn pri">Open an account</Link>
+        </div>
+        <StateMap />
+      </section>
 
       <section aria-labelledby="nv">
         <div className="state-head"><h2 id="nv">Nevada</h2><span className="chip">Rules built in</span></div>

@@ -4,7 +4,7 @@ Fade2stage is a prototype of production spend cards that track state film incent
 
 The prototype covers card purchases only. Payroll and labor are not included yet.
 
-It is built with **Next.js** (React and TypeScript), styled with **Tailwind CSS**, **Shadcn UI** pieces (`src/components/shadcn/`) and **Lucide** icons, in a dark theme. Older screens still use the app's own styles in `src/app/globals.css` (the `legacy` layer), recolored to match. The original one-file version is kept in `prototype/index.html`.
+It is built with **Next.js** (React and TypeScript), styled with **Tailwind CSS**, **Shadcn UI** pieces (`src/components/shadcn/`) and **Lucide** icons. The website and the app share one look, a film call sheet: its colors and shared styles are in `src/app/globals.css`, and the website's own layout is in `src/app/(site)/site.css`. The original one-file version is kept in `prototype/index.html`.
 
 ## Run it
 

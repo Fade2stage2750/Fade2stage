@@ -18,7 +18,7 @@ export default async function Page({ params }: Props) {
   if (!post) notFound();
   return (
     <>
-      <article className="prose post">
+      <article className="prose post" data-paper="green">
         <Link href="/blog">All posts</Link>
         <h1>{post.title}</h1>
         <time dateTime={post.date}>{postDate(post.date)}</time>

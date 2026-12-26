@@ -24,7 +24,7 @@ const PHASES: { name: string; chip: string; intro: string; steps: Step[] }[] = [
 export default function Page() {
   return (
     <>
-      <PageHead title="From the first budget to the final report">Fade2stage follows the money through the whole production, so the tax credit isn’t a surprise at the end.</PageHead>
+      <PageHead paper="blue" title="From the first budget to the final report">Fade2stage follows the money through the whole production, so the tax credit isn’t a surprise at the end.</PageHead>
       {PHASES.map((p) => (
         <section key={p.name} className="how" aria-labelledby={`how-${p.name}`}>
           <div className="how-side"><span className={`chip ${p.chip}`}>{p.name}</span><h2 id={`how-${p.name}`}>{p.intro}</h2></div>

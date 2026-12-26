@@ -23,17 +23,17 @@ function StripePaste() {
     <>
       <details className="stbox" open={S.stOpen} onToggle={e => { const open = (e.target as HTMLDetailsElement).open; if (open !== S.stOpen) update(s => { s.stOpen = open; }); }}>
         <summary>Or paste a Stripe purchase</summary>
-        <p style={{ fontSize: 12, color: 'var(--muted)', margin: '10px 0' }}>From your Stripe sandbox, paste an Issuing authorization, transaction or webhook event. Fade2stage reads what Stripe sends and fills the form. Nothing is sent anywhere.</p>
+        <p style={{ fontSize: 13, color: 'var(--muted)', margin: '10px 0' }}>From your Stripe sandbox, paste an Issuing authorization, transaction or webhook event. Fade2stage reads what Stripe sends and fills the form. Nothing is sent anywhere.</p>
         <div className="filters" style={{ flexWrap: 'wrap', marginBottom: 10 }}>
           <span className="lbl" style={{ alignSelf: 'center', marginRight: 4 }}>SAMPLES</span>
           {STS.map(([id, label, payload]) => <button key={id} onClick={() => apply(JSON.stringify(payload, null, 2))}>{label}</button>)}
         </div>
         <div className="f">
           <label htmlFor="st-json">Stripe JSON</label>
-          <textarea id="st-json" rows={6} spellCheck={false} style={{ fontFamily: 'ui-monospace,Consolas,monospace', fontSize: 12 }}
+          <textarea id="st-json" rows={6} spellCheck={false} style={{ fontFamily: 'ui-monospace,Consolas,monospace', fontSize: 13 }}
             placeholder='{"object": "issuing.authorization", "merchant_data": { ... }, ... }'
             value={S.st} onChange={e => update(s => { s.st = e.target.value; })} />
-          {S.stErr && <div className="err" role="alert" style={{ color: 'var(--bad)', fontSize: 12, marginTop: 6 }}>{S.stErr}</div>}
+          {S.stErr && <div className="err" role="alert" style={{ color: 'var(--bad)', fontSize: 13, marginTop: 6 }}>{S.stErr}</div>}
         </div>
         <button className="btn pri" onClick={() => apply(S.st)}>Read Stripe purchase</button>
       </details>
@@ -48,8 +48,8 @@ function StripePaste() {
               <td><b style={{ fontWeight: 600 }}>{r[1]}</b>{r[3] && <small style={{ display: 'block', color: 'var(--muted)' }}>{r[3]}</small>}</td>
             </tr>
           ))}</tbody></table>
-          {t.src.notes.map(n => <p key={n} style={{ fontSize: 12, margin: '8px 0 0' }}>{n}</p>)}
-          <p style={{ fontSize: 11, color: 'var(--muted)', margin: '8px 0 0' }}>Edit anything in the form below to try a different answer.</p>
+          {t.src.notes.map(n => <p key={n} style={{ fontSize: 13, margin: '8px 0 0' }}>{n}</p>)}
+          <p style={{ fontSize: 13, color: 'var(--muted)', margin: '8px 0 0' }}>Edit anything in the form below to try a different answer.</p>
         </div>
       )}
     </>
@@ -60,7 +60,7 @@ export default function Tester() {
   const { S, update } = useStore();
   const t = S.tt, a = ACC[t.acct], r = check(ttX(t)), c = a ? a.c : '';
   const why = r.ch.find(x => x.s === 'fail') || r.ch.find(x => x.s === 'warn');
-  const big = r.tag === 'QE' ? ['Counts · 15%', 'var(--ok)', 'var(--ok-bg)'] : r.tag === 'NQ' ? ['Doesn’t count', 'var(--muted)', 'rgba(255,255,255,.06)'] : ['Needs review', 'var(--warn)', 'var(--warn-bg)'];
+  const big = r.tag === 'QE' ? ['Counts · 15%', 'var(--ok)', 'var(--ok-bg)'] : r.tag === 'NQ' ? ['Doesn’t count', 'var(--bad)', 'var(--bad-bg)'] : ['Needs review', 'var(--warn)', 'var(--warn-bg)'];
 
   const set = <K extends keyof TesterForm>(k: K, v: TesterForm[K]) => update(s => {
     const T = s.tt;
@@ -76,7 +76,7 @@ export default function Tester() {
   );
 
   return (
-    <div className="panel" id="tester" style={{ marginBottom: 24, borderColor: 'rgba(129,140,248,.3)' }}>
+    <div className="panel" id="tester" style={{ marginBottom: 24 }}>
       <div className="ph">
         <div><h2>Test a purchase</h2><p>Describe any card purchase and see whether it counts for the credit, and why. Uses the same checks as real purchases.</p></div>
         <button className="btn" onClick={() => update(s => { s.tt = ttFresh(); })}>Clear</button>
@@ -117,16 +117,16 @@ export default function Tester() {
           </>}
         </div>
         <div>
-          <div style={{ borderRadius: 8, padding: 20, background: big[2], marginBottom: 14 }} aria-live="polite">
+          <div style={{ border: 'var(--rule)', padding: 20, background: big[2], marginBottom: 14 }} aria-live="polite">
             <div className="lbl">RESULT</div>
-            <b style={{ display: 'block', fontSize: 30, fontWeight: 600, color: big[1], margin: '4px 0' }}>{big[0]}{r.tag !== 'REVIEW' && <span className="code" style={{ fontSize: 16 }}> {r.tag}</span>}</b>
+            <b style={{ display: 'block', fontSize: 30, fontFamily: 'var(--serif)', fontWeight: 500, color: big[1], margin: '4px 0' }}>{big[0]}{r.tag !== 'REVIEW' && <span className="code" style={{ fontSize: 16 }}> {r.tag}</span>}</b>
             <div style={{ fontSize: 13 }}>{r.tag === 'QE' ? <>Estimated credit <b>{usd(r.credit, 2)}</b> on {usd(+t.amt || 0, 2)}</> : r.tag === 'NQ' ? `No credit on ${usd(+t.amt || 0, 2)}` : 'No credit until a reviewer resolves it'}</div>
-            <p style={{ fontSize: 12, margin: '10px 0 0', color: 'var(--ink)' }}><b style={{ fontWeight: 600 }}>Why:</b> {why ? why.d : 'every rule for this budget code passed.'}</p>
+            <p style={{ fontSize: 13, margin: '10px 0 0', color: 'var(--ink)' }}><b style={{ fontWeight: 600 }}>Why:</b> {why ? why.d : 'every rule for this budget code passed.'}</p>
           </div>
           <RuleCards r={r} />
         </div>
       </div>
-      <p style={{ fontSize: 11, color: 'var(--muted)', margin: '6px 0 0' }}>Results follow the Nevada schedule (Rev. 2021) and NRS 360.7583 as written into this prototype. Not legal or tax advice; Film Nevada’s decision is final.</p>
+      <p style={{ fontSize: 13, color: 'var(--muted)', margin: '6px 0 0' }}>Results follow the Nevada schedule (Rev. 2021) and NRS 360.7583 as written into this prototype. Not legal or tax advice; Film Nevada’s decision is final.</p>
     </div>
   );
 }

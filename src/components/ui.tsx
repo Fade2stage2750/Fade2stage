@@ -94,7 +94,7 @@ export const RulesPanel = ({ r }: { r: Result }) => (
     <h2>{PRODUCTION.state} rules applied</h2>
     <p className="lbl" style={{ margin: '4px 0 14px' }}>SCHEDULE OF QUALIFIED EXPENDITURES · REV. 2021</p>
     <RuleCards r={r} />
-    <p style={{ fontSize: 11, color: 'var(--muted)', margin: 0 }}>Checks follow the schedule you supplied. They are not legal or tax advice; the state decides in the end what counts.</p>
+    <p style={{ fontSize: 13, color: 'var(--muted)', margin: 0 }}>Checks follow the schedule you supplied. They are not legal or tax advice; the state decides in the end what counts.</p>
   </div>
 );
 

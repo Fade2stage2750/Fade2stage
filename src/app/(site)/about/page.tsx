@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: 'About · Fade2stage', description: '
 export default function Page() {
   return (
     <>
-      <PageHead title="Film money should be easier to follow">Fade2stage helps productions see what their spending could earn back, while there’s still time to do something about it.</PageHead>
+      <PageHead paper="gold" title="Film money should be easier to follow">Fade2stage helps productions see what their spending could earn back, while there’s still time to do something about it.</PageHead>
       <section className="prose">
         <h2>Why we’re building it</h2>
         <p>States offer film incentives to bring productions in. But the rules are long, they’re different in every state, and the answers often arrive after the money is gone. A purchase that looked fine on set can turn out not to count at wrap.</p>

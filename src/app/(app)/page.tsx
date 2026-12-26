@@ -1,5 +1,5 @@
 'use client';
-// Overview, dark fintech layout: plain-words summary, KPI strip, the featured card, the live "Needs you" list,
+// Overview: plain-words summary, KPI strip, the featured card, the live "Needs you" list,
 // the purchase ledger and department budgets. Built with Shadcn UI pieces, Tailwind and Lucide icons.
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -36,15 +36,14 @@ function status(S: State, x: Tx): [Tone, string] {
   if (r.tag === 'REVIEW') return ['warn', 'Needs review'];
   return ['good', 'Counts'];
 }
-const DOT: Record<Tone, string> = { good: 'bg-emerald-400', warn: 'bg-amber-400', bad: 'bg-red-400', info: 'bg-sky-400' };
 
 function Kpi({ label, value, note, tone, children }: { label: React.ReactNode; value: string; note: React.ReactNode; tone?: 'good'; children?: React.ReactNode }) {
   return (
-    <Card className="p-4">
-      <div className="text-xs text-muted-foreground">{label}</div>
-      <div className={cn('mt-1.5 text-2xl font-semibold tracking-tight tabular-nums', tone === 'good' && 'text-emerald-400')}>{value}</div>
+    <Card className="border-0 p-4">
+      <div className="font-mono text-[15px] leading-tight text-muted-foreground">{label}</div>
+      <div className={cn('mt-2 font-serif text-[34px] leading-none font-medium tracking-tight', tone === 'good' && 'text-good')}>{value}</div>
       {children}
-      <div className="mt-1.5 text-xs text-zinc-500">{note}</div>
+      <div className="mt-1.5 text-xs text-muted-foreground">{note}</div>
     </Card>
   );
 }
@@ -60,33 +59,32 @@ function CardModule() {
     <Card>
       <CardHeader className="flex-row items-center justify-between pb-4">
         <div><CardTitle>Featured card</CardTitle><CardDescription className="mt-1">Camera department · virtual</CardDescription></div>
-        <Link href="/cards/camera" className="inline-flex items-center gap-1 text-xs text-zinc-400 no-underline hover:text-zinc-100 hover:no-underline">Open <ArrowUpRight className="size-3.5" aria-hidden /></Link>
+        <Link href="/cards/camera" className="inline-flex items-center gap-1 text-xs text-muted-foreground no-underline hover:text-foreground hover:no-underline">Open <ArrowUpRight className="size-3.5" aria-hidden /></Link>
       </CardHeader>
       <CardContent>
         {/* The card itself */}
-        <div className={cn('relative aspect-[1.586] w-full overflow-hidden rounded-xl p-5 text-zinc-100 ring-1 ring-white/10',
-          'bg-[radial-gradient(120%_90%_at_100%_0%,rgba(16,185,129,0.28),transparent_55%),linear-gradient(140deg,#27272a_0%,#111113_55%,#09090b_100%)]', c.frozen && 'grayscale')}
+        <div className={cn('relative aspect-[1.586] w-full overflow-hidden rounded-[14px] bg-foreground p-5 text-white', c.frozen && 'grayscale')}
           role="img" aria-label={`Virtual Visa card for Alex Morgan ending 4821${c.frozen ? ', frozen' : ''}`}>
           <div className="flex items-start justify-between">
-            <span className="font-serif text-lg leading-none" style={{ fontFamily: '"Source Serif 4", Georgia, serif' }}>fade2stage</span>
-            <Nfc className="size-5 text-zinc-400" aria-hidden />
+            <span className="font-serif text-xl leading-none">fade2stage</span>
+            <Nfc className="size-5" aria-hidden />
           </div>
-          <div className="mt-5 h-7 w-9 rounded-md bg-[linear-gradient(135deg,#d4d4d8,#71717a)] opacity-80" aria-hidden />
-          <div className="absolute inset-x-5 bottom-12 font-mono text-[15px] tracking-[0.18em] tabular-nums text-zinc-200">•••• •••• •••• 4821</div>
+          <div className="mt-5 h-7 w-9 rounded-md bg-warn-fill" aria-hidden />
+          <div className="absolute inset-x-5 bottom-12 font-mono text-[17px] tracking-[0.12em]">•••• •••• •••• 4821</div>
           <div className="absolute inset-x-5 bottom-4 flex items-end justify-between">
-            <div><div className="text-[9px] uppercase tracking-wider text-zinc-500">Cardholder</div><div className="text-xs font-medium uppercase tracking-wide">Alex Morgan</div></div>
-            <div className="text-right"><div className="text-[9px] uppercase tracking-wider text-zinc-500">Valid thru</div><div className="text-xs tabular-nums">09/29</div></div>
-            <span className="text-xl font-bold italic tracking-tight text-zinc-100">VISA</span>
+            <div><div className="font-mono text-xs text-white/75">Cardholder</div><div className="font-mono text-sm">Alex Morgan</div></div>
+            <div className="text-right"><div className="font-mono text-xs text-white/75">Valid thru</div><div className="font-mono text-sm">09/29</div></div>
+            <span className="text-xl font-bold italic tracking-tight">VISA</span>
           </div>
-          {c.frozen && <div className="absolute inset-0 flex items-center justify-center bg-zinc-950/60 text-sm font-medium text-sky-200"><Snowflake className="mr-2 size-4" aria-hidden />Frozen</div>}
+          {c.frozen && <div className="absolute inset-0 flex items-center justify-center bg-black/70 text-sm font-medium text-white"><Snowflake className="mr-2 size-4" aria-hidden />Frozen</div>}
         </div>
         {/* Limit and actions */}
         <div className="mt-4 flex items-baseline justify-between text-xs">
           <span className="text-muted-foreground">Spending limit</span>
-          <span className="tabular-nums"><b className="font-medium text-zinc-100">{usd(c.spent)}</b> <span className="text-zinc-500">of {usd(c.limit)}</span></span>
+          <span className="tabular-nums"><b className="font-medium text-foreground">{usd(c.spent)}</b> <span className="text-muted-foreground">of {usd(c.limit)}</span></span>
         </div>
-        <Progress className="mt-2" value={used} label="Card spending limit used" barClassName={used > 85 ? 'bg-amber-400' : 'bg-emerald-400'} />
-        <div className="mt-1.5 text-xs text-zinc-500 tabular-nums">{usd(c.limit - c.spent)} left on this card</div>
+        <Progress className="mt-2" value={used} label="Card spending limit used" barClassName={used > 85 ? 'bg-warn-fill' : 'bg-good-fill'} />
+        <div className="mt-1.5 text-xs text-muted-foreground tabular-nums">{usd(c.limit - c.spent)} left on this card</div>
         <div className="mt-4 grid grid-cols-2 gap-2">
           <Button asChild size="sm"><Link href="/cards/new"><Plus aria-hidden />Issue card</Link></Button>
           <Button size="sm" variant="outline" onClick={freeze}><Snowflake aria-hidden />{c.frozen ? 'Unfreeze' : 'Freeze'}</Button>
@@ -110,16 +108,16 @@ function NeedsYou() {
           {list.map(d => (
             <li key={d.key} className="border-t border-border first:border-t-0">
               <Link href={d.href} className="group flex items-center gap-3 py-3 text-inherit no-underline hover:no-underline">
-                <span className={cn('size-2 shrink-0 rounded-full', d.tone === 'warn' ? 'bg-amber-400' : d.tone === 'vio' ? 'bg-sky-400' : 'bg-zinc-500')} aria-hidden />
-                <span className="min-w-0 flex-1"><b className="block text-sm font-medium text-zinc-100 group-hover:text-white">{d.text}</b><span className="block text-xs text-zinc-500">{d.why}</span></span>
-                <span className="inline-flex h-7 items-center rounded-md border border-border px-2.5 text-xs text-zinc-300 group-hover:bg-zinc-800">{d.btn}</span>
+                <span className={cn('size-3 shrink-0 border border-foreground', d.tone === 'warn' ? 'bg-warn-fill' : d.tone === 'vio' ? 'bg-info-fill' : 'bg-muted-foreground')} aria-hidden />
+                <span className="min-w-0 flex-1"><b className="block text-sm font-medium text-foreground group-hover:text-foreground">{d.text}</b><span className="block text-xs text-muted-foreground">{d.why}</span></span>
+                <span className="inline-flex h-7 items-center rounded-md border border-border px-2.5 text-xs text-foreground group-hover:bg-accent">{d.btn}</span>
               </Link>
             </li>
           ))}
         </ul>
-        {!list.length && <p className="m-0 flex items-center gap-2 text-sm text-emerald-400"><CircleCheck className="size-4" aria-hidden />Nothing is waiting on you right now.</p>}
-        <p className="mt-3 mb-0 border-t border-border pt-3 text-xs text-zinc-500">
-          Also waiting from earlier: {OLDER.checks} purchases with a reviewer and {OLDER.receipts} receipts. <Link href="/transactions" className="text-zinc-300">See all purchases →</Link>
+        {!list.length && <p className="m-0 flex items-center gap-2 text-sm text-good"><CircleCheck className="size-4" aria-hidden />Nothing is waiting on you right now.</p>}
+        <p className="mt-3 mb-0 border-t border-border pt-3 text-xs text-muted-foreground">
+          Also waiting from earlier: {OLDER.checks} purchases with a reviewer and {OLDER.receipts} receipts. <Link href="/transactions" className="text-foreground">See all purchases →</Link>
         </p>
       </CardContent>
     </Card>
@@ -133,7 +131,7 @@ function Ledger() {
     <Card className="min-w-0">
       <CardHeader className="flex-row items-center justify-between pb-3">
         <div><CardTitle>Purchases</CardTitle><CardDescription className="mt-1">Every card purchase, checked against {PRODUCTION.state}’s rules the moment it happens.</CardDescription></div>
-        <Link href="/transactions" className="inline-flex items-center gap-1 text-xs text-zinc-400 no-underline hover:text-zinc-100 hover:no-underline">View all <ArrowUpRight className="size-3.5" aria-hidden /></Link>
+        <Link href="/transactions" className="inline-flex items-center gap-1 text-xs text-muted-foreground no-underline hover:text-foreground hover:no-underline">View all <ArrowUpRight className="size-3.5" aria-hidden /></Link>
       </CardHeader>
       <Table>
         <TableHeader><TableRow className="hover:bg-transparent">
@@ -145,17 +143,17 @@ function Ledger() {
             const [tone, label] = status(S, x);
             return (
               <TableRow key={x.id} className="cursor-pointer" onClick={() => router.push('/transactions/' + x.id)}>
-                <TableCell className="pl-5 whitespace-nowrap text-xs text-zinc-500">{x.when}</TableCell>
-                <TableCell className="whitespace-nowrap"><Link href={'/transactions/' + x.id} className="font-medium text-zinc-100 no-underline hover:underline" onClick={e => e.stopPropagation()}>{x.m}</Link></TableCell>
+                <TableCell className="pl-5 whitespace-nowrap text-xs text-muted-foreground">{x.when}</TableCell>
+                <TableCell className="whitespace-nowrap"><Link href={'/transactions/' + x.id} className="font-medium text-foreground no-underline hover:underline" onClick={e => e.stopPropagation()}>{x.m}</Link></TableCell>
                 <TableCell>
                   <div className="flex items-center gap-2.5 whitespace-nowrap">
                     <Avatar name={x.who} />
-                    <span className="text-zinc-300">{x.who}</span>
+                    <span className="text-foreground">{x.who}</span>
                     <Badge variant="outline" className="font-normal">{x.dept}</Badge>
                   </div>
                 </TableCell>
                 <TableCell className="text-right font-medium tabular-nums">{usd(x.amt, 2)}</TableCell>
-                <TableCell className="pr-5"><Badge variant={tone}><span className={cn('size-1.5 rounded-full', DOT[tone])} aria-hidden />{label}</Badge></TableCell>
+                <TableCell className="pr-5"><Badge variant={tone}>{label}</Badge></TableCell>
               </TableRow>
             );
           })}
@@ -171,16 +169,16 @@ function Departments() {
     <Card>
       <CardHeader className="flex-row items-center justify-between pb-3">
         <div><CardTitle>Departments</CardTitle><CardDescription className="mt-1">Each spends only from its own <Term k="bucket">budget</Term>.</CardDescription></div>
-        <Link href="/buckets" className="inline-flex items-center gap-1 text-xs text-zinc-400 no-underline hover:text-zinc-100 hover:no-underline">All <ArrowUpRight className="size-3.5" aria-hidden /></Link>
+        <Link href="/buckets" className="inline-flex items-center gap-1 text-xs text-muted-foreground no-underline hover:text-foreground hover:no-underline">All <ArrowUpRight className="size-3.5" aria-hidden /></Link>
       </CardHeader>
       <CardContent className="grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-5">
         {S.buckets.map(b => {
           const p = pct(b.spent, b.alloc);
           return (
             <div key={b.id}>
-              <div className="mb-1.5 flex justify-between gap-3 text-xs"><span className="font-medium text-zinc-200">{b.name}</span><span className="tabular-nums text-zinc-500">{Math.round(p)}%</span></div>
-              <Progress value={p} label={`${b.name} budget used`} barClassName={p > 85 ? 'bg-amber-400' : 'bg-zinc-300'} />
-              <div className="mt-1.5 text-xs tabular-nums text-zinc-500">{usd(b.alloc - b.spent)} left of {usd(b.alloc)}</div>
+              <div className="mb-1.5 flex justify-between gap-3 text-xs"><span className="font-medium text-foreground">{b.name}</span><span className="tabular-nums text-muted-foreground">{Math.round(p)}%</span></div>
+              <Progress value={p} label={`${b.name} budget used`} barClassName={p > 85 ? 'bg-warn-fill' : 'bg-foreground'} />
+              <div className="mt-1.5 text-xs tabular-nums text-muted-foreground">{usd(b.alloc - b.spent)} left of {usd(b.alloc)}</div>
             </div>
           );
         })}
@@ -199,7 +197,7 @@ export default function Overview() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="!mb-1 !text-2xl">{PRODUCTION.name}</h1>
+          <h1 className="!mb-1">{PRODUCTION.name}</h1>
           <p className="m-0 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">Feature film · {PRODUCTION.city}, {PRODUCTION.code} · Shoot day 18 of 30 <Badge variant="good">Filming now</Badge></p>
         </div>
         <div className="flex gap-2">
@@ -208,28 +206,28 @@ export default function Overview() {
         </div>
       </div>
 
-      <p className="m-0 max-w-3xl text-lg leading-relaxed text-zinc-400">
-        {PRODUCTION.name} has spent <b className="font-semibold text-zinc-50 tabular-nums">{short(t.spent)}</b> of its <b className="font-semibold text-zinc-50">{short(BUDGET)}</b> budget, with 12 shoot days to go.
-        About <b className="font-semibold text-emerald-400 tabular-nums">{short(CREDIT)}</b> of that may come back from {PRODUCTION.state} as a <Term k="credit">tax credit</Term>.
+      <p className="mt-0 mb-6 max-w-3xl text-lg leading-relaxed">
+        {PRODUCTION.name} has spent <b className="font-semibold text-foreground tabular-nums">{short(t.spent)}</b> of its <b className="font-semibold text-foreground">{short(BUDGET)}</b> budget, with 12 shoot days to go.
+        About <mark><b className="font-semibold">{short(CREDIT)}</b></mark> of that may come back from {PRODUCTION.state} as a <Term k="credit">tax credit</Term>.
       </p>
 
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-[1.5px] border-[1.5px] border-border bg-foreground sm:grid-cols-2 xl:grid-cols-4">
         <Kpi label="Production budget" value={usd(BUDGET)} note={`${usd(t.avail)} left to spend · ${Math.round(used)}% spent`}>
           <Progress className="mt-3" value={used} label="Production budget spent" />
         </Kpi>
         <Kpi label={<Term k="cap">Approved tax credit amount</Term>} value={usd(CAP)} tone="good"
-          note={<>The most {PRODUCTION.state} will give back. You’re on track for <b className="font-medium text-zinc-300">{usd(Math.round(CREDIT))}</b> so far; spending that counts could earn up to <b className="font-medium text-zinc-300">{usd(Math.round(CAP - CREDIT))}</b> more.</>}>
-          <Progress className="mt-3" value={CREDIT / CAP * 100} label="Share of the approved tax credit earned so far" barClassName="bg-emerald-400" />
+          note={<>The most {PRODUCTION.state} will give back. You’re on track for <b className="font-medium text-foreground">{usd(Math.round(CREDIT))}</b> so far; spending that counts could earn up to <b className="font-medium text-foreground">{usd(Math.round(CAP - CREDIT))}</b> more.</>}>
+          <Progress className="mt-3" value={CREDIT / CAP * 100} label="Share of the approved tax credit earned so far" barClassName="bg-good-fill" />
         </Kpi>
         <Kpi label={<Term k="receipt">Receipts collected</Term>} value={`${got} of ${allRc}`}
-          note={got === allRc ? 'Every purchase has its receipt.' : <>{allRc - got} still missing. The state checks receipts before paying the credit. <Link href="/transactions" className="text-zinc-300">Add them →</Link></>}>
-          <Progress className="mt-3" value={got / allRc * 100} label="Receipts collected" barClassName={got === allRc ? 'bg-emerald-400' : 'bg-amber-400'} />
+          note={got === allRc ? 'Every purchase has its receipt.' : <>{allRc - got} still missing. The state checks receipts before paying the credit. <Link href="/transactions" className="text-foreground">Add them →</Link></>}>
+          <Progress className="mt-3" value={got / allRc * 100} label="Receipts collected" barClassName={got === allRc ? 'bg-good-fill' : 'bg-warn-fill'} />
         </Kpi>
         <Kpi label="Active cards" value={String(c.active)} note={`${c.total} cards in all${c.pending ? ` · ${c.pending} not active yet` : ''}${c.frozen ? ' · 1 frozen' : ''}`} />
       </div>
 
       <details className="text-sm text-muted-foreground">
-        <summary className="cursor-pointer text-zinc-300">How is {short(CREDIT)} worked out?</summary>
+        <summary className="cursor-pointer text-foreground">How is {short(CREDIT)} worked out?</summary>
         <p className="mt-2 mb-1 max-w-3xl">{usd(MAY_COUNT)} of spending that may count × {PRODUCTION.rate}% {PRODUCTION.state} rate for purchases that count (QE) = <span className="tabular-nums">{usd(CREDIT, 2)}</span>.</p>
         <p className="m-0 max-w-3xl">{PRODUCTION.state} has agreed this production can get up to <Term k="cap">{usd(CAP)}</Term> (sample figure), so <span className="tabular-nums">{usd(CAP - CREDIT, 2)}</span> of room is left. Card purchases only: labor isn’t covered yet. The +5% rural county bonus isn’t met so far. The state makes the final decision. <Link href="/tax">See the rules →</Link></p>
       </details>

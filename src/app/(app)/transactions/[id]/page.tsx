@@ -60,7 +60,7 @@ function ExceptionView({ x }: { x: Tx }) {
       <Link className="back" href="/transactions">← Purchases</Link>
       <h1>{x.m}</h1>
       <p className="sub">{usd(x.amt, 2)} · {x.when} · Desert Bloom · sample card purchase</p>
-      <div className="banner warn"><div><b>Needs a check · attach the receipt so a reviewer can look at this vendor</b><p style={{ fontSize: 11 }}>{r.a!.code} {r.a!.d} earns 15% only if the vendor is a Nevada business (NRS 360.7583). Fade2stage doesn’t verify vendors yet, so a reviewer decides from the receipt and anything you know.</p></div></div>
+      <div className="banner warn"><div><b>Needs a check · attach the receipt so a reviewer can look at this vendor</b><p style={{ fontSize: 13 }}>{r.a!.code} {r.a!.d} earns 15% only if the vendor is a Nevada business (NRS 360.7583). Fade2stage doesn’t verify vendors yet, so a reviewer decides from the receipt and anything you know.</p></div></div>
       <div className="two">
         <div>
           <div className="panel"><h2 style={{ marginBottom: 12 }}>Purchase details</h2><KV rows={detailRows(x, r, [['Review status', 'Action needed'], ['If it counts', '15% = ' + usd(pot, 2) + ' estimated credit']])} /></div>
@@ -94,9 +94,9 @@ function ExceptionView({ x }: { x: Tx }) {
             </div>
             <div className="f" style={{ marginBottom: 12 }}><label htmlFor="xc" className="lbl" style={{ fontWeight: 400 }}>Notes for the reviewer (optional)</label><textarea id="xc" placeholder="Anything the receipt doesn’t show…" value={e.note} onChange={ev => update(s => { s.exc.note = ev.target.value; })} /></div>
             <button className="btn" onClick={applySample}>Use sample receipt</button>
-            <p style={{ fontSize: 11, color: 'var(--muted)', margin: '12px 0' }}>The original purchase data and rule results stay with the review.</p>
+            <p style={{ fontSize: 13, color: 'var(--muted)', margin: '12px 0' }}>The original purchase data and rule results stay with the review.</p>
             <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}><Link className="btn" href="/transactions">Back to purchases</Link><button className="btn pri" onClick={send} disabled={!ok}>Send for review</button></div>
-            {!ok && <p style={{ fontSize: 11, color: 'var(--warn)', margin: '10px 0 0' }}>Attach the receipt to send.</p>}
+            {!ok && <p style={{ fontSize: 13, color: 'var(--warn)', margin: '10px 0 0' }}>Attach the receipt to send.</p>}
           </div>
         </div>
         <div>
@@ -134,7 +134,7 @@ function ExceptionQueued({ x }: { x: Tx }) {
           <div className="panel">
             <h2>What’s complete—and what isn’t</h2>
             {[['', 'COMPLETE', 'Purchase recorded', 'Seller, amount, time and card details are in the record.'], ['', 'COMPLETE', 'Receipt attached', 'The receipt and your notes are included for review.'], ['warn', 'PENDING', 'Nevada business assessment', 'A reviewer decides from the receipt whether the vendor meets NRS 360.7583.']].map(s => (
-              <div className="step" key={s[2]}><span className={'chip ' + s[0]} style={{ fontSize: 9, padding: 6 }}>{s[1]}</span><div><b>{s[2]}</b><p>{s[3]}</p></div></div>
+              <div className="step" key={s[2]}><span className={'chip ' + s[0]} style={{ fontSize: 13, padding: 6 }}>{s[1]}</span><div><b>{s[2]}</b><p>{s[3]}</p></div></div>
             ))}
           </div>
         </div>
@@ -142,7 +142,7 @@ function ExceptionQueued({ x }: { x: Tx }) {
           <RcPanel x={x} />
           <div className="note warn"><b style={{ fontSize: 17 }}>Queued is not approved.</b><p>The $2,340.00 purchase stays in needs-review spend until a reviewer confirms it. Only then does it count toward the 15% estimate.</p></div>
           <div className="panel">
-            <h2 style={{ fontSize: 15, marginBottom: 10 }}>Review workflow updated</h2>
+            <h2 style={{ fontSize: 21, marginBottom: 10 }}>Review workflow updated</h2>
             <div className="kv"><span>Purchase data</span><b>Captured</b></div>
             <div className="kv"><span>Sent for review</span><b>1 expense</b></div>
             <div className="kv"><span>Pass-through purchases</span><b>{e.pt === 'yes' ? '1 · counts toward 50% limit' : '0'}</b></div>
