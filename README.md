@@ -25,7 +25,8 @@ Other commands:
 
 ## What it does
 
-- **Accounts:** sign up, log in, log out and reset a forgotten password. Every page needs a login or the demo.
+- **Accounts:** sign up, log in, log out and reset a forgotten password. Every page of the app needs a login or the demo.
+- **Website:** the public pages (home, how it works, film incentives, referrals, blog, about) live in `src/app/(site)/`; the menu is in `src/lib/site.ts` and blog posts are in `src/lib/posts.ts`.
 - **Start here:** a five-step guide through the main job, for people new to production. Words with a dotted underline explain themselves when tapped (`src/lib/glossary.ts`). The demo and new accounts open here.
 - **Demo:** "View the demo" on the log in page opens the sample production without an account or a database.
 - **Overview:** a one-line summary, four key numbers, the featured card (freeze or issue a card), a live **Needs you** list and the purchase list with a status for each.

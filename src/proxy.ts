@@ -1,8 +1,9 @@
-// Runs before every page: no login, no page. API routes are not covered; each one must check access itself.
+// Runs before every page. The public website is open to everyone; the app needs a login or the demo. API routes are not covered; each one must check access itself.
 // It also keeps Supabase's login cookies fresh, since pages can't update cookies while they render.
 // After logging in (or opening the demo), everyone picks the state they're filming in before they see the app.
 import { NextResponse, type NextRequest } from 'next/server';
 import { DEMO_COOKIE } from '@/lib/server/session';
+import { HOME, isPublicPage } from '@/lib/site';
 import { supabaseForProxy } from '@/lib/server/supabase';
 import { STATE_COOKIE, STATE_COOKIE_OPTIONS, toStateCode } from '@/lib/states';
 
@@ -21,8 +22,8 @@ export async function proxy(req: NextRequest) {
   // Form submissions pass through: the action or page that handles them does its own check.
   if (req.method !== 'GET' && req.method !== 'HEAD') return NextResponse.next();
   const { pathname, search } = req.nextUrl;
-  // Open to everyone: password reset, and where Google and email links come back to.
-  if (OPEN.includes(pathname) || pathname.startsWith('/auth/')) return NextResponse.next();
+  // Open to everyone: the public website, password reset, and where Google and email links come back to.
+  if (isPublicPage(pathname) || OPEN.includes(pathname) || pathname.startsWith('/auth/')) return NextResponse.next();
 
   const authPage = pathname === '/login' || pathname === '/signup';
   const hasState = !!toStateCode(req.cookies.get(STATE_COOKIE)?.value);
@@ -43,9 +44,11 @@ export async function proxy(req: NextRequest) {
   const keep = (res: NextResponse) => { if (sb) for (const c of sb.response().cookies.getAll()) res.cookies.set(c); return res; };
 
   if (loggedIn && authPage) return keep(NextResponse.redirect(new URL('/', req.url)));
+  // New visitors get the website's home page at "/"; the app's overview is there once they log in or open the demo.
+  if (!loggedIn && pathname === '/') return keep(NextResponse.rewrite(new URL(HOME, req.url)));
   if (!loggedIn && !authPage) {
     const to = new URL('/login', req.url);
-    if (pathname !== '/') to.searchParams.set('next', pathname + search);
+    to.searchParams.set('next', pathname + search);
     return keep(NextResponse.redirect(to));
   }
   if (loggedIn && !hasState && pathname !== PICKER) {
@@ -56,4 +59,4 @@ export async function proxy(req: NextRequest) {
   return sb ? sb.response() : NextResponse.next();
 }
 
-export const config = { matcher: ['/((?!api/|_next/|favicon.ico|samples/).*)'] };
+export const config = { matcher: ['/((?!api/|_next/|favicon.ico|samples/|site/).*)'] };

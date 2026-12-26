@@ -18,6 +18,8 @@ Fade2stage is a prototype, so it stays below 1.0.0 for now. Under Semantic Versi
 - Purchases that don’t qualify, and rules that never qualify, now show in red everywhere (the Purchases list and the rulebook used grey).
 
 ### Added
+- A public website: home page, How it works, Film incentives, About and a blog with three posts, with a shared menu and footer and a desert film-set scene (public/site). New visitors see the home page at the main address; people who are logged in or in the demo still get the app there. Also adds a tab icon, a sitemap and a robots file.
+- Referral page at /referrals for line producers and UPMs: payout tiers, a budget slider, a partner application form and questions. Applications are saved to a Supabase table that the website can add to but not read (supabase/referral_applications.sql).
 - Continue with Google on the log in and sign up pages (turned on in Supabase).
 - “Where are you filming?”: after logging in or opening the demo, people pick their state (Nevada or Texas) before the app opens. The sidebar shows the state and links back to the picker to change it. Logged-in users keep their choice on their account. Texas is an option only: its rules aren’t added yet, so a banner explains that the sample still uses Nevada’s rules.
 
