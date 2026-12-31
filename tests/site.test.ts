@@ -12,8 +12,9 @@ describe('public website', () => {
   });
   it('gives every post its own address', () => expect(new Set(POSTS.map((p) => p.slug)).size).toBe(POSTS.length));
   it('flags each sample purchase and adds it to the spend meter', () => {
-    expect(SWIPES.map((s) => badgeOf(s, false))).toEqual(['Qualified Local Spend • W-9 Verified • +$360 Est. Credit', 'Pending W-9 • Snap Receipt & Request Form', 'Non-Qualified Vendor • Excluded from Credit']);
+    expect(SWIPES.map((s) => badgeOf(s, false))).toEqual(['Qualified Local Spend • W-9 Verified • +$360 Est. Credit', 'Needs Review • Receipt and Nevada Vendor Check Missing', 'Non-Qualified Vendor • Excluded from Credit']);
     const all = SWIPES.map((s) => s.id);
+    expect(badgeOf(SWIPES[1], true)).toBe('Qualified Local Spend • Vendor Confirmed • +$73 Est. Credit');
     expect(meter(['grip'], false)).toMatchObject({ total: 2400, credit: 360, ready: 100 });
     expect(meter(all, false)).toEqual({ green: 2400, yellow: 485, red: 620, total: 3505, credit: 360, ready: 68 });
     expect(meter(all, true)).toMatchObject({ green: 2885, yellow: 0, red: 620, credit: 432.75, ready: 82 });

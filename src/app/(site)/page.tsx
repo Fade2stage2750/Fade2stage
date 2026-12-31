@@ -9,10 +9,16 @@ import { Questions } from '@/components/SiteParts';
 import SwipeSim from '@/components/SwipeSim';
 
 export const metadata: Metadata = {
-  title: 'Fade2stage: the production debit card built for film tax credits',
-  description: 'Department cards that track qualified local spend, capture receipts on set, and flag non-qualifying purchases before audit.',
+  title: 'Fade2stage: Know Before You Wrap',
+  description: 'Film tax credit clarity, built into every transaction.',
   alternates: { canonical: '/' },
 };
+
+const FLAGS = [
+  ['green', 'Green', 'Meets the applicable eligibility rules.'],
+  ['yellow', 'Yellow', 'Needs further review.'],
+  ['red', 'Red', 'Does not meet the applicable eligibility rules.'],
+];
 
 const FEATURES = [
   { Icon: Tags, title: 'Real-Time Compliance Tagging', text: 'Green, Yellow, and Red flags at point of sale.' },
@@ -30,7 +36,7 @@ const BudgetArt = () => (
 const CardsArt = () => <div className="fan"><DebitCard dept="Transpo" last4="3075" cap="$12,000" /><DebitCard dept="Locations" last4="7306" cap="$20,000" /><DebitCard cap="$15,000" /></div>;
 const LedgerArt = () => (
   <div className="mock"><div className="mock-top"><b>Wrap ledger</b><span className="chip grey">Sample</span></div>
-    {([['Vegas Grip & Lighting', '$2,400', 'green'], ['Mojave Prop House', '$1,180', 'green'], ['Desert Diner', '$485', 'yellow'], ['Online prop order', '$620', 'red']] as const).map(([n, a, f]) => <div key={n} className="mock-line"><span>{n}</span><b>{a}</b><em className={f}>{f === 'green' ? <CircleCheck /> : f === 'yellow' ? <TriangleAlert /> : <CircleX />}{{ green: 'Qualified', yellow: 'Needs W-9', red: 'Excluded' }[f]}</em></div>)}
+    {([['Vegas Grip & Lighting', '$2,400', 'green'], ['Mojave Prop House', '$1,180', 'green'], ['Desert Diner', '$485', 'yellow'], ['Online prop order', '$620', 'red']] as const).map(([n, a, f]) => <div key={n} className="mock-line"><span>{n}</span><b>{a}</b><em className={f}>{f === 'green' ? <CircleCheck /> : f === 'yellow' ? <TriangleAlert /> : <CircleX />}{{ green: 'Qualified', yellow: 'Needs review', red: 'Excluded' }[f]}</em></div>)}
   </div>
 );
 const STEPS = [
@@ -52,8 +58,11 @@ export default function Page() {
       <section className="hero">
         <div className="hero-copy"><div>
           <span className="chip hero-tag">NOW ONBOARDING PRODUCTIONS • NEVADA FIRST</span>
-          <h1>The Production Debit Card Built for <span className="take">Film Tax Credits.<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8C50 2 130 2 198 6" /></svg></span></h1>
-          <p className="hero-lead">Issue department cards that automatically track qualified local spend, capture receipts on set, and flag non-qualifying purchases before they cost you incentives at audit.</p>
+          <h1>Know Before <span className="take">You Wrap.<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8C50 2 130 2 198 6" /></svg></span></h1>
+          <p className="hero-sub">Film tax credit clarity, built into every transaction.</p>
+          <p className="hero-lead">Fade2stage brings film tax credit rules into production debit card spending, helping you understand which expenses may qualify for incentives before the financial wrap process.</p>
+          <ul className="hero-flags">{FLAGS.map(([flag, name, text]) => <li key={flag}><i className={`flag ${flag}`} aria-hidden="true" /><span><b>{name}:</b> {text}</span></li>)}</ul>
+          <p className="hero-end">Spend smarter. Wrap easier.</p>
           <div className="cta-row"><Link href="/signup" className="btn pri">Get Started</Link><a href="#features" className="btn">Learn more</a></div>
           <p className="hero-now">Today you can create an account, explore a sample production and try a budget import. Live cards, W-9 checks and exports are coming soon.</p>
         </div></div>

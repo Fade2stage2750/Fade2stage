@@ -6,21 +6,21 @@ export type Swipe = { id: string; seller: string; amount: number; flag: Flag; no
 
 export const SWIPES: Swipe[] = [
   { id: 'grip', seller: 'Vegas Grip & Lighting Rental', amount: 2400, flag: 'green', note: 'Nevada vendor with a W-9 on file. It counts toward the credit.' },
-  { id: 'diner', seller: 'Desert Diner Craft Services', amount: 485, flag: 'yellow', note: 'Nevada vendor, but no W-9 yet. Get the form and it can count.' },
+  { id: 'diner', seller: 'Desert Diner Craft Services', amount: 485, flag: 'yellow', note: 'It may count once you have the receipt and confirm the diner is a Nevada business.' },
   { id: 'props', seller: 'Out-of-State Online Prop Order', amount: 620, flag: 'red', note: 'Bought outside Nevada, so it is kept out of the credit math.' },
 ];
 
 export const usd = (n: number) => `$${Math.round(n).toLocaleString('en-US')}`;
 export const creditOn = (amount: number) => (amount * BASE) / 100;
-/** A yellow purchase turns green once its receipt and W-9 are in. */
+/** A yellow purchase turns green once its receipt is in and the vendor is confirmed. */
 export const flagOf = (s: Swipe, fixed: boolean): Flag => (s.flag === 'yellow' && fixed ? 'green' : s.flag);
 export const badgeOf = (s: Swipe, fixed: boolean) => ({
-  green: `Qualified Local Spend • W-9 Verified • +${usd(creditOn(s.amount))} Est. Credit`,
-  yellow: 'Pending W-9 • Snap Receipt & Request Form',
+  green: `Qualified Local Spend • ${s.flag === 'yellow' ? 'Vendor Confirmed' : 'W-9 Verified'} • +${usd(creditOn(s.amount))} Est. Credit`,
+  yellow: 'Needs Review • Receipt and Nevada Vendor Check Missing',
   red: 'Non-Qualified Vendor • Excluded from Credit',
 })[flagOf(s, fixed)];
 
-/** The spend meter: how much of what was swiped is ready for audit, waiting on a form, or left out. */
+/** The spend meter: how much of what was swiped is ready for audit, waiting on review, or left out. */
 export function meter(swiped: string[], fixed: boolean) {
   const sum = { green: 0, yellow: 0, red: 0 };
   for (const s of SWIPES) if (swiped.includes(s.id)) sum[flagOf(s, fixed)] += s.amount;
