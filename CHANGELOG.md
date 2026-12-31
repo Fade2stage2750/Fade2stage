@@ -13,6 +13,7 @@ Fade2stage is a prototype, so it stays below 1.0.0 for now. Under Semantic Versi
 ## [Unreleased]
 
 ### Changed
+- New landing page: “Test a Set Swipe” with a live audit-ready spend meter, department cards with adjustable caps, a freeze switch and a receipt preview, an illustrated three-step workflow, a comparison of old cards and Fade2stage, and new questions. The website menu is now Features, How It Works, Incentives and FAQ, with Learn more and Get Started. The blog and demo stay at their addresses but are no longer in the menu or footer, and Log in moved to the footer.
 - One new look for the website and the app, “Warm Studio Editorial”: warm paper background, white cards with thin borders, marigold buttons, teal for what qualifies, and new fonts (Plus Jakarta Sans, DM Sans, JetBrains Mono). It replaces the dark theme.
 - Accounts now use Supabase Auth. Sign up, log in, log out and password reset work through Supabase, which sends the confirmation and reset emails.
 - Start here is now “Welcome to Fade2stage”: six steps across the production lifecycle in three phases (Prep, Production, Wrap), each with a link to where it happens. The hands-on sample tour and the word list are still there, below the phases. Step 5 explains the colors: green qualifies, yellow needs review, red does not qualify.

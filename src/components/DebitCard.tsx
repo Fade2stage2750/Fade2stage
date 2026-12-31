@@ -1,13 +1,15 @@
-// The Desert Bloom debit card shown on the home and sign-up pages.
+// The Desert Bloom debit card shown on the home, sign-up and state pages. With a cap, it shows the limit too.
 import { LogoMark } from './Logo';
 
-export default function DebitCard() {
+export default function DebitCard({ dept = 'Art Dept', last4 = '4821', cap }: { dept?: string; last4?: string; cap?: string }) {
   return (
-    <div className="vcard dcard" role="img" aria-label="Sample Fade2stage debit card for the Desert Bloom art department, ending 4821">
+    <div className="vcard dcard" role="img" aria-label={`Sample Fade2stage debit card for the Desert Bloom ${dept} department, ending ${last4}${cap ? `, ${cap} cap` : ''}`}>
       <div className="w"><LogoMark />Fade2stage</div>
       <div className="chipset" />
-      <div className="k">DESERT BLOOM · ART DEPT</div>
-      <div className="n">•••• 4821</div>
+      {cap
+        ? <div className="k">PRODUCTION: DESERT BLOOM<br />{dept.toUpperCase()} • {cap} CAP</div>
+        : <div className="k">DESERT BLOOM · {dept.toUpperCase()}</div>}
+      <div className="n">•••• {last4}</div>
       <div className="visa">VISA<small>Commercial</small></div>
     </div>
   );

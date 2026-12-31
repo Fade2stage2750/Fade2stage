@@ -1,30 +1,49 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import HeroCard from '@/components/HeroCard';
-import HeroScene, { LocationBadge } from '@/components/HeroScene';
-import { Questions, TryIt } from '@/components/SiteParts';
+import { Camera, CircleCheck, FileSpreadsheet, SlidersHorizontal, Tags, TriangleAlert, CircleX } from 'lucide-react';
+import Compare from '@/components/Compare';
+import DebitCard from '@/components/DebitCard';
+import DeptBuilder from '@/components/DeptBuilder';
+import HeroScene from '@/components/HeroScene';
+import { Questions } from '@/components/SiteParts';
+import SwipeSim from '@/components/SwipeSim';
 
 export const metadata: Metadata = {
-  title: 'Fade2stage: production spend cards for film incentives',
-  description: 'Issue department debit cards that instantly track state film incentives as money is spent.',
+  title: 'Fade2stage: the production debit card built for film tax credits',
+  description: 'Department cards that track qualified local spend, capture receipts on set, and flag non-qualifying purchases before audit.',
   alternates: { canonical: '/' },
 };
 
-const FAQ = [
-  { q: 'Can I use Fade2stage on a real production today?', a: 'Not yet. Fade2stage is in early access. You can create an account and explore everything with a sample film, but it doesn’t issue real cards or hold money yet.' },
-  { q: 'Which states does it work with?', a: 'Nevada is the first state with its rules built in. The goal is every state that offers a film incentive. The incentives map shows which ones do, and you can join the waitlist for yours.' },
-  { q: 'I’m new to production. Is this for me?', a: 'Yes. The app uses everyday words, explains industry terms when you tap them, and starts you with a short guided tour.' },
-  { q: 'Does Fade2stage decide what I get back?', a: 'No. It helps you spot what’s likely to count and keep good records. The state film office makes the final decision.' },
+const FEATURES = [
+  { Icon: Tags, title: 'Real-Time Compliance Tagging', text: 'Green, Yellow, and Red flags at point of sale.' },
+  { Icon: SlidersHorizontal, title: 'Budget-Synced Department Cards', text: 'Import Movie Magic Budgeting categories with hard department caps.', soon: 'Live cards coming soon' },
+  { Icon: Camera, title: 'Instant On-Set Receipt & W-9 Capture', text: 'Crew snaps receipts on set while Fade2stage flags missing forms automatically.', soon: 'Coming soon' },
+  { Icon: FileSpreadsheet, title: 'One-Click Wrap & CPA Export', text: 'Export clean ledgers directly to QuickBooks or your production accountant.', soon: 'Coming soon' },
 ];
 
-const BudgetArt = () => <div className="art" aria-hidden="true"><b>MM Budget</b>{[82, 58, 70, 40].map((w) => <i key={w}><span style={{ width: `${w}%` }} /></i>)}</div>;
-const SwipeArt = () => <div className="art" aria-hidden="true"><b>Las Vegas Grip</b><em>$3,100</em><span className="chip">+$620</span></div>;
-const LedgerArt = () => <div className="art" aria-hidden="true"><b>Audit Export</b>{[0, 1, 2, 3].map((r) => <u key={r}><s /><s /><s /></u>)}</div>;
-
+// The pictures beside the three steps. They repeat what the text says, so screen readers skip them.
+const BudgetArt = () => (
+  <div className="mock"><div className="mock-top"><b>Desert Bloom</b><span className="chip">Budget imported</span></div>
+    {[['Art Dept', '$15,000', 60], ['Locations', '$20,000', 80], ['Grip & Electric', '$18,000', 72], ['Wardrobe', '$8,000', 32], ['Transpo', '$12,000', 48]].map(([n, a, w]) => <div key={n} className="mock-line"><span>{n}</span><i><s style={{ width: `${w}%` }} /></i><b>{a}</b></div>)}
+  </div>
+);
+const CardsArt = () => <div className="fan"><DebitCard dept="Transpo" last4="3075" cap="$12,000" /><DebitCard dept="Locations" last4="7306" cap="$20,000" /><DebitCard cap="$15,000" /></div>;
+const LedgerArt = () => (
+  <div className="mock"><div className="mock-top"><b>Wrap ledger</b><span className="chip grey">Sample</span></div>
+    {([['Vegas Grip & Lighting', '$2,400', 'green'], ['Mojave Prop House', '$1,180', 'green'], ['Desert Diner', '$485', 'yellow'], ['Online prop order', '$620', 'red']] as const).map(([n, a, f]) => <div key={n} className="mock-line"><span>{n}</span><b>{a}</b><em className={f}>{f === 'green' ? <CircleCheck /> : f === 'yellow' ? <TriangleAlert /> : <CircleX />}{{ green: 'Qualified', yellow: 'Needs W-9', red: 'Excluded' }[f]}</em></div>)}
+  </div>
+);
 const STEPS = [
-  { title: '01. Import Movie Magic Budget', text: 'Lock department budgets and credit rules before day one.', Art: BudgetArt },
-  { title: '02. Swipe & Auto-Tag Spend', text: 'Check vendor residency and W‑9 status automatically at point-of-sale.', Art: SwipeArt },
-  { title: '03. Export Audit-Ready Wrap Ledger', text: 'One-click state tax credit ledger generation for production audit.', Art: LedgerArt },
+  { title: 'Create Your Production & Import Your Budget', text: 'Set up your workspace in minutes, upload Movie Magic categories, and fund your account—no personal credit checks required.', soon: 'Account funding coming soon', Art: BudgetArt },
+  { title: 'Issue Virtual & Physical Cards to Department Heads', text: 'Give department heads and PAs controlled cards for props, meals, hardware runs, and local rentals.', soon: 'Coming soon', Art: CardsArt },
+  { title: 'Swipe, Tag & Export for Audit', text: 'Categorize spend by state incentive rules in real time and cut wrap accounting from weeks to hours.', soon: 'Live tagging and exports coming soon', Art: LedgerArt },
+];
+
+const FAQ = [
+  { q: 'Is Fade2stage a bank or a credit card?', a: 'Neither. Fade2stage is software, not a bank, and the cards are designed as debit cards: they spend money the production has already put in, so there is no credit line to pay back. Accounts and cards have to come from a licensed banking partner, and we will name that partner before you fund anything.' },
+  { q: 'How fast can we set up a production and issue cards?', a: 'Creating an account takes minutes. Today you can explore a sample production and upload a Movie Magic Budgeting export to see it sorted into departments. Real cards aren’t being issued yet because we still need a card partner, so please don’t plan a shoot around them.' },
+  { q: 'Does Fade2stage replace our payroll company or production accountant?', a: 'No. Fade2stage covers purchases, not wages, so keep your payroll company for cast and crew, including union crew. Your production accountant stays in charge of the books and gets cleaner records to work from.' },
+  { q: 'Which state tax credit rules does the card support?', a: 'Nevada is the first state with its rules built in, and more states are being added. Fade2stage helps you spot what is likely to count; the state film office always makes the final decision.' },
 ];
 
 export default function Page() {
@@ -32,22 +51,35 @@ export default function Page() {
     <>
       <section className="hero">
         <div className="hero-copy"><div>
-          <span className="chip hero-tag">PRODUCTION SPEND &amp; TAX-CREDIT INFRASTRUCTURE</span>
-          <h1>Made for your <span className="take">next take.<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8C50 2 130 2 198 6" /></svg></span></h1>
-          <p className="hero-lead">Issue department debit cards that instantly track state film incentives as money is spent—no wrap-week receipt chasing.</p>
-          <div className="cta-row"><Link href="/signup" className="btn pri">Create Free Account →</Link><Link href="/incentives" className="btn">Explore Incentives Map</Link></div>
-          <ul className="trust"><li>Import Movie Magic budgets</li><li>Swipe &amp; auto-tag tax credits</li><li>1-click audit export</li></ul>
-          <p className="hero-live">Currently live in Nevada (Las Vegas &amp; rural counties) · More states coming soon</p>
+          <span className="chip hero-tag">NOW ONBOARDING PRODUCTIONS • NEVADA FIRST</span>
+          <h1>The Production Debit Card Built for <span className="take">Film Tax Credits.<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8C50 2 130 2 198 6" /></svg></span></h1>
+          <p className="hero-lead">Issue department cards that automatically track qualified local spend, capture receipts on set, and flag non-qualifying purchases before they cost you incentives at audit.</p>
+          <div className="cta-row"><Link href="/signup" className="btn pri">Get Started</Link><a href="#features" className="btn">Learn more</a></div>
+          <p className="hero-now">Today you can create an account, explore a sample production and try a budget import. Live cards, W-9 checks and exports are coming soon.</p>
         </div></div>
-        <div className="hero-art"><HeroScene /><LocationBadge /><HeroCard /></div>
+        <div className="hero-art"><HeroScene /><div className="hero-stack"><DebitCard cap="$15,000" /><SwipeSim /></div></div>
       </section>
 
-      <section className="steps" aria-label="How it works">
-        {STEPS.map(({ title, text, Art }) => <div key={title} className="panel"><div><h2>{title}</h2><p>{text}</p></div><Art /></div>)}
+      <section id="features" className="l-sec">
+        <h2>Stop Chasing Receipts and Losing Tax Credits at Wrap</h2>
+        <DeptBuilder />
+        <ul className="feats">{FEATURES.map(({ Icon, title, text, soon }) => <li key={title}><Icon aria-hidden /><h3>{title}</h3><p>{text}</p>{soon && <span className="chip warn">{soon}</span>}</li>)}</ul>
       </section>
+
+      <section id="how-it-works" className="l-sec l-steps">
+        <h2>Built for How Film Sets Actually Spend</h2>
+        <ol>{STEPS.map(({ title, text, soon, Art }, i) => <li key={title}><div><span className="num" aria-hidden="true">{i + 1}</span><h3>{title}</h3><p>{text}</p><span className="chip warn">{soon}</span></div><div className="step-art" aria-hidden="true"><Art /></div></li>)}</ol>
+      </section>
+
+      <section className="l-sec"><h2>Why Switch to Fade2stage</h2><Compare /></section>
 
       <Questions items={FAQ} />
-      <TryIt title="Ready for your next take?" />
+
+      <section className="site-try"><div>
+        <h2>Ready to Keep Every Dollar on Set Audit-Ready?</h2>
+        <p>Create your account today and see how tax-credit compliance can run on autopilot, from day one of prep through final wrap.</p>
+        <div className="cta-row"><Link href="/signup" className="btn pri">Get Started</Link><a href="#how-it-works" className="btn">Learn more</a></div>
+      </div></section>
     </>
   );
 }
